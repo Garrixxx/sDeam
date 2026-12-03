@@ -1,0 +1,52 @@
+[
+  {
+    "file": "cyberpunk-header.jpg",
+    "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg",
+    "bytes": 34342
+  },
+  {
+    "file": "phantom-header.jpg",
+    "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2138330/header.jpg",
+    "bytes": 54451
+  },
+  {
+    "file": "elden-header.jpg",
+    "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
+    "bytes": 32689
+  },
+  {
+    "file": "rdr-header.jpg",
+    "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
+    "bytes": 51987
+  },
+  {
+    "file": "hades-header.jpg",
+    "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg",
+    "bytes": 56368
+  },
+  {
+    "file": "hollow-header.jpg",
+    "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
+    "bytes": 43840
+  },
+  {
+    "file": "baldur-header.jpg",
+    "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
+    "bytes": 56973
+  },
+  {
+    "file": "cyberpunk-hero.jpg",
+    "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/library_hero.jpg",
+    "bytes": 222935
+  },
+  {
+    "file": "steam-search-secondary.jpg",
+    "url": "https://www.techspot.com/images2/news/bigimage/2020/02/2020-02-26-image.jpg",
+    "bytes": 140744
+  },
+  {
+    "file": "steam-home-secondary.jpg",
+    "url": "https://support.exbo.net/uploads/articles/ub8jcVa8b4iRIwPCTepEpa3eSETpeaog.jpg",
+    "bytes": 501420
+  }
+]
