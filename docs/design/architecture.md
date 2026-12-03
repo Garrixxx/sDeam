@@ -11,13 +11,15 @@
 | [启动类](../../src/main/java/com/example/sdeam/SDeamApplication.java) | `com.example.sdeam` 包下的 Spring Boot 入口 |
 | [应用配置](../../src/main/resources/application.yaml) | 仅设置应用名 sDeam；未配置数据源 |
 | [测试类](../../src/test/java/com/example/sdeam/SDeamApplicationTests.java) | 仅有 `@SpringBootTest` 的 `contextLoads` 测试；本次未执行 |
+| [entity 包](../../src/main/java/com/example/sdeam/entity/) | 23 个独立 POJO；字段及类型以源码为准，规则见 [实体设计](entities.md) |
 
 版本和依赖以后以配置文件为准，修改时同步调整此索引说明，避免将此表视为另一份依赖清单。
 
 ## 当前结构与设计边界
 
-- `src/main/java/` 当前只有启动入口，尚无业务 Controller、Service 或数据访问实现，不预设具体分层包结构。
+- `src/main/java/` 当前包含启动入口及 `com.example.sdeam.entity` 包下的 23 个实体，尚无业务 Controller、Service 或数据访问实现。
 - `src/main/resources/` 当前只有应用配置，尚无建表 SQL、迁移脚本或前端页面。
 - `src/test/java/` 有初始上下文测试，尚无业务测试。
-- HTTP 接口及概念实体方案见 [设计索引中的报告](README.md)，与代码实现状态分开理解。数据库实际表名、字段、约束和前端方案仍待设计确认。
-- 数据源连接、依赖解析及启动测试尚未在本次文档任务中验证；不能仅凭依赖声明判断 MySQL 已连接或接口可运行。开发进度和后续验证事项以 [status](../status/status.md) 为准。
+- 实体采用普通 Java 代码，具有 private 字段、无参构造和 Getter/Setter；通过 ID 关联，不继承、不嵌套 Entity 或关联集合，不使用 Lombok/JPA 注解。金额和优惠比例使用 BigDecimal，日期和时间使用 LocalDate、LocalDateTime，状态等使用 String。
+- 当前实体规则见 [实体设计](entities.md)，HTTP 接口仍参考 [设计索引中的报告](README.md) 并核对新模型；实际表结构、数据库约束及前端方案仍需后续设计。
+- 实体独立编译已通过，完整工程 Maven 构建尚未通过；数据库连接和启动测试未执行。验证详情与当前阻塞统一见 [status](../status/status.md)，不能据此判断 MySQL 已连接或接口可运行。
