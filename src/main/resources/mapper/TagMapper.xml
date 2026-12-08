@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+        <!--namespace告诉mybaits这个xml对应哪一个mapper-->
+<mapper namespace="com.example.sdeam.mapper.TagMapper">
+    <!--resultmap规定查询出来的结果怎么映射成java内的东西-->
+    <!--id单纯只是这套映射规则的名字；type是要映射成什么类型的东西，要写完整名-->
+    <resultMap id="tagMap" type="com.example.sdeam.entity.Tag">
+        <!--id用于主键的映射规则，result用语普通属性-->
+        <!--column表示数据库里该属性的名字；property表示java里tag类里写的属性名-->
+        <id column="tag_id" property="tagId"/>
+        <result column="name" property="name"/>
+    </resultMap>
+    <!--resultmap表示用哪个映射规则;id表示这个操作对应mapper接口中哪个函数-->
+    <select id="findAll" resultMap="tagMap">
+        SELECT tag_id, name FROM Tag
+    </select>
+</mapper>

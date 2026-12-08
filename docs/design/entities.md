@@ -4,11 +4,11 @@
 
 依据用户于 2026-12-03 提供的《sDeam 项目：完善实体设计与新增评论模块》任务落实。该任务明确授权实现 23 个 Entity；随后用户授权同步项目文档。此处维护当前模型相关规则，决策依据见 [DEC-004](../decisions/decisions.md)，实现进度见 [status](../status/status.md)。
 
-本设计替代旧接口报告中冲突的概念实体及相关业务规则；旧报告的接口参数、响应和其他未确认方案仍需审核。本次未实现接口、业务校验、SQL 或数据库约束。
+本设计替代旧接口报告中冲突的概念实体及相关业务规则；旧报告的接口参数、响应和其他未确认方案仍需审核。未实现接口或业务校验；2026-12-08 已完成数据库 SQL、测试数据及本地重建验收。
 
 ## 实体清单与字段来源
 
-精确字段、Java 类型及访问方法以 [entity 包源码](../../src/main/java/com/example/sdeam/entity/) 为唯一维护来源，不在文档复制完整属性表。PK、FK、UK 及联合约束目前仅由注释表达，需在后续建表时落实。
+精确字段、Java 类型及访问方法以 [entity 包源码](../../src/main/java/com/example/sdeam/entity/) 为唯一维护来源，不在文档复制完整属性表。数据库 PK、FK、UK、联合约束和行内 CHECK 维护于 [schema.sql](../../sql/schema.sql)，已在本地 MySQL 实测。
 
 | 范围 | Entity 类 |
 | ---- | ---- |
@@ -47,9 +47,15 @@
 - Review 使用 Boolean recommended 表示推荐或不推荐，不使用五星评分；暂不实现回复、点赞或举报。
 - 好评率及评测总数后续使用 SQL 聚合，不作为实体持久化字段。好评率 = 推荐评测数量 / 全部评测数量 × 100%；没有评测时显示“暂无评价”。
 
-## 后续数据库约束
+## 数据库脚本与约束
+
+- 2026-12-08 新增 [schema.sql](../../sql/schema.sql)、[data.sql](../../sql/data.sql) 和 [reset.sql](../../sql/reset.sql)，实现下列约束；实际重建进度以 status 为准。上文关于未实现 SQL 的描述指实体初次落地阶段。
+- MySQL 至少8.0.16以执行 CHECK；InnoDB、utf8mb4，表名和字段采用小写 snake_case。User、Order 使用 `user`、`order`，SQL 标识符一律使用反引号；现有 TagMapper 使用大写 Tag，本机 lower_case_table_names=1 可用，后续跨平台需注意大小写。本次不改 Mapper。
+- 跨表的类型匹配、不嵌套、评测资格、退款范围及所有权来源由后续业务事务校验；不增加触发器或接口。data.sql 附初始化数据诊断查询，未确认的退款期限、支付方案、拒收礼物结算不因此定稿。
+- 测试密码采用 `{bcrypt}` 前缀 BCrypt，cost=12、独立随机盐，供后续 Spring Security DelegatingPasswordEncoder 校验；账号口令见 data.sql。没有认证实现，未验证应用登录。
+- 图片统一使用 `/uploads/products/{id}/...`、`/uploads/features/{id}.svg`，全部待补；文档参考图不视为已部署资源。
 
 - User.username、User.email、Tag.name、Language.name、Feature.name 唯一；Cart.userId、Gift.orderItemId 唯一。
 - GameTag、BundleComponent、GameLanguage、GameFeature 分别采用源码注释所示的两个关联 ID 组成联合主键。
 - Library、Review 分别对 userId 与 productId 建立联合唯一约束。
-- Game、Dlc、Bundle 的 productId 同时为主键和 Product 外键；其余外键及可空字段按源码注释落实。实际数据库未连接或核验，不声称现有数据库已符合本设计。
+- Game、Dlc、Bundle 的 productId 同时为主键和 Product 外键；其余外键及可空字段按源码注释落实。本地 sdeam 已重建并验证23表/102字段；测试数据20项跨表诊断零异常，不代表业务接口已实现。
