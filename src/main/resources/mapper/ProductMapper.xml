@@ -4,9 +4,22 @@
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.example.sdeam.mapper.ProductMapper">
-    <resultMap id="productMap" type="com.example.sdeam.entity.Product">
+    <resultMap id="productSearchMap" type="com.example.sdeam.dto.ProductSearchItemDTO">
         <id column="product_id" property="productId"/>
         <result column="name" property="name"/>
-        <result column="description" property="description"/>
+        <result column="cover_url" property="coverUrl"/>
+        <!--resultmap中column实际上是“查询出来的表”的列-->
+        <result column="original_price" property="originalPrice"/>
+        <result column="final_price" property="finalPrice"/>
+        <result column="discount_rate" property="discountRate"/>
     </resultMap>
+    <select id="searchByKeyword" resultMap="productSearchMap">
+        SELECT Product.product_id,
+               name,cover_url,
+               base_price AS original_price,
+               discount_rate,
+               ROUND(base_price * (1 - discount_rate),2) AS final_price
+        FROM Product JOIN Game ON Product.product_id = Game.product_id
+        WHERE name LIKE CONCAT('%',#{keyword},'%') AND status = 'ON_SALE';
+    </select>
 </mapper>
