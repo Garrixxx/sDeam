@@ -4,4 +4,8 @@
 -- 不得自动执行；不要在生产环境运行。只操作 sdeam，不涉及其他数据库。
 -- 执行顺序：手动 reset.sql -> schema.sql -> data.sql。
 -- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+-- 新增每日推荐无需重置：改用 migrations/001_featured_product_schema.sql，
+-- 可选再运行 migrations/002_featured_product_data.sql。
+-- 全库 DROP 会一并删除 featured_product；没有逐表删除顺序。
+-- 若手动逐表清理，须先删除 featured_product，再删除其父表 product。
 DROP DATABASE IF EXISTS `sdeam`;

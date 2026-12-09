@@ -14,6 +14,30 @@
         <result column="discount_rate" property="discountRate"/>
     </resultMap>
 
+    <!-- 精选与推荐 -->
+    <resultMap id="featuredItemMap"
+               type="com.example.sdeam.dto.FeaturedItemDTO"
+               extends="productSearchMap">
+
+        <result column="positive_rate" property="positiveRate"/>
+        <result column="review_count" property="reviewCount"/>
+
+    </resultMap>
+
+    <!-- 最新发行 -->
+    <resultMap id="newReleaseItemMap"
+               type="com.example.sdeam.dto.NewReleaseItemDTO"
+               extends="productSearchMap">
+
+        <result column="release_date" property="releaseDate"/>
+        <!--嵌套查询，会把查询到的一系列值填入dto的某个集合属性-->
+        <collection property="tags"
+                    column="{productId=product_id}"
+                    select="getGameTags"
+                    fetchType="eager"/>
+
+    </resultMap>
+
     <!-- 商品公共信息映射 -->
     <resultMap id="productDetailMap"
                type="com.example.sdeam.dto.ProductDetailDTO">
@@ -347,6 +371,80 @@
         AND p.status = 'ON_SALE'
 
         ORDER BY p.product_id
+
+    </select>
+
+
+
+    <!-- 查询当天的人工推荐商品 -->
+    <select id="getFeaturedProducts" resultMap="featuredItemMap">
+
+        SELECT
+        <include refid="detailSummaryColumns"/>,
+        COALESCE(r.review_count, 0) AS review_count,
+        r.positive_rate
+
+        <include refid="detailProductSource"/>
+
+        JOIN featured_product fp
+        ON p.product_id = fp.product_id
+
+        LEFT JOIN (
+        SELECT product_id,
+        COUNT(*) AS review_count,
+        ROUND(
+        AVG(CAST(recommended AS DECIMAL(20,10))) * 100,
+        2
+        ) AS positive_rate
+        FROM review
+        GROUP BY product_id
+        ) r ON p.product_id = r.product_id
+
+        WHERE fp.featured_date = CURRENT_DATE
+        AND p.status = 'ON_SALE'
+        AND prices.base_price IS NOT NULL
+
+        ORDER BY fp.sort_order ASC, p.product_id ASC
+
+        LIMIT 6
+
+    </select>
+    <!-- 查询特别优惠商品 -->
+    <select id="getSpecialOffers" resultMap="productSearchMap">
+
+        SELECT <include refid="detailSummaryColumns"/>
+
+        <include refid="detailProductSource"/>
+
+        WHERE p.status = 'ON_SALE'
+        AND p.discount_rate >= 0.3
+        AND prices.base_price > 0
+
+        ORDER BY prices.base_price * p.discount_rate DESC,
+        p.discount_rate DESC,
+        p.product_id ASC
+
+        LIMIT 4
+
+    </select>
+    <!-- 查询最新发行的游戏 -->
+    <select id="getNewReleases" resultMap="newReleaseItemMap">
+
+        SELECT
+        <include refid="detailSummaryColumns"/>,
+        prices.release_date
+
+        <include refid="detailProductSource"/>
+
+        WHERE p.status = 'ON_SALE'
+        AND p.product_type = 'GAME'
+        AND prices.base_price IS NOT NULL
+        AND prices.release_date &lt;= CURRENT_DATE
+
+        ORDER BY prices.release_date DESC,
+        p.product_id ASC
+
+        LIMIT 6
 
     </select>
 </mapper>

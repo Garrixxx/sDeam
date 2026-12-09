@@ -9,18 +9,18 @@
 | [pom.xml](../../pom.xml) | Java 17、Spring Boot 父版本 4.2.0；声明 Web MVC、JDBC、MySQL 驱动、DevTools 及 JDBC/Web MVC 测试依赖 |
 | [Maven Wrapper 配置](../../.mvn/wrapper/maven-wrapper.properties) | Maven 分发版本 3.10.1；使用根目录 mvnw / mvnw.cmd |
 | [启动类](../../src/main/java/com/example/sdeam/SDeamApplication.java) | `com.example.sdeam` 包下的 Spring Boot 入口 |
-| [应用配置](../../src/main/resources/application.yaml) | 仅设置应用名 sDeam；未配置数据源 |
+| [应用配置](../../src/main/resources/application.yaml) | 应用名、MySQL数据源与MyBatis映射配置，以文件为准，不在文档复制口令 |
 | [测试类](../../src/test/java/com/example/sdeam/SDeamApplicationTests.java) | 仅有 `@SpringBootTest` 的 `contextLoads` 测试；本次未执行 |
-| [entity 包](../../src/main/java/com/example/sdeam/entity/) | 23 个独立 POJO；字段及类型以源码为准，规则见 [实体设计](entities.md) |
+| [entity 包](../../src/main/java/com/example/sdeam/entity/) | 24 个独立 POJO；字段及类型以源码为准，规则见 [实体设计](entities.md) |
 
 版本和依赖以后以配置文件为准，修改时同步调整此索引说明，避免将此表视为另一份依赖清单。
 
 ## 当前结构与设计边界
 
-- `src/main/java/` 当前包含启动入口及 `com.example.sdeam.entity` 包下的 23 个实体，尚无业务 Controller、Service 或数据访问实现。
-- `src/main/resources/` 当前只有应用配置，尚无建表 SQL、迁移脚本或前端页面。
-- `src/test/java/` 有初始上下文测试，尚无业务测试。
-- 前端框架已由用户确认采用 Vue；[前端设计初稿](frontend/README.md) 为设计资料及静态制图源，未创建正式前端工程、路由或业务页面，Vue版本及构建工具等仍待确认。
+- `src/main/java/` 包含启动入口、24个实体，以及商品Controller、Service、Mapper和搜索/详情DTO；详情采用公共DTO+专属DTO组合，由Service分次查询并组装，沿用现有分层。
+- `src/main/resources/mapper/` 包含MyBatis XML；根目录sql/维护建表及模拟数据，详见设计索引。搜索与详情复用productPrices，搜索列表/计数复用searchConditions。
+- `src/test/java/` 已有搜索、标签、数据源与上下文测试，历史结果见日志；详情待完整测试。
+- 前端确认Vue 3/Vite/JavaScript/Vue Router/Fetch，frontend/仍为不完整草稿；视觉资料见[前端入口](frontend/README.md)，不视为可运行或联调完成。
 - 实体采用普通 Java 代码，具有 private 字段、无参构造和 Getter/Setter；通过 ID 关联，不继承、不嵌套 Entity 或关联集合，不使用 Lombok/JPA 注解。金额和优惠比例使用 BigDecimal，日期和时间使用 LocalDate、LocalDateTime，状态等使用 String。
-- 当前实体规则见 [实体设计](entities.md)，HTTP 接口仍参考 [设计索引中的报告](README.md) 并核对新模型；实际表结构、数据库约束及前端方案仍需后续设计。
-- 实体独立编译已通过，完整工程 Maven 构建尚未通过；数据库连接和启动测试未执行。验证详情与当前阻塞统一见 [status](../status/status.md)，不能据此判断 MySQL 已连接或接口可运行。
+- 当前实体规则见[实体设计](entities.md)，HTTP接口以[商品浏览契约](product-browsing-api.md)为准；详情改为/api/store/products/{productId}，不使用统一响应包装，语言仅返回ID与名称。
+- 历史Maven及数据库验证记录见日志；当前首页Controller调用的Service方法尚缺，详情未完整测试。本轮24实体单独编译、临时MySQL库全量/增量验证通过；整项目Maven离线编译被缺失父POM缓存阻塞，现有sdeam仅只读检查，进度见[status](../status/status.md)。

@@ -8,25 +8,25 @@
 
 ## 实体清单与字段来源
 
-精确字段、Java 类型及访问方法以 [entity 包源码](../../src/main/java/com/example/sdeam/entity/) 为唯一维护来源，不在文档复制完整属性表。数据库 PK、FK、UK、联合约束和行内 CHECK 维护于 [schema.sql](../../sql/schema.sql)，已在本地 MySQL 实测。
+精确字段、Java 类型及访问方法以 [entity 包源码](../../src/main/java/com/example/sdeam/entity/) 为唯一维护来源，不在文档复制完整属性表。数据库 PK、FK、UK、联合约束和行内 CHECK 维护于 [schema.sql](../../sql/schema.sql)，原23表已在本地 MySQL 实测；新增表在独立临时库验证，现有sdeam尚未应用增量。
 
 | 范围 | Entity 类 |
 | ---- | ---- |
 | 用户 | User |
-| 商品及详情 | Product、Game、Dlc、Bundle、Tag、GameTag、BundleComponent、GameScreenshot、Language、GameLanguage、Feature、GameFeature |
+| 商品及详情 | FeaturedProduct、Product、Game、Dlc、Bundle、Tag、GameTag、BundleComponent、GameScreenshot、Language、GameLanguage、Feature、GameFeature |
 | 购物车 | Cart、CartItem |
 | 订单及交易 | Order、OrderItem、Payment、Refund、Gift、OrderStatusHistory |
 | 游戏库 | Library |
 | 评测 | Review |
 
-共 23 类、102 个字段，全部直接位于 `com.example.sdeam.entity`，没有模块子包。使用普通 POJO、private 字段、无参构造及 Getter/Setter；关联只保存 ID，不使用继承或关联对象集合。金额与优惠比例为 BigDecimal，日期与时间为 LocalDate、LocalDateTime；状态、商品类型和购买方式暂用 String，不新增框架、依赖或枚举。
+共 24 类、105 个字段，全部直接位于 `com.example.sdeam.entity`，没有模块子包。使用普通 POJO、private 字段、无参构造及 Getter/Setter；关联只保存 ID，不使用继承或关联对象集合。金额与优惠比例为 BigDecimal，日期与时间为 LocalDate、LocalDateTime；状态、商品类型和购买方式暂用 String，不新增框架、依赖或枚举。
 
 ## 商品详情与价格
 
 - Product 保存公共信息，商品类型为 GAME、DLC、BUNDLE，上架状态为 ON_SALE、OFF_SALE。
 - 介绍分为 shortDescription 和 detailedDescription，后者存 Markdown；封面、截图及图标仅保存访问路径。
 - Game 以 productId 同时作为主键及关联 Product 的外键，不保留 gameId、ratingScore；系统要求保存完整最低配置和推荐配置文本，不拆分硬件字段。
-- GameLanguage 分别记录界面、配音、字幕支持；Feature 仅展示单人、联机、成就、云存档等信息，不代表实现这些功能。
+- GameLanguage 的界面、配音、字幕字段在数据库及Entity中保留；2026-12-09确认商品详情仅返回语言ID与名称，不展示三类支持情况，具体响应见[商品浏览契约](product-browsing-api.md#6-标签与商品详情)。Feature仅展示单人、联机、成就、云存档等信息，不代表实现这些功能。
 - discountRate 表示优惠比例，范围 0～1，0.2 表示优惠 20%。Game、Dlc 保存基础价格；Bundle 不保存价格，按组成商品基础价格之和及捆绑包自身折扣计算。
 - BundleComponent 组成固定，不允许捆绑包嵌套捆绑包。
 
@@ -59,3 +59,14 @@
 - GameTag、BundleComponent、GameLanguage、GameFeature 分别采用源码注释所示的两个关联 ID 组成联合主键。
 - Library、Review 分别对 userId 与 productId 建立联合唯一约束。
 - Game、Dlc、Bundle 的 productId 同时为主键和 Product 外键；其余外键及可空字段按源码注释落实。本地 sdeam 已重建并验证23表/102字段；测试数据20项跨表诊断零异常，不代表业务接口已实现。
+
+## 每日人工推荐（2026-12-09确认）
+
+新增 [FeaturedProduct.java](../../src/main/java/com/example/sdeam/entity/FeaturedProduct.java)，使用 Integer productId、LocalDate featuredDate、Integer sortOrder；普通POJO风格与其他实体一致。
+
+- Product到FeaturedProduct为一对多；product_id与featured_date联合主键，同一商品可跨日推荐，同日不可重复。
+- featured_date与sort_order联合唯一，sort_order非空且>=1；位置可有空隙。日期和商品ID均非空。
+- product_id外键关联product.product_id，沿用fk_featured_product_product_id命名及ON DELETE/UPDATE RESTRICT；删除商品前需先处理推荐关联，商品下架不删除排期，由查询过滤。
+- 可推荐Game、DLC、Bundle；只存ID、日期与顺序，不冗余名称、封面、价格或统计。查询与DTO规则以[首页契约第4节](product-browsing-api.md)为准。
+- 当前源码/SQL为24实体、24表、105字段，31外键、10个UNIQUE约束（不含主键）、33个CHECK；旧23表/102字段的本地验收为历史记录，不能解释为新增表已部署。
+- 新库按schema.sql再data.sql；既有库按[增量说明](../../sql/README.md)执行，不运行reset或全量data。

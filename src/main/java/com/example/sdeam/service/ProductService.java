@@ -1,17 +1,12 @@
 package com.example.sdeam.service;
 
-import com.example.sdeam.dto.ProductDetailDTO;
-import com.example.sdeam.dto.ProductSearchItemDTO;
-import com.example.sdeam.dto.ProductSearchResultDTO;
+import com.example.sdeam.dto.*;
 import com.example.sdeam.entity.Tag;
 import com.example.sdeam.mapper.ProductMapper;
 import com.example.sdeam.mapper.TagMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.example.sdeam.dto.ProductDetailDTO;
-import com.example.sdeam.dto.GameDetailDTO;
-import com.example.sdeam.dto.DlcDetailDTO;
-import com.example.sdeam.dto.BundleDetailDTO;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
@@ -81,6 +76,17 @@ public class ProductService {
         long totalPages = total / pageSize + (total % pageSize == 0 ? 0 : 1); // 向上取整，避免加法溢出
         List<ProductSearchItemDTO> items = productMapper.searchProducts(keyword,maxPrice,minPrice,tagIds,sort,pageSize,offset);
         return new ProductSearchResultDTO(items,total,page,pageSize,totalPages);
+    }
+
+    //商店主页
+    public StoreHomeDTO getStoreHome()
+    {
+        StoreHomeDTO home = new StoreHomeDTO();
+        home.setFeatured(productMapper.getFeaturedProducts());
+        home.setNewReleases(productMapper.getNewReleases());
+        home.setSpecialOffers(productMapper.getSpecialOffers());
+
+        return home;
     }
 
     //商品详情

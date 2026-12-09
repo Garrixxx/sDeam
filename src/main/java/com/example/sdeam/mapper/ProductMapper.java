@@ -1,12 +1,9 @@
 package com.example.sdeam.mapper;
 
-import com.example.sdeam.dto.ProductSearchItemDTO;
+import com.example.sdeam.dto.*;
 import com.example.sdeam.entity.Product;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
-import com.example.sdeam.dto.ProductDetailDTO;
-import com.example.sdeam.dto.GameDetailDTO;
-import com.example.sdeam.dto.LanguageSupportDTO;
 import com.example.sdeam.entity.Tag;
 import com.example.sdeam.entity.GameScreenshot;
 import com.example.sdeam.entity.Feature;
@@ -30,6 +27,14 @@ public interface ProductMapper {
                        @Param("maxPrice")BigDecimal maxPrice,
                        @Param("minPrice")BigDecimal minPrice,
                        @Param("tagIds")List<Integer> tagIds);
+
+    //商店主页
+    List<FeaturedItemDTO> getFeaturedProducts();
+
+    List<ProductSearchItemDTO> getSpecialOffers();
+
+    List<NewReleaseItemDTO> getNewReleases();
+
 
     //下面是游戏详情页相关的方法，分这么多是为了避免多对多带来的麻烦
     // 查询商品公共信息、价格及评价统计

@@ -15,6 +15,7 @@
 USE `sdeam`;
 SET NAMES utf8mb4;
 SET SESSION sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_DATE,NO_ZERO_IN_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+SET SESSION time_zone = '+08:00';
 START TRANSACTION;
 
 -- user: 20 rows
@@ -81,6 +82,31 @@ INSERT INTO `product` (`product_id`, `name`, `short_description`, `detailed_desc
 (37, '精选组合包 1', '精选组合包 1是一款用于课程项目演示的虚构商品，探索独特世界与挑战。', '# 精选组合包 1\n\n## 关于本作\n这是虚构的测试商品，数值与配置仅用于演示。\n\n- 探索多样场景\n- 完成特色挑战\n\n**提示**：图片资源待补充。', '/uploads/products/37/cover.jpg', 'BUNDLE', 'ON_SALE', 0.1),
 (38, '精选组合包 2', '精选组合包 2是一款用于课程项目演示的虚构商品，探索独特世界与挑战。', '# 精选组合包 2\n\n## 关于本作\n这是虚构的测试商品，数值与配置仅用于演示。\n\n- 探索多样场景\n- 完成特色挑战\n\n**提示**：图片资源待补充。', '/uploads/products/38/cover.jpg', 'BUNDLE', 'ON_SALE', 0.2),
 (39, '精选组合包 3', '精选组合包 3是一款用于课程项目演示的虚构商品，探索独特世界与挑战。', '# 精选组合包 3\n\n## 关于本作\n这是虚构的测试商品，数值与配置仅用于演示。\n\n- 探索多样场景\n- 完成特色挑战\n\n**提示**：图片资源待补充。', '/uploads/products/39/cover.jpg', 'BUNDLE', 'ON_SALE', 0.35);
+
+-- Manually chosen fixtures, relative to the execution date (Beijing time).
+-- Today includes Game 1, DLC 31, Bundle 37, and OFF_SALE Game 28.
+-- Reuse Game 1 on another day; ordering is editorial, not algorithmic.
+-- On an existing database, skip an ENTIRE day if it already has a schedule.
+-- Missing fixture product IDs are skipped; inspect the result below.
+SET @featured_today = CURRENT_DATE();
+INSERT INTO `featured_product` (`product_id`, `featured_date`, `sort_order`)
+SELECT s.`product_id`, s.`featured_date`, s.`sort_order`
+FROM (
+  SELECT 1 AS `product_id`, CAST(@featured_today AS DATE) AS `featured_date`, 1 AS `sort_order`
+  UNION ALL SELECT 31, CAST(@featured_today AS DATE), 2
+  UNION ALL SELECT 37, CAST(@featured_today AS DATE), 3
+  UNION ALL SELECT 28, CAST(@featured_today AS DATE), 4
+  UNION ALL SELECT 2, DATE_ADD(@featured_today, INTERVAL 1 DAY), 1
+  UNION ALL SELECT 32, DATE_ADD(@featured_today, INTERVAL 1 DAY), 2
+  UNION ALL SELECT 38, DATE_ADD(@featured_today, INTERVAL 1 DAY), 3
+  UNION ALL SELECT 1, DATE_ADD(@featured_today, INTERVAL 1 DAY), 4
+  UNION ALL SELECT 3, DATE_SUB(@featured_today, INTERVAL 1 DAY), 1
+  UNION ALL SELECT 37, DATE_SUB(@featured_today, INTERVAL 1 DAY), 2
+) AS s
+JOIN `product` AS p ON p.`product_id` = s.`product_id`
+WHERE NOT EXISTS (
+  SELECT 1 FROM `featured_product` AS f WHERE f.`featured_date` = s.`featured_date`
+);
 
 -- game: 30 rows
 INSERT INTO `game` (`product_id`, `base_price`, `release_date`, `developer`, `publisher`, `minimum_requirements`, `recommended_requirements`) VALUES
@@ -1620,6 +1646,7 @@ UNION ALL SELECT 'gift_payment_time',COUNT(*) FROM gift g JOIN order_item i ON i
 -- Actual row counts (do not use InnoDB TABLE_ROWS estimates).
 SELECT 'user' AS table_name, COUNT(*) AS row_count FROM `user`
 UNION ALL SELECT 'product' AS table_name, COUNT(*) AS row_count FROM `product`
+UNION ALL SELECT 'featured_product' AS table_name, COUNT(*) AS row_count FROM `featured_product`
 UNION ALL SELECT 'game' AS table_name, COUNT(*) AS row_count FROM `game`
 UNION ALL SELECT 'dlc' AS table_name, COUNT(*) AS row_count FROM `dlc`
 UNION ALL SELECT 'bundle' AS table_name, COUNT(*) AS row_count FROM `bundle`
@@ -1647,3 +1674,15 @@ SELECT p.product_id,p.name,p.status,g.base_price,p.discount_rate,g.release_date,
  COUNT(r.review_id) AS review_count,ROUND(100*AVG(r.recommended),2) AS positive_rate
 FROM product p JOIN game g ON g.product_id=p.product_id LEFT JOIN review r ON r.product_id=p.product_id
 GROUP BY p.product_id,p.name,p.status,g.base_price,p.discount_rate,g.release_date ORDER BY p.product_id;
+
+-- Editorial schedule verification: stored rows vs today's ON_SALE candidates.
+SELECT f.*, p.`name`, p.`product_type`, p.`status`
+FROM `featured_product` AS f JOIN `product` AS p ON p.`product_id` = f.`product_id`
+ORDER BY f.`featured_date`, f.`sort_order`;
+SELECT f.`product_id`, f.`sort_order`, p.`product_type`,
+ COUNT(r.`review_id`) AS `review_count`, ROUND(100 * AVG(r.`recommended`), 2) AS `positive_rate`
+FROM `featured_product` AS f JOIN `product` AS p ON p.`product_id` = f.`product_id`
+LEFT JOIN `review` AS r ON r.`product_id` = p.`product_id`
+WHERE f.`featured_date` = CURRENT_DATE() AND p.`status` = 'ON_SALE'
+GROUP BY f.`product_id`, f.`sort_order`, p.`product_type`
+ORDER BY f.`sort_order`;

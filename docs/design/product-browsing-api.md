@@ -1,150 +1,92 @@
-# 商品浏览模块接口契约（搜索已实现，其余接口草案待审核）
+# 商品浏览模块接口契约
 
-版本：V0.3；修订日期：2026-12-09（北京时间）。**第 5 节是当前搜索真实契约，优先于第 2、3、7 节旧草案中的包装、金额与错误对象建议；首页、标签响应建议及详情仍待审核。**
+版本：V0.5；修订日期：2026-12-09（北京时间）。搜索与详情按当前 DTO 和本次用户确认方案对接；详情代码已编写、尚待完整测试，首页设计已确认，业务待用户完成。历史测试不代表当前工作区或前端联调通过。
 
 ## 1. 依据、范围与确认边界
 
-- 接口路径、方法和职责沿用 [接口汇总](../开发文档/接口汇总.xlsx) 的“接口清单”编号 6～9（第 9～12 行）；该表明确说明请求与响应字段仍待详细设计。
-- 数据依据为 [实体设计](entities.md) 及其指向的 23 个 Java Entity、[schema.sql](../../sql/schema.sql)。当前已有商品 Controller、Service、DTO 和 Mapper；搜索实现及验证入口见第 5、10 节，其余接口不因本次开发视为已实现。
-- 页面依据为已由用户本次确认的 [前端设计](frontend/README.md)：首页、搜索、Game/DLC/Bundle 详情及其组件。视觉稿中的商品、金额、评测均为演示信息，不是接口中的真实记录。
-- 本文只涵盖公开、只读的商品浏览四接口。不扩展购物车写入、登录、购买资格、评测列表或评测发布接口；详情仅提供评测统计。商品信息由 SQL 初始化，不新增管理后台或推荐算法。
-- **第 5.1 节以用户 2026-12-09 的搜索约定为准，替代旧版的单标签、仅最高价、六种排序及非法 sort 返回 400 的方案。** 后续任务要求保留现有搜索 DTO、分页及舍入并扩展三类商品，第 5 节据此更新；其余接口草案不因此获批。
+- 本文为商品浏览接口唯一详细契约；依据用户本次《商品浏览模块设计变更与开发进度同步》及当前 Controller、Service、DTO、Mapper/XML 静态核对。接口汇总与旧报告的冲突部分以本文为准，原件不改。
+- 仅涵盖公开只读商品浏览，不扩展购买、认证或用户评测列表；代码问题见第 10 节。开发状态统一见 [status](../status/status.md)，历史验证见 [日志](../logs/2026-12-09.md)。
+- Controller 公共路径统一为 `/api/store`，均为 GET，无请求体：
+
+| 路径 | 功能 | 当前代码进度 |
+| ---- | ---- | ---- |
+| /api/store/tags | 全部标签 | 已实现，历史标签测试记录保留 |
+| /api/store/search | 商品搜索 | 已写筛选、排序、三类型和后端分页；历史8个搜索集成测试通过 |
+| /api/store/products/{productId} | 商品详情 | DTO、Mapper/XML、Service、Controller 已编写，待完整测试 |
+| /api/store/home | 商店首页 | 用户已有DTO和Controller入口；Service缺少对应方法，业务尚未完成 |
+
+详情旧路径 `/api/products/{productId}` 已废弃，不承诺兼容别名；前端旧调用待同步，见第 10 节。本次仅新增推荐实体及数据库脚本，同步设计；不改搜索/详情业务代码、原始表格或静态图稿。
 
 ## 2. 公共约定
 
 ### 2.1 HTTP 与 JSON
 
-四接口均为 `GET`，无请求体，允许匿名访问，不依赖登录态。成功 HTTP 状态为 `200`，响应类型为 `application/json`，编码 UTF-8。请求参数使用 URL query，字符串按 URL 标准编码。
-
-建议本模块统一使用以下响应包装（暂不替其他模块确定返回规范）：
-
-```json
-{
-  "code": "OK",
-  "message": "success",
-  "data": {}
-}
-```
-
-| 字段 | JSON 类型 | 含义 |
-| ---- | ---- | ---- |
-| code | string | 成功固定 `OK`；失败使用第 7 节错误码 |
-| message | string | 成功为 `success`；失败提供可直接展示的中文说明 |
-| data | object / array / null | 各接口定义的数据；失败固定 `null` |
-
-不使用 HTTP 200 包装业务失败，不返回实体堆栈、SQL 或数据库连接信息。JSON 字段使用 camelCase。本文列出的字段均返回；没有值时按定义返回 `null` 或 `[]`，不随机省略。
+直接返回 DTO（标签为数组），由 Spring Boot/Jackson 序列化；成功 HTTP 200，无 code/message/data 包装，不额外套 data。失败使用 HTTP 状态，暂不引入全局异常处理器或业务错误码包装；具体错误体以当前 Spring Boot 配置为准。
 
 ### 2.2 数据类型与空值
 
-| 数据 | 约定 |
+| 数据 | Java / JSON 约定 |
 | ---- | ---- |
-| ID | JSON integer，正整数，对应现有 Java Integer；请求上限 2147483647 |
-| 金额 | JSON string，人民币元，非负、固定两位小数，例如 `"149.00"`、`"0.00"`；不含货币符号 |
-| discountRate | JSON number，0～1，0.2 表示减价 20%；不传 20 或 80 |
-| 日期 | `YYYY-MM-DD` string；无对应日期为 `null`，不附带时间和时区 |
-| 布尔 | JSON boolean；query 参数仅接受字面量 `true` / `false` |
-| 数组 | 无数据返回 `[]`，不返回 `null`；不包含重复关联项 |
-| 图片路径 | string 或 null；建议同源根相对路径（如 `/uploads/games/1/cover.jpg`），也允许 http/https 绝对 URL；不返回本地磁盘路径 |
-| 普通文本 | 无内容的可空文本返回 null；名称等必需字段不得为空；前端按文本展示 |
-| detailedDescription | Markdown string，空内容为 `""`；前端安全渲染，不直接信任其中的 HTML |
+| ID | Integer / JSON integer；详情路径接受正整数，超出 Integer 可转换范围返回400 |
+| 金额 | BigDecimal；当前默认 Jackson 输出 JSON number，不强制字符串或固定显示小数位，前端显示时格式化 |
+| discountRate | BigDecimal / number，0～1；0.2 表示优惠20% |
+| 统计数量 | Long / integer |
+| positiveRate | BigDecimal / number 或 null，0～100百分数，不是0～1比例 |
+| 日期 | LocalDate，默认日期字符串 YYYY-MM-DD，允许 null；序列化以实际配置为准 |
+| 集合 | 无数据返回 []；不适用的 game/dlc/bundle 返回 null |
+| 图片/图标 | 访问地址 string，可空时按数据返回 null；不传二进制或本地磁盘路径 |
+| 文本 | 依据数据库可空性返回 string/null；详细介绍为 Markdown，前端安全渲染，不擅自把 null 改成空串 |
 
-### 2.3 价格与评测统计
+### 2.3 价格与统计
 
-- Game、DLC 的 `basePrice` 来自各自实体；Bundle 的 `basePrice` 为固定组成商品的**基础价格之和**，不累加组成商品的折后价，也不按用户拥有情况补差。
-- `finalPrice = basePrice × (1 - discountRate)`，建议服务端以 BigDecimal 计算，最终金额按 HALF_UP 保留两位小数；中途不提前舍入。前端使用返回金额展示，不自行重算作为售价。
-- Bundle 不嵌套；其组成商品的单独 `finalPrice` 仅用于查看单品，不能用于计算包价格。例如基础价 298.00 + 149.00，自身优惠 0.2，包价 357.60。
-- `reviewCount` 为该商品全部合法评测数；`recommendedCount` 为其中 `recommended=true` 的数量。
-- `positiveRate` 为百分数 number（0～100），建议 HALF_UP 保留最多两位小数。例：92 表示 92%，不是 0.92。无评测时为 null，前端显示“暂无评价”；有评测且零推荐时为 0。
-- 评测统计来自 Review 聚合；不新增实体持久化评分。下架状态与个人拥有情况不能由前端推导购买资格。
-- 必要价格或关联数据损坏时返回 500，不把缺失价格转换为免费，不把缺少的游戏详情伪装为 DLC。`status` 仅反映 Product.status，本模块不增加捆绑包可购买性判定。
+Game、DLC 的 originalPrice 为自身基础价；Bundle 为固定组成商品基础价之和，不使用组成商品单独折扣、不补差或嵌套。三类型均使用自身折扣：
+`finalPrice = ROUND(originalPrice * (1 - discountRate), 2)`。
+搜索与详情复用 productPrices；前端按返回价格展示，不自行重算成交价。
 
-## 3. 可复用响应对象
+详情统计按当前商品 Review 聚合，reviewCount 为总数、recommendedCount 为推荐数，positiveRate 为百分数，SQL 当前 ROUND 到两位；无评价为 0、0、null，前端显示“暂无评价”。搜索好评率排序使用未先舍入的高精度 AVG，搜索摘要不返回统计字段。详情不返回评测正文列表。
 
-以下是接口 DTO 的逻辑结构，不要求使用 Java 继承，也不要求实体增加同名持久化字段。
+## 3. 可复用商品摘要
 
-### 3.1 Tag
+搜索 items、详情关联商品均复用 ProductSearchItemDTO，不递归查询完整详情。
 
-| 字段 | 类型 | 含义 / 来源 |
+| 字段 | Java 类型 | JSON 类型 |
 | ---- | ---- | ---- |
-| tagId | integer | Tag 主键 |
-| name | string | 标签名称 |
+| productId | Integer | integer |
+| name | String | string |
+| coverUrl | String | string / null |
+| originalPrice | BigDecimal | number |
+| discountRate | BigDecimal | number |
+| finalPrice | BigDecimal | number |
 
-### 3.2 Price
+摘要没有 productType、status、日期、标签或统计字段；前端不能推断这些信息。关联商品价格缺失的当前校验缺口另见第10节，不据此将 null 解释为免费。
 
-| 字段 | 类型 | 含义 |
+## 4. 获取商店首页（设计已确认，业务待用户实现）
+
+`GET /api/store/home`，无请求体，成功直接返回 StoreHomeDTO，不套 data。仅保留三个栏目，取消独立热门好评（topRated）栏目。
+
+| StoreHomeDTO 属性 | Java 类型 | 选取与展示规则 |
 | ---- | ---- | ---- |
-| basePrice | string | 原始基础价；Bundle 为组成基础价合计 |
-| discountRate | number | 商品自身优惠比例，来自 Product |
-| finalPrice | string | 按第 2.3 节计算的展示售价 |
+| featured | List<FeaturedItemDTO> | 人工每日排期；见下文 |
+| specialOffers | List<ProductSearchItemDTO> | 先设最低优惠比例，再按优惠金额降序；门槛及数量待确认 |
+| newReleases | List<NewReleaseItemDTO> | 已发行且在售的 Game；数量待确认 |
 
-### 3.3 ReviewSummary
+FeaturedItemDTO **继承 ProductSearchItemDTO**，增加 positiveRate（BigDecimal，0～100或null）及 reviewCount（Long）；NewReleaseItemDTO **继承 ProductSearchItemDTO**，增加 releaseDate（LocalDate）及 tags（List<Tag>，tagId/name，无标签为[]）。公共摘要沿用第3节六字段，不额外假定类型、截图或简介。继承用于这两个首页条目，详情仍使用对象组合。
 
-| 字段 | 类型 | 含义 |
-| ---- | ---- | ---- |
-| reviewCount | integer | 评测总数，≥0 |
-| recommendedCount | integer | 推荐数量，0～reviewCount |
-| positiveRate | number / null | 推荐百分数，无评测为 null |
+### 4.1 精选与推荐
 
-### 3.4 ProductSummary（商品摘要）
+- 来源为 featured_product 人工推荐表，关联 Product 及价格、Review 聚合；允许 GAME、DLC、BUNDLE。按推荐展示日期等于当天、Product.status=ON_SALE 查询，按 sort_order 升序，不要求位置连续。
+- 当天日期按北京时间自然日解释；SQL 模拟数据会话设置 +08:00，后续业务查询须保持同一日期口径，不能混用服务器其他时区。
+- 返回公共摘要、positiveRate、reviewCount；评价聚合只按当前商品，避免标签/评价明细 JOIN 导致重复或计数放大。无评价为 null、0。
+- 当天没有排期，或排期商品全部下架，返回 featured=[]；不随机补位、不使用用户行为或推荐算法。跨日切换后须重新请求，不把前一天缓存当作当天排期。
+- 推荐表只保存 product_id、featured_date、sort_order，联合键、唯一约束及外键详见 [实体设计](entities.md) 与 [schema.sql](../../sql/schema.sql)。暂通过 SQL 维护，无管理后台。
 
-首页、搜索、详情关联商品列表统一复用该结构，避免相同商品出现多套字段名。
+### 4.2 特别优惠与最新发行
 
-| 字段 | 类型 | 含义 / 来源 |
-| ---- | ---- | ---- |
-| productId | integer | Product 主键 |
-| name | string | Product.name |
-| productType | string | `GAME` / `DLC` / `BUNDLE` |
-| status | string | `ON_SALE` / `OFF_SALE` |
-| coverUrl | string / null | Product.coverUrl |
-| shortDescription | string / null | Product.shortDescription，首页摘要用 |
-| price | Price object | 基础价、自身折扣与售价 |
-| releaseDate | string / null | GAME 来自 Game；DLC、BUNDLE 固定 null，不借用本体日期 |
-| tags | Tag[] | GAME 经 GameTag 关联；DLC、BUNDLE 为 []，不虚构标签继承 |
-| reviewSummary | ReviewSummary object | 当前商品自身评测统计 |
+特别优惠查询在售商品，计划先按最低 discountRate 筛选，再按优惠金额降序，兼顾优惠比例和实际节省金额。优惠金额 = originalPrice × discountRate；原价沿用第2.3节（Bundle为组成商品基础价合计）。最低优惠比例、展示数量及金额相同时的次级排序仍待确认，不把旧草案的数量当作默认值。
 
-摘要示例（仅展示 JSON 形状，商品 ID 和统计均为示例）：
+最新发行仅查 ON_SALE 的 GAME，releaseDate非null且不晚于当天；按 releaseDate 降序，同一天按 productId 升序，附带游戏 tags，不把 DLC/Bundle 或未来/未知发行日期商品混入。展示数量待确认。
 
-```json
-{
-  "productId": 1,
-  "name": "赛博朋克 2077",
-  "productType": "GAME",
-  "status": "ON_SALE",
-  "coverUrl": "/uploads/games/1/cover.jpg",
-  "shortDescription": "探索夜之城，书写自己的故事。",
-  "price": { "basePrice": "298.00", "discountRate": 0.5, "finalPrice": "149.00" },
-  "releaseDate": "2020-12-10",
-  "tags": [{ "tagId": 1, "name": "开放世界" }],
-  "reviewSummary": { "reviewCount": 100, "recommendedCount": 92, "positiveRate": 92 }
-}
-```
-
-## 4. 获取商店首页
-
-`GET /api/store/home`（接口清单编号 6），无请求参数。
-
-成功 `data` 为对象，固定包含以下四个数组，每项均为 ProductSummary：
-
-| 字段 | 用途 | 建议上限及选取规则 |
-| ---- | ---- | ---- |
-| featured | 精选和推荐轮播 | 最多 6 件，productId 升序，作为课程版固定编排，不声称个性化推荐 |
-| specialOffers | 特别优惠卡片 | 最多 4 件，discountRate > 0，按优惠比例降序、productId 升序 |
-| newReleases | 最新发行栏目 | 最多 6 件，仅 GAME 且发行日期非空、不晚于当天，按日期降序、productId 升序 |
-| topRated | 热门好评栏目 | 最多 6 件，仅 reviewCount > 0，按 positiveRate 降序、reviewCount 降序、productId 升序；这里不是销量排行 |
-
-仅选取 ON_SALE 商品；当天按北京时间日期判断。商品不足不补造记录；允许同一商品出现在不同栏目。四数组均为空仍返回 200，前端显示商店暂无商品。首页数量固定，本接口不分页；“浏览全部”进入搜索页。优惠栏目可含三种类型，最新发行仅有游戏，其他栏目可含三种类型。
-
-没有数据时的完整响应示例：
-
-```json
-{
-  "code": "OK",
-  "message": "success",
-  "data": { "featured": [], "specialOffers": [], "newReleases": [], "topRated": [] }
-}
-```
-
-首页标签横带可单独复用标签接口，避免首页和标签接口维护两份标签来源。现有首页“热门商品 / 新品 / 优惠”标签页分别映射 topRated、newReleases、specialOffers。
+所有栏目无数据返回[]；空响应形状为 `{"featured":[],"specialOffers":[],"newReleases":[]}`。本轮只实现实体、SQL和同步设计；工作区已有用户编写的首页DTO与Controller入口，不代表首页查询完成，本轮不修改它们。
 
 ## 5. 搜索与筛选商品（当前实现）
 
@@ -162,7 +104,7 @@
 | page | Integer | 否 | 默认 1；小于 1 修正为 1 |
 | pageSize | Integer | 否 | 默认 20；小于 1 修正为 20；超过 100 修正为 100 |
 
-价格先负数归零，再在 minPrice > maxPrice 时交换。名称、价格和标签条件按 AND 组合，只返回 ON_SALE 商品。价格不增加两位小数输入限制。数字或标签元素无法转换时 HTTP 400；分页超过 Integer 范围也为 400。空数字参数由 Spring 绑定为 null，使用对应默认值或不限价格。错误体沿用 Spring 默认处理，没有第 7 节的统一包装。
+价格先负数归零，再在 minPrice > maxPrice 时交换。名称、价格和标签条件按 AND 组合，只返回 ON_SALE 商品。价格不增加两位小数输入限制。数字或标签元素无法转换时 HTTP 400；分页超过 Integer 范围也为 400。空数字参数由 Spring 绑定为 null，使用对应默认值或不限价格。错误体沿用 Spring 默认处理，具体格式见第 7 节。
 
 标签只通过 GameTag 关联 GAME；选择标签后 DLC、Bundle 不匹配，不继承本体或组成商品标签。三类商品统一参与不带标签的名称、售价、排序、分页及总数查询。没有 productType、discountOnly 等额外筛选参数。
 
@@ -250,151 +192,255 @@ GET /api/store/search?keyword=游戏&minPrice=0&maxPrice=200&tagIds=1,3&sort=rat
 
 ### 6.1 获取标签列表
 
-`GET /api/store/tags`（接口清单编号 8），无请求参数。
-
-成功 data 为 Tag[]，建议返回 Tag 表全部标签，按 tagId 升序；暂未关联在售游戏的标签也保留，筛选时可能得到空结果。不包含标签使用次数或推荐权重，不分页。
+`GET /api/store/tags`，无参数。直接返回 List<Tag>，无分页、无包装：
 
 ```json
-{
-  "code": "OK",
-  "message": "success",
-  "data": [{ "tagId": 1, "name": "开放世界" }, { "tagId": 2, "name": "角色扮演" }]
-}
+[
+  {
+    "tagId": 1,
+    "name": "角色扮演"
+  }
+]
 ```
+
+无数据返回 []。当前 TagMapper 查询未写 ORDER BY，不保证标签顺序；是否需要固定顺序仍待确认。
 
 ### 6.2 获取商品详情
 
-`GET /api/products/{productId}`（接口清单编号 9）。路径参数 productId 必填，正整数，最大 2147483647；非数字、0、负数或溢出返回 400。无 query 参数。合法 ID 不存在返回 404；下架商品存在则返回 200 并保留 OFF_SALE 状态，供旧链接访问，前端显示已下架。
+`GET /api/store/products/{productId}`，Controller 用 @PathVariable 接收 Integer productId，无 query 参数。小于等于0或格式非法为400；合法ID不存在为404；已下架仍可访问，返回真实status。
 
-成功 data 包含 ProductSummary 全部字段，并增加：
+直接返回 ProductDetailDTO；价格和统计均位于顶层，无 price、reviewSummary 嵌套。使用对象组合，不使用 Java 继承；按 productType 只填 game、dlc、bundle 其中一个，其余为 null。
 
-| 字段 | 类型 | 含义 |
+| ProductDetailDTO 字段 | Java 类型 | JSON / 含义 |
 | ---- | ---- | ---- |
-| detailedDescription | string | Product 的 Markdown 详细介绍；无内容为 "" |
-| game | GameDetail object / null | 仅 GAME 非 null，结构见下 |
-| dlc | DlcDetail object / null | 仅 DLC 非 null，结构见下 |
-| bundle | BundleDetail object / null | 仅 BUNDLE 非 null，结构见下 |
-| relatedBundles | ProductSummary[] | GAME/DLC 被哪些在售包直接包含，经 BundleComponent 反查，productId 升序；BUNDLE 返回 []；无关联为 [] |
+| productId | Integer | integer，商品ID |
+| name | String | string，名称 |
+| productType | String | GAME / DLC / BUNDLE |
+| status | String | ON_SALE / OFF_SALE |
+| coverUrl | String | string/null，封面地址 |
+| shortDescription | String | string/null，简短介绍 |
+| detailedDescription | String | string/null，Markdown介绍 |
+| originalPrice | BigDecimal | number，原价（Bundle为组成基础价之和） |
+| discountRate | BigDecimal | number，自身优惠比例 |
+| finalPrice | BigDecimal | number，实际售价 |
+| reviewCount | Long | integer，评价总数 |
+| recommendedCount | Long | integer，推荐数 |
+| positiveRate | BigDecimal | number/null，0～100好评率 |
+| game | GameDetailDTO | object/null |
+| dlc | DlcDetailDTO | object/null |
+| bundle | BundleDetailDTO | object/null |
+| relatedBundles | List<ProductSearchItemDTO> | array，在售关联包；BUNDLE为[] |
 
-类型特有对象三者恰好一个非 null；不复制本体属性充当 DLC 自身字段，不为 Bundle 生成虚构发行日期或配置。
+#### GameDetailDTO
 
-#### GameDetail
-
-| 字段 | 类型 | 含义 / 来源 |
+| 字段 | Java 类型 | JSON / 来源 |
 | ---- | ---- | ---- |
-| developer | string / null | Game.developer |
-| publisher | string / null | Game.publisher |
-| minimumRequirements | string / null | Game 最低配置完整纯文本，保留换行 |
-| recommendedRequirements | string / null | Game 推荐配置完整纯文本，保留换行 |
-| screenshots | Screenshot[] | 本游戏截图，按 sortOrder 升序（null 置后）、screenshotId 升序 |
-| languages | LanguageSupport[] | 按 languageId 升序 |
-| features | Feature[] | 按 featureId 升序；仅介绍功能，不表示本站实现该服务 |
-| dlcs | ProductSummary[] | Dlc.gameProductId 等于当前 productId 的在售附加内容，productId 升序 |
+| releaseDate | LocalDate | 日期字符串/null |
+| developer | String | string/null |
+| publisher | String | string/null |
+| minimumRequirements | String | string/null，完整最低配置文本 |
+| recommendedRequirements | String | string/null，完整推荐配置文本 |
+| tags | List<Tag> | [{tagId: integer, name: string}]，tagId升序 |
+| screenshots | List<GameScreenshot> | [{screenshotId: integer, gameProductId: integer, imageUrl: string, sortOrder: integer/null}]，当前按sort_order、screenshot_id升序 |
+| languages | List<LanguageSupportDTO> | [{languageId: integer, name: string}]，languageId升序 |
+| features | List<Feature> | [{featureId: integer, name: string, iconUrl: string/null}]，featureId升序 |
+| dlcs | List<ProductSearchItemDTO> | 在售DLC摘要，productId升序 |
 
-Screenshot：`screenshotId: integer`、`imageUrl: string`、`sortOrder: integer|null`。无截图返回 []，前端以封面作占位并说明“暂无截图”，不把封面复制成多张截图。Screenshot 的游戏外键已由当前详情上下文确定，不重复返回。
+LanguageSupportDTO **仅有 languageId（Integer）和 name（String）**；不返回 interfaceSupported、audioSupported、subtitleSupported。数据库和 GameLanguage Entity 原字段保留；前端只展示支持语言列表，不做界面/音频/字幕三列表格。截图无数据用封面作前端占位，不伪造截图记录。
 
-LanguageSupport：`languageId: integer`、`name: string`、`interfaceSupported: boolean`、`audioSupported: boolean`、`subtitleSupported: boolean`；来源为 GameLanguage + Language；三类支持标记必须有确定真假，不用字符串或勾号替代。
+#### DlcDetailDTO 与 BundleDetailDTO
 
-Feature：`featureId: integer`、`name: string`、`iconUrl: string|null`；来源为 GameFeature + Feature。
+| DTO | 字段 | Java / JSON |
+| ---- | ---- | ---- |
+| DlcDetailDTO | baseGame | ProductSearchItemDTO / object，所属本体即使下架也返回；缺失为异常 |
+| BundleDetailDTO | components | List<ProductSearchItemDTO> / array，productId升序，不因组成商品下架而隐藏 |
 
-GAME 完整响应示例（示例无截图/功能，展示相应空数组）：
+DLC不借用本体的日期/配置/语言充当自身字段；是否要求拥有本体才能购买不在此决定。关联捆绑包只返回在售商品，GAME/DLC关联包均按productId升序；关联列表不分页，不查询关联商品完整详情。摘要不含status，前端不能把组成商品或本体的展示解释为可购买。
 
+### 6.3 三类详情 JSON 示例
+
+以下均为完整响应形状示例，非运行查询结果；地址和数据用于说明，金额数字的小数展示不构成字符串或精度格式承诺。
+
+GAME：
 ```json
 {
-  "code": "OK",
-  "message": "success",
-  "data": {
-    "productId": 1,
-    "name": "赛博朋克 2077",
-    "productType": "GAME",
-    "status": "ON_SALE",
-    "coverUrl": "/uploads/games/1/cover.jpg",
-    "shortDescription": "探索夜之城，书写自己的故事。",
-    "price": { "basePrice": "298.00", "discountRate": 0.5, "finalPrice": "149.00" },
+  "productId": 1,
+  "name": "示例游戏",
+  "productType": "GAME",
+  "status": "ON_SALE",
+  "coverUrl": "/uploads/products/1/cover.jpg",
+  "shortDescription": "简短介绍",
+  "detailedDescription": "## 关于商品\n详细介绍。",
+  "originalPrice": 100,
+  "discountRate": 0.2,
+  "finalPrice": 80,
+  "reviewCount": 10,
+  "recommendedCount": 8,
+  "positiveRate": 80,
+  "game": {
     "releaseDate": "2020-12-10",
-    "tags": [{ "tagId": 1, "name": "开放世界" }],
-    "reviewSummary": { "reviewCount": 100, "recommendedCount": 92, "positiveRate": 92 },
-    "detailedDescription": "## 关于这款游戏\n探索夜之城。",
-    "game": {
-      "developer": "CD PROJEKT RED",
-      "publisher": "CD PROJEKT RED",
-      "minimumRequirements": "操作系统：Windows 10 64 位\n其余配置为示例，待数据初始化。",
-      "recommendedRequirements": null,
-      "screenshots": [],
-      "languages": [{ "languageId": 1, "name": "简体中文", "interfaceSupported": true, "audioSupported": true, "subtitleSupported": true }],
-      "features": [],
-      "dlcs": []
-    },
-    "dlc": null,
-    "bundle": null,
-    "relatedBundles": []
-  }
+    "developer": "示例开发商",
+    "publisher": "示例发行商",
+    "minimumRequirements": "最低配置文本",
+    "recommendedRequirements": null,
+    "tags": [
+      {
+        "tagId": 1,
+        "name": "角色扮演"
+      }
+    ],
+    "screenshots": [
+      {
+        "screenshotId": 1,
+        "gameProductId": 1,
+        "imageUrl": "/uploads/products/1/shot.jpg",
+        "sortOrder": 1
+      }
+    ],
+    "languages": [
+      {
+        "languageId": 1,
+        "name": "简体中文"
+      }
+    ],
+    "features": [
+      {
+        "featureId": 1,
+        "name": "单人",
+        "iconUrl": "/uploads/features/1.png"
+      }
+    ],
+    "dlcs": []
+  },
+  "dlc": null,
+  "bundle": null,
+  "relatedBundles": []
 }
 ```
 
-#### DlcDetail
-
-仅包含 `baseGame: ProductSummary`，通过 Dlc.gameProductId 取得本体，哪怕本体下架也返回其摘要。摘要的 productType 必须为 GAME；不递归包含本体详情。顶层 price 来自当前 DLC 的基础价和折扣，reviewSummary 来自当前 DLC 的评测。
-
-前端展示“附加内容 / 所属游戏”与本体详情链接；DLC 没有独立截图、配置、语言、开发/发行商字段。若以后展示本体配置，应另外读取本体详情并标注“本体信息”，不能当作 DLC 独立数据。是否先拥有本体才能购买不在本文决定。
-
-#### BundleDetail
-
-仅包含 `components: ProductSummary[]`，按 componentProductId 升序；由 BundleComponent 获取固定组成，至少一件且只能 GAME/DLC，不能递归嵌套 Bundle。顶层 price 按第 2.3 节求值，components 中的 price 是各单品自身的价格。组成项即使下架仍返回并带状态，以忠实说明包内容；这不构成捆绑包可购买性规则。
-
-示例：包顶层 price 为 `{"basePrice":"447.00","discountRate":0.2,"finalPrice":"357.60"}`，bundle.components 为基础价分别 298.00、149.00 的两件完整摘要。DLC 与 Bundle 的公共字段和响应包装与 GAME 示例相同，仅替换 productType、price、统计及类型对象；非对应类型对象必须为 null。
-
-本体缺失、空包、包嵌套、价格缺失等违反已确认实体关系的初始化错误，返回第 7 节 500，不伪装成空商品或正常空包。relatedBundles、dlcs、components 本版不分页，适用于课程项目的小规模初始化数据；不在底层扩大为递归完整详情。
-
-## 7. 必要异常响应
-
-以下错误响应体仍为待审建议，与 HTTP 状态对应。已确认的非数字价格返回 HTTP 400；负价归零、倒置区间交换及不支持的 sort 回退均不属于参数错误。当前未编写统一错误包装。
-
-| HTTP 状态 | code | 触发条件 | message 示例 |
-| ---- | ---- | ---- | ---- |
-| 400 | INVALID_PARAMETER | minPrice/maxPrice 无法转换为数字；其他参数错误边界仍待审核，不包含不支持的 sort 值 | maxPrice 必须能转换为数字 |
-| 404 | PRODUCT_NOT_FOUND | 合法 productId 不存在 | 商品不存在 |
-| 500 | INTERNAL_ERROR | 服务端未处理异常、数据库故障或关联数据损坏 | 商店暂时无法加载，请稍后重试 |
-
+DLC（无评价、本体摘要不递归）：
 ```json
 {
-  "code": "INVALID_PARAMETER",
-  "message": "maxPrice 必须能转换为数字",
-  "data": null
+  "productId": 2,
+  "name": "示例DLC",
+  "productType": "DLC",
+  "status": "ON_SALE",
+  "coverUrl": "/uploads/products/2/cover.jpg",
+  "shortDescription": "简短介绍",
+  "detailedDescription": "## 关于商品\n详细介绍。",
+  "originalPrice": 40,
+  "discountRate": 0.5,
+  "finalPrice": 20,
+  "reviewCount": 0,
+  "recommendedCount": 0,
+  "positiveRate": null,
+  "game": null,
+  "dlc": {
+    "baseGame": {
+      "productId": 1,
+      "name": "示例游戏",
+      "coverUrl": "/uploads/products/1/cover.jpg",
+      "originalPrice": 100,
+      "discountRate": 0.2,
+      "finalPrice": 80
+    }
+  },
+  "bundle": null,
+  "relatedBundles": []
 }
 ```
 
-无匹配搜索、空栏目、空标签不属于异常。公开 GET 不因匿名访问返回 401 或重定向到登录页。网络中断和前端超时没有服务端 JSON；前端自行显示加载失败并保留条件、提供重试，不自动切换为 Mock 数据。
+BUNDLE（基础价100+40=140，自身优惠10%，售价126）：
+```json
+{
+  "productId": 3,
+  "name": "示例捆绑包",
+  "productType": "BUNDLE",
+  "status": "ON_SALE",
+  "coverUrl": "/uploads/products/3/cover.jpg",
+  "shortDescription": "简短介绍",
+  "detailedDescription": "## 关于商品\n详细介绍。",
+  "originalPrice": 140,
+  "discountRate": 0.1,
+  "finalPrice": 126,
+  "reviewCount": 0,
+  "recommendedCount": 0,
+  "positiveRate": null,
+  "game": null,
+  "dlc": null,
+  "bundle": {
+    "components": [
+      {
+        "productId": 1,
+        "name": "示例游戏",
+        "coverUrl": "/uploads/products/1/cover.jpg",
+        "originalPrice": 100,
+        "discountRate": 0.2,
+        "finalPrice": 80
+      },
+      {
+        "productId": 2,
+        "name": "示例DLC",
+        "coverUrl": "/uploads/products/2/cover.jpg",
+        "originalPrice": 40,
+        "discountRate": 0.5,
+        "finalPrice": 20
+      }
+    ]
+  },
+  "relatedBundles": []
+}
+```
 
-## 8. 页面映射与 Mock 验收清单
 
-| 页面/场景 | 使用数据与预期行为 |
+### 6.4 后端组装与业务边界
+
+沿用 ProductController、ProductService、ProductMapper 和 ProductMapper.xml。Service先 getBasicDetail，再按productType用switch及Setter组装专属对象；不使用把多个一对多明细全部连接的大型JOIN。
+
+| Mapper 方法 | 职责 |
 | ---- | ---- |
-| 首页 | 首页四栏目；标签横带调用 tags；每件商品以 productId 进入详情；不增加销量、在线人数等不存在字段 |
-| 搜索 | 已确认 keyword、minPrice、maxPrice、tagIds 和单选 sort；修改筛选或排序回第 1 页，全局筛选/排序由后端负责；URL 同步仍为建议，分页响应按第 5 节，额外筛选未实现 |
-| GAME 详情 | 公共摘要 + game；媒体切换、配置、语言、功能、DLC、相关包、评测统计 |
-| DLC 详情 | 公共信息 + dlc.baseGame；不展示空的“独立配置/截图”区 |
-| Bundle 详情 | 公共信息 + bundle.components；清楚展示基础价合计、自身优惠、包售价 |
-| 购买入口 | 后续购物车模块接入前标记尚未开放；本次不伪造加购成功或已拥有状态 |
+| getBasicDetail | 公共信息、productPrices价格、评价聚合 |
+| getGameDetail | 游戏专属基础信息 |
+| getGameTags / getGameScreenshots | 标签 / 截图 |
+| getGameLanguages / getGameFeatures | 支持语言列表 / 功能 |
+| getGameDlcs | 游戏的在售DLC |
+| getBaseGame | DLC本体，不过滤下架 |
+| getBundleComponents | 包组成，不过滤下架 |
+| getRelatedBundles | 包含当前商品的在售捆绑包 |
 
-审核通过后，Mock 至少覆盖：
+必要价格或关联数据异常应返回500；当前顶层原价、缺失游戏记录及缺失本体已有检查，关联摘要价格缺失等检查尚不完整，见第10节。集合由DTO空列表初始值及MyBatis集合查询提供，无数据为[]。
 
-1. 三种商品详情、折扣/无折扣/免费、下架详情、缺封面与无截图、无评测与零好评。
-2. 已确认搜索条件：关键词 trim、实际售价上下边界、负价归零后交换倒置区间、非数字价格 400；多标签 AND、无标签、重复标签及仅在售结果。特殊字符匹配和类型筛选等待确认后再验收。
-3. 排序覆盖四个支持值、未传/空字符串/不支持值的 ID 默认顺序，同值 ID 升序、无日期/无评价置后；不增加名称或相关性排序。好评率后端已实现，前端仍需独立联调。
-4. 分页按第 5 节验收默认页、第二页、末页、零结果、越界页及参数错误；前端切换排序回第一页，不本地重排当前页冒充全局排序。
-5. 商品不存在 404、服务端 500、加载中、重试、连续搜索时旧请求不得覆盖新结果。
-6. Bundle 价遵守基础价合计，组成单品折扣不叠加；不因个人拥有情况改变展示价格。
+## 7. 异常约定
 
-Mock 按此契约的 HTTP 路径、参数和响应形状模拟，并显式标记演示数据。后端完成前不能声称联调通过；切换真实接口后失败不能静默回退到 Mock。
+| HTTP | 触发条件 |
+| ---- | ---- |
+| 400 | 详情ID<=0或格式非法/超Integer范围；搜索数字参数无法绑定 |
+| 404 | 格式合法但商品不存在 |
+| 500 | 价格或必要关联数据异常，未知类型，数据库/服务异常 |
 
-## 9. 其余接口待审核选择
+详情业务异常使用 ResponseStatusException；参数转换由Spring处理。暂不引入全局异常处理器，不约定 code/message/data、业务错误码或固定错误JSON字段；前端依据HTTP状态提供提示，不依赖reason/message必定出现在响应中。无搜索结果或越界页为200空items。具体错误响应体需要后续HTTP测试核实。
 
-首页栏目、详情字段及下架详情访问、标签排序及包装、其他接口金额字符串及错误体继续待审核。搜索采用第 5 节实际实现，不再等待旧版分页 12/50、嵌套价格或 code/message/data 包装的批准；本次没有批准额外类型/优惠筛选。
+## 8. 前端对接与待验收场景
 
-## 10. 当前接口与前端差异
+- 使用统一 /api/store 路径；搜索读取分页DTO，详情读取顶层价格/统计及对应专属对象，不访问 data.price 或 reviewSummary。
+- 首页按第4节读取三个列表，保持人工顺序；featured=[]展示“今日暂无推荐”，不请求随机商品补位。特惠/最新数量未确认，不写死旧图稿卡片数。
+- 游戏语言只展示名称列表。关联商品仅有第3节六字段；日期、标签、语言只从详情game读取，不能在搜索行伪造类型/统计。
+- 排序单选或下拉，只传约定值，不传SQL字段/语句，不本地重排当前页冒充全局排序；修改筛选/排序回第一页。
+- 详情待测试：GAME/DLC/BUNDLE、三者互斥、下架详情/下架本体/组成、在售关联列表、空集合、无评价及零好评、缺价格/必要关联、400/404/500、JSON序列化。
+- 搜索测试历史见5.4；补充当前编译检查、详情测试后再联调，不能把静态核对或视觉完成视为验收。真实接口失败不得静默回退Mock；无图/错误/加载状态遵循前端规范。
+- 购买及用户评测列表不在本轮实现；不伪造加购成功或已拥有状态。
 
-- 搜索三类商品、四种排序及分页已实现，请求和响应以第 5 节为准。第 2、3、7 节公共对象和包装属于其他接口草案，不能套用于搜索。
-- 标签接口仍直接返回 List<Tag>，旧草案包装和排序未落实；本次不修改标签模块。
-- 首页和详情没有本次新增实现，对应章节继续是待审核方案。
-- 前端草稿仍有 relevance/name、tagId、type 及旧响应读取方式等差异；后续按第 5 节对接搜索。本次不修改前端代码或图稿，不声称已联调。
+## 9. 仍需确认的设计
+
+首页特惠门槛与数量、最新发行数量及特惠同金额次级排序、标签列表是否固定排序、是否扩展搜索摘要以展示类型/评价/日期、额外类型/特惠筛选仍待确认。详情路径、组合DTO、简化语言、直接序列化及本次业务规则已确认，不再列为待审。通用交易与认证方案保持原决策状态。
+
+## 10. 当前代码差异及待修复事项（不在本次修复）
+
+| 文件 | 现象与影响 | 建议 |
+| ---- | ---- | ---- |
+| [ProductController.java](../../src/main/java/com/example/sdeam/controller/ProductController.java) | 已有 /home 方法调用 productService.getStoreHome()，但Service无此方法，当前工程编译阻塞；首页DTO已有用户草稿，不代表查询实现 | 后续由用户完成首页Service后再编译，不在本轮代写首页 |
+| [ProductService.java](../../src/main/java/com/example/sdeam/service/ProductService.java)、[ProductMapper.xml](../../src/main/resources/mapper/ProductMapper.xml) | 顶层originalPrice及缺游戏/本体已有异常检查；关联摘要使用LEFT JOIN价格源却未校验originalPrice/finalPrice，损坏的本体/组成/关联包可能以空价格返回，与必要数据异常500要求存在缺口 | 后续补充必要关联价格完整性校验，并用异常数据测试确认，不把null价格当作免费 |
+| [frontend/src/api/store.js](../../frontend/src/api/store.js) | getProduct仍调用旧详情路径；注释指向不存在的frontend/store-api.md | 后续改为 /api/store/products/{productId}，契约引用本文件；本轮仅记录 |
+| [frontend/src/utils/catalog.js](../../frontend/src/utils/catalog.js) | pageSize=12、单tagId、缺minPrice，保留name/relevance及额外类型/特惠条件 | 后续按第5节同步，不修改已确定后端来迁就草稿 |
+
+当前正常数据下的字段、分层与用户本次方案基本一致；详情尚未完整测试。历史搜索测试报告和当前首页方法缺失问题必须分开记录，不能据历史构建成功声称当前工作区编译通过。

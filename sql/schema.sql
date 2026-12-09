@@ -1,5 +1,5 @@
 -- sDeam development schema. MySQL >= 8.0.16 (enforced CHECK constraints).
--- Entity fields are the source of column names; 23 tables / 102 columns.
+-- Entity fields are the source of column names; 24 tables / 105 columns.
 -- Names: lowercase snake_case; User -> `user`, Order -> `order`.
 -- Always quote identifiers with backticks, including user/order in Mapper SQL.
 -- Run once against an absent database: reset.sql is a SEPARATE MANUAL step.
@@ -42,6 +42,17 @@ CREATE TABLE `product` (
   CONSTRAINT `ck_product_2` CHECK (`status` IN ('ON_SALE', 'OFF_SALE')),
   CONSTRAINT `ck_product_3` CHECK (`product_type` IN ('GAME','DLC','BUNDLE')),
   KEY `idx_product_type_status` (`product_type`, `status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- FeaturedProduct: manually scheduled products of any product type.
+CREATE TABLE `featured_product` (
+  `product_id` INT NOT NULL,
+  `featured_date` DATE NOT NULL,
+  `sort_order` INT NOT NULL,
+  PRIMARY KEY (`product_id`, `featured_date`),
+  CONSTRAINT `fk_featured_product_product_id` FOREIGN KEY (`product_id`) REFERENCES `product` (`product_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `uq_featured_product_1` UNIQUE (`featured_date`, `sort_order`),
+  CONSTRAINT `ck_featured_product_1` CHECK (`sort_order` >= 1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Game

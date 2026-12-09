@@ -3,6 +3,7 @@ package com.example.sdeam.controller;
 import com.example.sdeam.dto.ProductDetailDTO;
 import com.example.sdeam.dto.ProductSearchItemDTO;
 import com.example.sdeam.dto.ProductSearchResultDTO;
+import com.example.sdeam.dto.StoreHomeDTO;
 import com.example.sdeam.entity.Tag;
 import com.example.sdeam.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,5 +40,11 @@ public class ProductController {
     public ProductDetailDTO getProductDetail(@PathVariable("productId")Integer productId)
     {
         return productService.getProductDetail(productId);
+    }
+
+    @GetMapping("/home")
+    public StoreHomeDTO getStoreHome()
+    {
+        return productService.getStoreHome();
     }
 }
