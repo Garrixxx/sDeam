@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -23,9 +24,12 @@ public class ProductController {
         return productService.getAllTags();
     }
 
-    @GetMapping("/search")
-    public List<ProductSearchItemDTO> searchItem(@RequestParam("keyword") String keyword)
+    @GetMapping("/search")                                                  //false表示非必填
+    public List<ProductSearchItemDTO> searchItem(@RequestParam(value = "keyword",required = false) String keyword,
+                                                 @RequestParam(value = "maxPrice",required = false)BigDecimal maxPrice,
+                                                 @RequestParam(value = "minPrice",required = false)BigDecimal minPrice,
+                                                 @RequestParam(value = "tagIds",required = false)List<Integer> tagIds)
     {
-        return productService.searchItem(keyword);
+        return productService.searchItem(keyword,maxPrice,minPrice,tagIds);
     }
 }

@@ -13,13 +13,34 @@
         <result column="final_price" property="finalPrice"/>
         <result column="discount_rate" property="discountRate"/>
     </resultMap>
-    <select id="searchByKeyword" resultMap="productSearchMap">
+    <select id="searchProducts" resultMap="productSearchMap">
         SELECT Product.product_id,
                name,cover_url,
                base_price AS original_price,
                discount_rate,
                ROUND(base_price * (1 - discount_rate),2) AS final_price
         FROM Product JOIN Game ON Product.product_id = Game.product_id
-        WHERE name LIKE CONCAT('%',#{keyword},'%') AND status = 'ON_SALE';
+        <where>
+            status = 'ON_SALE'
+            <if test="keyword != null and keyword != ''">
+                AND name LIKE CONCAT('%',#{keyword},'%')
+            </if>
+            <if test="maxPrice != null">
+                <!--xml文件中写小于号和小于等于需要转义，&lt；-->
+                AND (ROUND(base_price * (1 - discount_rate),2)) &lt;= #{maxPrice}
+            </if>
+            <if test="minPrice != null">
+                AND (ROUND(base_price * (1 - discount_rate),2)) >= #{minPrice}
+            </if>
+            <!--实现标签分类，foreach每次读取tagIds这个list里的一个,每个值用tagId表示-->
+            <if test="tagIds != null and tagIds.size() > 0">
+                <foreach collection="tagIds" item="tagId">
+                    AND Product.product_id IN (
+                        SELECT game_product_id
+                        FROM game_tag
+                        WHERE tag_id = #{tagId}）
+                </foreach>
+            </if>
+        </where>
     </select>
 </mapper>
