@@ -1,14 +1,12 @@
 package com.example.sdeam.controller;
 
+import com.example.sdeam.dto.ProductDetailDTO;
 import com.example.sdeam.dto.ProductSearchItemDTO;
 import com.example.sdeam.dto.ProductSearchResultDTO;
 import com.example.sdeam.entity.Tag;
 import com.example.sdeam.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -35,5 +33,11 @@ public class ProductController {
                                              @RequestParam(value = "pageSize",required = false)Integer pageSize)
     {
         return productService.searchItem(keyword,maxPrice,minPrice,tagIds,sort,page,pageSize);
+    }
+
+    @GetMapping("/products/{productId}")
+    public ProductDetailDTO getProductDetail(@PathVariable("productId")Integer productId)
+    {
+        return productService.getProductDetail(productId);
     }
 }

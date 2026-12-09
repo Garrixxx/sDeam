@@ -1,5 +1,6 @@
 package com.example.sdeam.service;
 
+import com.example.sdeam.dto.ProductDetailDTO;
 import com.example.sdeam.dto.ProductSearchItemDTO;
 import com.example.sdeam.dto.ProductSearchResultDTO;
 import com.example.sdeam.entity.Tag;
@@ -7,6 +8,13 @@ import com.example.sdeam.mapper.ProductMapper;
 import com.example.sdeam.mapper.TagMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.example.sdeam.dto.ProductDetailDTO;
+import com.example.sdeam.dto.GameDetailDTO;
+import com.example.sdeam.dto.DlcDetailDTO;
+import com.example.sdeam.dto.BundleDetailDTO;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -73,5 +81,102 @@ public class ProductService {
         long totalPages = total / pageSize + (total % pageSize == 0 ? 0 : 1); // 向上取整，避免加法溢出
         List<ProductSearchItemDTO> items = productMapper.searchProducts(keyword,maxPrice,minPrice,tagIds,sort,pageSize,offset);
         return new ProductSearchResultDTO(items,total,page,pageSize,totalPages);
+    }
+
+    //商品详情
+    public ProductDetailDTO getProductDetail(Integer productId) {
+
+        // 1. 校验商品ID
+        if (productId == null || productId <= 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "商品ID不合法");
+        }
+
+        // 2. 查询商品公共信息
+        ProductDetailDTO detail =
+                productMapper.getBasicDetail(productId);
+
+        // 商品不存在
+        if (detail == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "商品不存在");
+        }
+
+        // 商品价格数据异常
+        if (detail.getOriginalPrice() == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR, "商品价格数据异常");
+        }
+
+        // 3. 根据商品类型查询特有信息
+        switch (detail.getProductType()) {
+
+            case "GAME":
+
+                GameDetailDTO game =
+                        productMapper.getGameDetail(productId);
+
+                if (game == null) {
+                    throw new ResponseStatusException(
+                            HttpStatus.INTERNAL_SERVER_ERROR, "游戏数据异常");
+                }
+
+                game.setTags(productMapper.getGameTags(productId));
+
+                game.setScreenshots(
+                        productMapper.getGameScreenshots(productId));
+
+                game.setLanguages(
+                        productMapper.getGameLanguages(productId));
+
+                game.setFeatures(
+                        productMapper.getGameFeatures(productId));
+
+                game.setDlcs(
+                        productMapper.getGameDlcs(productId));
+
+                detail.setGame(game);
+                break;
+
+            case "DLC":
+
+                DlcDetailDTO dlc = new DlcDetailDTO();
+
+                dlc.setBaseGame(
+                        productMapper.getBaseGame(productId));
+
+                if (dlc.getBaseGame() == null) {
+                    throw new ResponseStatusException(
+                            HttpStatus.INTERNAL_SERVER_ERROR, "DLC本体数据异常");
+                }
+
+                detail.setDlc(dlc);
+                break;
+
+            case "BUNDLE":
+
+                BundleDetailDTO bundle = new BundleDetailDTO();
+
+                bundle.setComponents(
+                        productMapper.getBundleComponents(productId));
+
+                detail.setBundle(bundle);
+                break;
+
+            default:
+
+                throw new ResponseStatusException(
+                        HttpStatus.INTERNAL_SERVER_ERROR, "未知商品类型");
+        }
+
+        // 4. 查询关联捆绑包
+        // 只有游戏和DLC才可能被捆绑包包含
+        if (!"BUNDLE".equals(detail.getProductType())) {
+            detail.setRelatedBundles(
+                    productMapper.getRelatedBundles(productId));
+        }
+
+        // 5. 返回完整的商品详情
+        return detail;
     }
 }

@@ -14,6 +14,81 @@
         <result column="discount_rate" property="discountRate"/>
     </resultMap>
 
+    <!-- 商品公共信息映射 -->
+    <resultMap id="productDetailMap"
+               type="com.example.sdeam.dto.ProductDetailDTO">
+
+        <id column="product_id" property="productId"/>
+        <result column="name" property="name"/>
+        <result column="product_type" property="productType"/>
+        <result column="status" property="status"/>
+        <result column="cover_url" property="coverUrl"/>
+        <result column="short_description" property="shortDescription"/>
+        <result column="detailed_description" property="detailedDescription"/>
+
+        <!-- 价格 -->
+        <result column="original_price" property="originalPrice"/>
+        <result column="discount_rate" property="discountRate"/>
+        <result column="final_price" property="finalPrice"/>
+
+        <!-- 评价统计 -->
+        <result column="review_count" property="reviewCount"/>
+        <result column="recommended_count" property="recommendedCount"/>
+        <result column="positive_rate" property="positiveRate"/>
+
+    </resultMap>
+
+    <!-- 游戏特有信息映射 -->
+    <resultMap id="gameDetailMap"
+               type="com.example.sdeam.dto.GameDetailDTO">
+
+        <result column="release_date" property="releaseDate"/>
+        <result column="developer" property="developer"/>
+        <result column="publisher" property="publisher"/>
+        <result column="minimum_requirements" property="minimumRequirements"/>
+        <result column="recommended_requirements" property="recommendedRequirements"/>
+
+    </resultMap>
+
+    <!-- 标签映射 -->
+    <resultMap id="gameTagMap"
+               type="com.example.sdeam.entity.Tag">
+
+        <id column="tag_id" property="tagId"/>
+        <result column="name" property="name"/>
+
+    </resultMap>
+
+    <!-- 截图映射 -->
+    <resultMap id="gameScreenshotMap"
+               type="com.example.sdeam.entity.GameScreenshot">
+
+        <id column="screenshot_id" property="screenshotId"/>
+        <result column="game_product_id" property="gameProductId"/>
+        <result column="image_url" property="imageUrl"/>
+        <result column="sort_order" property="sortOrder"/>
+
+    </resultMap>
+
+    <!-- 语言映射 -->
+    <resultMap id="languageSupportMap"
+               type="com.example.sdeam.dto.LanguageSupportDTO">
+
+        <id column="language_id" property="languageId"/>
+        <result column="name" property="name"/>
+
+    </resultMap>
+
+    <!-- 功能映射 -->
+    <resultMap id="gameFeatureMap"
+               type="com.example.sdeam.entity.Feature">
+
+        <id column="feature_id" property="featureId"/>
+        <result column="name" property="name"/>
+        <result column="icon_url" property="iconUrl"/>
+
+    </resultMap>
+
     <!--统一基础价来源；各分支一件商品一行，UNION ALL 不会丢失同价商品-->
     <sql id="productPrices">
         SELECT p.product_id, g.base_price, g.release_date
@@ -106,5 +181,172 @@
     <select id="countProducts" resultType="long">
         SELECT COUNT(*)
         <include refid="searchConditions"/>
+    </select>
+
+
+    <!-- 商品摘要所需的查询列 -->
+    <sql id="detailSummaryColumns">
+        p.product_id,
+        p.name,
+        p.cover_url,
+        prices.base_price AS original_price,
+        p.discount_rate,
+        ROUND(prices.base_price * (1 - p.discount_rate), 2) AS final_price
+    </sql>
+
+    <!-- 商品及其统一价格来源 -->
+    <sql id="detailProductSource">
+        FROM product p
+        LEFT JOIN (
+        <include refid="productPrices"/>
+        ) prices ON p.product_id = prices.product_id
+    </sql>
+    <select id="getBasicDetail" resultMap="productDetailMap">
+
+        SELECT
+        <include refid="detailSummaryColumns"/>,
+        p.product_type,
+        p.status,
+        p.short_description,
+        p.detailed_description,
+
+        COALESCE(r.review_count, 0) AS review_count,
+        COALESCE(r.recommended_count, 0) AS recommended_count,
+        r.positive_rate
+
+        <include refid="detailProductSource"/>
+
+        LEFT JOIN (
+        SELECT product_id,
+        COUNT(*) AS review_count,
+        SUM(recommended) AS recommended_count,
+        ROUND(AVG(CAST(recommended AS DECIMAL(20,10))) * 100, 2)
+        AS positive_rate
+        FROM review
+        WHERE product_id = #{productId}
+        GROUP BY product_id
+        ) r ON p.product_id = r.product_id
+
+        WHERE p.product_id = #{productId}
+
+    </select>
+    <select id="getGameDetail" resultMap="gameDetailMap">
+
+        SELECT release_date,
+        developer,
+        publisher,
+        minimum_requirements,
+        recommended_requirements
+
+        FROM game
+
+        WHERE product_id = #{productId}
+
+    </select>
+    <select id="getGameTags" resultMap="gameTagMap">
+
+        SELECT t.tag_id, t.name
+
+        FROM game_tag gt
+        JOIN tag t ON gt.tag_id = t.tag_id
+
+        WHERE gt.game_product_id = #{productId}
+
+        ORDER BY t.tag_id
+
+    </select>
+    <select id="getGameScreenshots" resultMap="gameScreenshotMap">
+
+        SELECT screenshot_id,
+        game_product_id,
+        image_url,
+        sort_order
+
+        FROM game_screenshot
+
+        WHERE game_product_id = #{productId}
+
+        ORDER BY sort_order, screenshot_id
+
+    </select>
+    <select id="getGameLanguages" resultMap="languageSupportMap">
+
+        SELECT l.language_id, l.name
+
+        FROM game_language gl
+        JOIN language l ON gl.language_id = l.language_id
+
+        WHERE gl.game_product_id = #{productId}
+
+        ORDER BY l.language_id
+
+    </select>
+    <select id="getGameFeatures" resultMap="gameFeatureMap">
+
+        SELECT f.feature_id,
+        f.name,
+        f.icon_url
+
+        FROM game_feature gf
+        JOIN feature f ON gf.feature_id = f.feature_id
+
+        WHERE gf.game_product_id = #{productId}
+
+        ORDER BY f.feature_id
+
+    </select>
+    <select id="getGameDlcs" resultMap="productSearchMap">
+
+        SELECT <include refid="detailSummaryColumns"/>
+
+        <include refid="detailProductSource"/>
+
+        JOIN dlc d ON p.product_id = d.product_id
+
+        WHERE d.game_product_id = #{productId}
+        AND p.status = 'ON_SALE'
+
+        ORDER BY p.product_id
+
+    </select>
+    <select id="getBaseGame" resultMap="productSearchMap">
+
+        SELECT <include refid="detailSummaryColumns"/>
+
+        <include refid="detailProductSource"/>
+
+        JOIN dlc d ON p.product_id = d.game_product_id
+
+        WHERE d.product_id = #{productId}
+
+    </select>
+    <select id="getBundleComponents" resultMap="productSearchMap">
+
+        SELECT <include refid="detailSummaryColumns"/>
+
+        <include refid="detailProductSource"/>
+
+        JOIN bundle_component bc
+        ON p.product_id = bc.component_product_id
+
+        WHERE bc.bundle_product_id = #{productId}
+
+        ORDER BY p.product_id
+
+    </select>
+    <select id="getRelatedBundles" resultMap="productSearchMap">
+
+        SELECT <include refid="detailSummaryColumns"/>
+
+        <include refid="detailProductSource"/>
+
+        JOIN bundle_component bc
+        ON p.product_id = bc.bundle_product_id
+
+        WHERE bc.component_product_id = #{productId}
+        AND p.status = 'ON_SALE'
+
+        ORDER BY p.product_id
+
     </select>
 </mapper>

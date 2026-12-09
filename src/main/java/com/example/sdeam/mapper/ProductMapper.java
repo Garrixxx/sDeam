@@ -4,6 +4,12 @@ import com.example.sdeam.dto.ProductSearchItemDTO;
 import com.example.sdeam.entity.Product;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import com.example.sdeam.dto.ProductDetailDTO;
+import com.example.sdeam.dto.GameDetailDTO;
+import com.example.sdeam.dto.LanguageSupportDTO;
+import com.example.sdeam.entity.Tag;
+import com.example.sdeam.entity.GameScreenshot;
+import com.example.sdeam.entity.Feature;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -24,4 +30,45 @@ public interface ProductMapper {
                        @Param("maxPrice")BigDecimal maxPrice,
                        @Param("minPrice")BigDecimal minPrice,
                        @Param("tagIds")List<Integer> tagIds);
+
+    //下面是游戏详情页相关的方法，分这么多是为了避免多对多带来的麻烦
+    // 查询商品公共信息、价格及评价统计
+    ProductDetailDTO getBasicDetail(
+            @Param("productId") Integer productId);
+
+    // 查询游戏特有信息
+    GameDetailDTO getGameDetail(
+            @Param("productId") Integer productId);
+
+    // 查询游戏标签
+    List<Tag> getGameTags(
+            @Param("productId") Integer productId);
+
+    // 查询游戏截图
+    List<GameScreenshot> getGameScreenshots(
+            @Param("productId") Integer productId);
+
+    // 查询游戏支持的语言
+    List<LanguageSupportDTO> getGameLanguages(
+            @Param("productId") Integer productId);
+
+    // 查询游戏支持的功能
+    List<Feature> getGameFeatures(
+            @Param("productId") Integer productId);
+
+    // 查询游戏拥有的DLC
+    List<ProductSearchItemDTO> getGameDlcs(
+            @Param("productId") Integer productId);
+
+    // 查询DLC所属的本体游戏
+    ProductSearchItemDTO getBaseGame(
+            @Param("productId") Integer productId);
+
+    // 查询捆绑包中的组成商品
+    List<ProductSearchItemDTO> getBundleComponents(
+            @Param("productId") Integer productId);
+
+    // 查询包含当前商品的捆绑包
+    List<ProductSearchItemDTO> getRelatedBundles(
+            @Param("productId") Integer productId);
 }
