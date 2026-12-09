@@ -28,8 +28,9 @@ public class ProductController {
     public List<ProductSearchItemDTO> searchItem(@RequestParam(value = "keyword",required = false) String keyword,
                                                  @RequestParam(value = "maxPrice",required = false)BigDecimal maxPrice,
                                                  @RequestParam(value = "minPrice",required = false)BigDecimal minPrice,
-                                                 @RequestParam(value = "tagIds",required = false)List<Integer> tagIds)
+                                                 @RequestParam(value = "tagIds",required = false)List<Integer> tagIds,
+                                                 @RequestParam(value = "sort",required = false)String sort)
     {
-        return productService.searchItem(keyword,maxPrice,minPrice,tagIds);
+        return productService.searchItem(keyword,maxPrice,minPrice,tagIds,sort);
     }
 }

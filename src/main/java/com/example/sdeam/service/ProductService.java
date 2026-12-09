@@ -23,7 +23,7 @@ public class ProductService {
         return tagMapper.findAll();
     }
 
-    public List<ProductSearchItemDTO> searchItem(String keyword, BigDecimal maxPrice, BigDecimal minPrice, List<Integer> tagIds)
+    public List<ProductSearchItemDTO> searchItem(String keyword, BigDecimal maxPrice, BigDecimal minPrice, List<Integer> tagIds,String sort)
     {
         //bigdecimal不能用比较符
         //由于允许不传入价格参数，如果不写！=null，在调用compareTo的时候可能会出现空指针异常
@@ -50,6 +50,6 @@ public class ProductService {
             keyword = keyword.trim();//去除首尾空格
         }
 
-        return productMapper.searchProducts(keyword,maxPrice,minPrice,tagIds);
+        return productMapper.searchProducts(keyword,maxPrice,minPrice,tagIds,sort);
     }
 }

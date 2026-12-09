@@ -18,7 +18,9 @@
                name,cover_url,
                base_price AS original_price,
                discount_rate,
-               ROUND(base_price * (1 - discount_rate),2) AS final_price
+               ROUND(base_price * (1 - discount_rate),2) AS final_price,
+               release_date,
+
         FROM Product JOIN Game ON Product.product_id = Game.product_id
         <where>
             status = 'ON_SALE'
@@ -42,5 +44,21 @@
                 </foreach>
             </if>
         </where>
+        <choose>
+            <!--价格相同时根据id排序-->
+            <when test="sort == 'price_asc'">
+                ORDER BY final_price, Product.product_id
+            </when>
+            <when test="sort == 'price_desc'">
+                ORDER BY final_price DESC, Product.product_id
+            </when>
+            <when test="sort == 'release_desc'">
+                ORDER BY release_date DESC, Product.product_id
+            </when>
+            <!--TODO: 好评率排序-->
+            <otherwise>
+                ORDER BY Product.product_id
+            </otherwise>
+        </choose>
     </select>
 </mapper>

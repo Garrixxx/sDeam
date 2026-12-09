@@ -14,5 +14,6 @@ public interface ProductMapper {
     List<ProductSearchItemDTO> searchProducts(@Param("keyword")String keyword,
                                               @Param("maxPrice")BigDecimal maxPrice,
                                               @Param("minPrice")BigDecimal minPrice,
-                                              @Param("tagIds")List<Integer> tagIds);
+                                              @Param("tagIds")List<Integer> tagIds,
+                                              @Param("sort")String sort);
 }
