@@ -70,8 +70,8 @@ public class ProductService {
         long offset = (long) (page - 1)*pageSize;
         //total是有多少条符合条件的，totalpages是要多少页
         long total = productMapper.countProducts(keyword,maxPrice,minPrice,tagIds);
-        long totalPages = (total + pageSize -1) / pageSize; // 向上取整
+        long totalPages = total / pageSize + (total % pageSize == 0 ? 0 : 1); // 向上取整，避免加法溢出
         List<ProductSearchItemDTO> items = productMapper.searchProducts(keyword,maxPrice,minPrice,tagIds,sort,pageSize,offset);
-        return new ProductSearchResultDTO(items,total,page,pageSize,totalPages)
+        return new ProductSearchResultDTO(items,total,page,pageSize,totalPages);
     }
 }

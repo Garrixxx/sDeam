@@ -14,9 +14,36 @@
         <result column="discount_rate" property="discountRate"/>
     </resultMap>
 
-    <!--便于代码复用-->
+    <!--统一基础价来源；各分支一件商品一行，UNION ALL 不会丢失同价商品-->
+    <sql id="productPrices">
+        SELECT p.product_id, g.base_price, g.release_date
+        FROM `product` p JOIN `game` g ON p.product_id = g.product_id
+        WHERE p.product_type = 'GAME'
+        UNION ALL
+        SELECT p.product_id, d.base_price, NULL AS release_date
+        FROM `product` p JOIN `dlc` d ON p.product_id = d.product_id
+        WHERE p.product_type = 'DLC'
+        UNION ALL
+        SELECT b.product_id,
+               SUM(CASE WHEN cp.product_type = 'GAME' THEN g.base_price
+                        WHEN cp.product_type = 'DLC' THEN d.base_price END) AS base_price,
+               NULL AS release_date
+        FROM `bundle` b
+        JOIN `product` p ON p.product_id = b.product_id AND p.product_type = 'BUNDLE'
+        JOIN `bundle_component` bc ON bc.bundle_product_id = b.product_id
+        JOIN `product` cp ON cp.product_id = bc.component_product_id
+        LEFT JOIN `game` g ON g.product_id = cp.product_id AND cp.product_type = 'GAME'
+        LEFT JOIN `dlc` d ON d.product_id = cp.product_id AND cp.product_type = 'DLC'
+        GROUP BY b.product_id
+        <!--不将空包、嵌套包或缺失基础价的损坏数据当作正常价格-->
+        HAVING COUNT(*) = COUNT(CASE WHEN cp.product_type = 'GAME' THEN g.base_price
+                                    WHEN cp.product_type = 'DLC' THEN d.base_price END)
+    </sql>
+
+    <!--便于代码复用，计数与分页查询使用完全相同的价格来源及筛选条件-->
     <sql id="searchConditions">
-        FROM Product JOIN Game ON Product.product_id = Game.product_id
+        FROM `product` Product
+        JOIN (<include refid="productPrices"/>) prices ON Product.product_id = prices.product_id
         <where>
             status = 'ON_SALE'
             <if test="keyword != null and keyword != ''">
@@ -34,7 +61,7 @@
                 <foreach collection="tagIds" item="tagId">
                     AND Product.product_id IN (
                     SELECT game_product_id
-                    FROM game_tag
+                    FROM `game_tag`
                     WHERE tag_id = #{tagId})
                 </foreach>
             </if>
@@ -47,6 +74,12 @@
                discount_rate,
                ROUND(base_price * (1 - discount_rate),2) AS final_price,
                release_date
+        <if test="sort == 'rating_desc'">
+               <!--相关聚合子查询只返回一个值，不展开评测明细；无评测时 AVG 为 NULL。
+                   先转高精度小数，避免整数 AVG 默认四位小数把接近的好评率当作相同。-->
+               , (SELECT AVG(CAST(r.recommended AS DECIMAL(30,20)))
+                  FROM `review` r WHERE r.product_id = Product.product_id) AS positive_rate
+        </if>
         <!--被引用的代码会原地展开-->
         <include refid="searchConditions"/>
         <choose>
@@ -58,9 +91,11 @@
                 ORDER BY final_price DESC, Product.product_id
             </when>
             <when test="sort == 'release_desc'">
-                ORDER BY release_date DESC, Product.product_id
+                ORDER BY release_date IS NULL, release_date DESC, Product.product_id
             </when>
-            <!--TODO: 好评率排序-->
+            <when test="sort == 'rating_desc'">
+                ORDER BY positive_rate IS NULL, positive_rate DESC, Product.product_id
+            </when>
             <otherwise>
                 ORDER BY Product.product_id
             </otherwise>

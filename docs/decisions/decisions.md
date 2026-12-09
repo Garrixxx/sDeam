@@ -89,3 +89,13 @@
 - 影响范围：部分替代 DEC-006 的搜索契约待审边界，以及 V0.1 中对应的未确认建议；同步搜索相关前端设计，保留其他未确认接口差异。
 - 状态：已确认
 - 相关文件：[商品浏览契约](../design/product-browsing-api.md)、[前端设计入口](../design/frontend/README.md)、[交互规范](../design/frontend/interactions.md)。依据为用户 2026-12-09 的本次明确要求，不将静态代码检查视为运行验收。
+
+## DEC-009 | 2026-12-09 | 搜索沿用现有 DTO 与分页并统一三类商品
+
+- 背景与问题：旧草案的包装、金额字符串及12/50分页与用户现有代码不同，搜索尚缺 DLC、Bundle 及好评率排序。
+- 最终决定：按本次明确开发任务保留现有分层、DTO、MyBatis XML/ResultMap、参数预处理及20/100分页；三类商品统一搜索，Bundle 按组成基础价合计后仅用自身折扣，标签不继承，好评率动态聚合且无评测最后。精确契约维护于[第5节](../design/product-browsing-api.md#5-搜索与筛选商品当前实现)。
+- 决策原因：用户明确要求基于本人代码增量补齐，契约以真实实现为准，便于课程学习与前端对接。
+- 备选方案：旧草案的响应包装、扩充 DTO、分页依赖均未采用；不扩大到其他接口。
+- 影响范围：补充 DEC-008，替代 DEC-006 中搜索响应、分页与类型覆盖仍待审的部分；其他接口待审状态及技术选择保持原有边界。
+- 状态：已确认
+- 相关文件：[搜索契约](../design/product-browsing-api.md)、[ProductMapper.xml](../../src/main/resources/mapper/ProductMapper.xml)、[ProductService.java](../../src/main/java/com/example/sdeam/service/ProductService.java)。确认依据为用户本次《商品搜索接口剩余功能开发任务》，不推断其他方案获得批准。
