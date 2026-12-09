@@ -1,6 +1,7 @@
 package com.example.sdeam.controller;
 
 import com.example.sdeam.dto.ProductSearchItemDTO;
+import com.example.sdeam.dto.ProductSearchResultDTO;
 import com.example.sdeam.entity.Tag;
 import com.example.sdeam.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,12 +26,14 @@ public class ProductController {
     }
 
     @GetMapping("/search")                                                  //false表示非必填
-    public List<ProductSearchItemDTO> searchItem(@RequestParam(value = "keyword",required = false) String keyword,
-                                                 @RequestParam(value = "maxPrice",required = false)BigDecimal maxPrice,
-                                                 @RequestParam(value = "minPrice",required = false)BigDecimal minPrice,
-                                                 @RequestParam(value = "tagIds",required = false)List<Integer> tagIds,
-                                                 @RequestParam(value = "sort",required = false)String sort)
+    public ProductSearchResultDTO searchItem(@RequestParam(value = "keyword",required = false) String keyword,
+                                             @RequestParam(value = "maxPrice",required = false)BigDecimal maxPrice,
+                                             @RequestParam(value = "minPrice",required = false)BigDecimal minPrice,
+                                             @RequestParam(value = "tagIds",required = false)List<Integer> tagIds,
+                                             @RequestParam(value = "sort",required = false)String sort,
+                                             @RequestParam(value = "page",required = false)Integer page,
+                                             @RequestParam(value = "pageSize",required = false)Integer pageSize)
     {
-        return productService.searchItem(keyword,maxPrice,minPrice,tagIds,sort);
+        return productService.searchItem(keyword,maxPrice,minPrice,tagIds,sort,page,pageSize);
     }
 }

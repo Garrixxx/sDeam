@@ -10,10 +10,18 @@ import java.util.List;
 
 @Mapper
 public interface ProductMapper {
-                                                //param中的变量名用在xml中，通过“#{keyword}”
+    //用来查询指定条件的商品，最多返回20条
+                                            //param中的变量名用在xml中，通过“#{keyword}”
     List<ProductSearchItemDTO> searchProducts(@Param("keyword")String keyword,
                                               @Param("maxPrice")BigDecimal maxPrice,
                                               @Param("minPrice")BigDecimal minPrice,
                                               @Param("tagIds")List<Integer> tagIds,
-                                              @Param("sort")String sort);
+                                              @Param("sort")String sort,
+                                              @Param("pageSize")Integer pageSize,
+                                              @Param("offset") Long offset);
+    //返回一共有多少商品符合条件
+    Long countProducts(@Param("keyword")String keyword,
+                       @Param("maxPrice")BigDecimal maxPrice,
+                       @Param("minPrice")BigDecimal minPrice,
+                       @Param("tagIds")List<Integer> tagIds);
 }

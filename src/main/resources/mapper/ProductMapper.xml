@@ -13,14 +13,9 @@
         <result column="final_price" property="finalPrice"/>
         <result column="discount_rate" property="discountRate"/>
     </resultMap>
-    <select id="searchProducts" resultMap="productSearchMap">
-        SELECT Product.product_id,
-               name,cover_url,
-               base_price AS original_price,
-               discount_rate,
-               ROUND(base_price * (1 - discount_rate),2) AS final_price,
-               release_date,
 
+    <!--便于代码复用-->
+    <sql id="searchConditions">
         FROM Product JOIN Game ON Product.product_id = Game.product_id
         <where>
             status = 'ON_SALE'
@@ -38,12 +33,22 @@
             <if test="tagIds != null and tagIds.size() > 0">
                 <foreach collection="tagIds" item="tagId">
                     AND Product.product_id IN (
-                        SELECT game_product_id
-                        FROM game_tag
-                        WHERE tag_id = #{tagId}）
+                    SELECT game_product_id
+                    FROM game_tag
+                    WHERE tag_id = #{tagId})
                 </foreach>
             </if>
         </where>
+    </sql>
+    <select id="searchProducts" resultMap="productSearchMap">
+        SELECT Product.product_id,
+               name,cover_url,
+               base_price AS original_price,
+               discount_rate,
+               ROUND(base_price * (1 - discount_rate),2) AS final_price,
+               release_date
+        <!--被引用的代码会原地展开-->
+        <include refid="searchConditions"/>
         <choose>
             <!--价格相同时根据id排序-->
             <when test="sort == 'price_asc'">
@@ -60,5 +65,11 @@
                 ORDER BY Product.product_id
             </otherwise>
         </choose>
+        LIMIT #{pageSize} OFFSET #{offset}
+    </select>
+    <!--只需要返回一个值，所以只要让mybaits把结果映射成一个值就行-->
+    <select id="countProducts" resultType="long">
+        SELECT COUNT(*)
+        <include refid="searchConditions"/>
     </select>
 </mapper>
