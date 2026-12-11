@@ -35,3 +35,5 @@
 - 2026-12-09 真实数据填充：已落库与资源/评价清单见[采集和验收报告](../../sql/catalog/REPORT.md)，可复现工具见[操作说明](../../scripts/catalog/README.md)。首页实际参数及课程模拟评测拥有例外按本次任务确认，见DEC-012；旧任务的未部署描述保留为历史批次，不代表当前状态。
 
 - 商品浏览前端已完成真实运行验收，入口见[启动说明](../../frontend/README.md)和[验收材料](../acceptance/store/README.md)；当前状态统一见status，历史开发记录不作为当前阻塞。
+
+- 2026-12-11 评论模块：[接口与联调](review/README.md)确定本次评论详细契约；公开list可运行，四个登录控制器待认证合并，验收见[独立库报告](../acceptance/review/README.md)。不替代商品聚合统计或Library写入设计。

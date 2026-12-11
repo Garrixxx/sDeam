@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.sdeam.mapper.ReviewMapper">
+    <resultMap id="reviewMap" type="com.example.sdeam.dto.ReviewDTO">
+        <id column="review_id" property="reviewId"/>
+        <result column="user_id" property="userId"/>
+        <result column="product_id" property="productId"/>
+        <result column="username" property="username"/>
+        <result column="recommended" property="recommended"/>
+        <result column="content" property="content"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+    <sql id="columns">r.review_id, r.user_id, r.product_id, u.username, r.recommended,
+        r.content, r.created_at, r.updated_at</sql>
+    <sql id="conditions">r.product_id = #{productId}
+        <if test="recommended != null">AND r.recommended = #{recommended}</if>
+    </sql>
+    <select id="productExists" resultType="boolean">
+        SELECT EXISTS(SELECT 1 FROM `product` WHERE product_id = #{productId})
+    </select>
+    <select id="ownsProduct" resultType="boolean">
+        SELECT EXISTS(SELECT 1 FROM `library` WHERE user_id = #{userId} AND product_id = #{productId})
+    </select>
+    <!-- 与退款删除同一拥有行互斥；本模块不写 Library。 -->
+    <select id="lockOwnership" resultType="int">
+        SELECT library_id FROM `library` WHERE user_id = #{userId} AND product_id = #{productId} FOR UPDATE
+    </select>
+    <select id="findById" resultMap="reviewMap">
+        SELECT <include refid="columns"/> FROM `review` r JOIN `user` u ON u.user_id=r.user_id
+        WHERE r.review_id=#{reviewId}
+    </select>
+    <select id="findMine" resultMap="reviewMap">
+        SELECT <include refid="columns"/> FROM `review` r JOIN `user` u ON u.user_id=r.user_id
+        WHERE r.user_id=#{userId} AND r.product_id=#{productId}
+    </select>
+    <select id="count" resultType="long">
+        SELECT COUNT(*) FROM `review` r WHERE <include refid="conditions"/>
+    </select>
+    <select id="list" resultMap="reviewMap">
+        SELECT <include refid="columns"/> FROM `review` r JOIN `user` u ON u.user_id=r.user_id
+        WHERE <include refid="conditions"/>
+        <choose>
+            <when test="sort == 'oldest'">ORDER BY r.created_at ASC, r.review_id ASC</when>
+            <otherwise>ORDER BY r.created_at DESC, r.review_id DESC</otherwise>
+        </choose>
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="reviewId">
+        INSERT INTO `review` (user_id, product_id, recommended, content, created_at, updated_at)
+        VALUES (#{userId}, #{productId}, #{recommended}, #{content}, #{createdAt}, #{updatedAt})
+    </insert>
+    <update id="update">
+        UPDATE `review` SET recommended=#{recommended}, content=#{content}, updated_at=#{updatedAt}
+        WHERE review_id=#{reviewId} AND user_id=#{userId}
+    </update>
+    <delete id="delete">
+        DELETE FROM `review` WHERE review_id=#{reviewId} AND user_id=#{userId}
+    </delete>
+</mapper>

@@ -28,7 +28,7 @@
 | LIB-001 | 游戏库查询与拥有关系 | 待开始 | [接口报告入口](../design/README.md)，接口 08 | 当前无实现，依赖数据库与交易规则 |
 | ORDER-001 | 购买、赠送、付款及订单查询 | 待开始 | [实体设计](../design/entities.md)、[决策记录](../decisions/decisions.md)、报告接口 09～12 | 已有订单、支付、礼物及状态历史实体；接口与业务逻辑未实现，支付方案等仍待确认 |
 | REFUND-001 | 退款 | 待开始 | [实体设计](../design/entities.md)、[决策记录](../decisions/decisions.md)、报告接口 13 | 仅独立购买的游戏可申请退款已确认；退款期限等仍待确认，尚无业务实现 |
-| REVIEW-001 | 商品评价 | 待开始 | [实体设计](../design/entities.md)、报告接口 14 | 已有 Review 实体；评测资格校验与增删改查未实现；搜索好评率排序已用 SQL 聚合 |
+| REVIEW-001 | 商品评价 | 待验证 | [评论契约](../design/review/README.md)、[验收](../acceptance/review/README.md) | 业务层及公开list已实现，隔离MySQL完整24项测试通过；四个登录接口模板待正式SecurityUtils与权限/CSRF集成，Bundle资格待联调 |
 | ADMIN-001 | 后台游戏维护与订单查询 | 待开始 | [接口报告入口](../design/README.md)，接口 15～20 | 当前无实现 |
 | UI-001 | 编写前端视觉、组件及交互规范初稿 | 已完成 | [前端设计索引](../design/frontend/README.md)、[检查记录](../design/frontend/verification.md) | 初稿已检查，不代表用户定稿；原报告补回后需再核对接口 |
 | UI-002 | 制作六页效果图与组件/商品变体附图 | 已完成 | [页面布局及图片入口](../design/frontend/page-layouts.md)、[检查记录](../design/frontend/verification.md) | 七张PNG及对应SVG已输出检查；媒体为宣传图裁切，现场Steam比对仍受限 |
@@ -54,3 +54,7 @@
 ## 2026-12-11 当前复核补充
 
 全89件商品详情HTTP通过，但旧下架商品有39封面、90截图及3功能图标缺失，尚未补图；新目录40Game各5截图正常，DLC/Bundle无独立截图模型，详情现说明封面与截图区别。已按本次要求更新4组合包展示文案，其他数据不变；字体与桌面间距微调并通过6种宽度检查。详见[复核记录](../acceptance/store/review-2026-12-11.md)。
+
+## 评论独立分支交付（2026-12-11）
+
+feature/review基于b1a7e60；评论业务与公开接口已验证，正式登录接口仍待集成，不代表main工作区已接入。详见[评论验收](../acceptance/review/README.md)。其他模块进度保持原记录，本分支不推断并行用户模块完成状态。
