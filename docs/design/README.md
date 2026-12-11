@@ -41,3 +41,5 @@
 
 
 - 评论模块：[接口与联调](review/README.md)、[后端验收](../acceptance/review/README.md)。
+
+- 2026-12-11前端集成：[用户/社交/评论验收](../acceptance/frontend-user-review/README.md)与[技术实现](frontend/technical-design.md)。评论五接口均已接入正式认证；用户确认好友搜索relationStatus和收到申请requesterUsername，精确契约见user-module.md。原独立分支交付状态保留在历史验收。

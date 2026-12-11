@@ -6,7 +6,7 @@
 
 独立分支 `feature/review`，基于 `b1a7e60`。分支未包含 main 工作区尚未提交的用户模块，未修改 pom、配置、SecurityConfig、用户/好友/消息/商品代码或 SQL 表结构。
 
-**当前运行源码仅注册 GET /api/review/list。** 四个登录接口的业务 Service 已实现，控制器在 [ReviewAccountController.java.template](ReviewAccountController.java.template)，待正式 SecurityUtils 合并后启用。直接调用这些尚未注册的路径不代表认证检查成功，当前通常返回404/405。不能把本次交付描述为五个接口均已上线。
+2026-12-11前端集成分支已合并feature/review与main现有认证，按原模板启用ReviewAccountController，并将其加入ReviewExceptionHandler范围。五个接口均已注册，使用正式SecurityUtils；未改变SecurityConfig。独立分支原始交付边界见[历史验收](../../acceptance/review/README.md)，本轮运行验证见[前端联调](../../acceptance/frontend-user-review/README.md)。
 
 ## 接口约定
 
@@ -15,10 +15,10 @@
 | 方法/路径 | 参数 | 成功响应 | 当前状态 |
 | --- | --- | --- | --- |
 | GET /api/review/list | productId必填；recommended可选true/false；sort=newest/oldest，默认newest；page默认1，pageSize默认20，最大100 | 200 ReviewPageDTO | 已实现可运行，公开 |
-| GET /api/review/mine | productId必填 | 200 MyReviewDTO | 待认证接入 |
-| POST /api/review | JSON productId、recommended、content | 201 ReviewDTO | 待认证接入 |
-| PUT /api/review/{reviewId} | JSON recommended、content | 200 ReviewDTO | 待认证接入 |
-| DELETE /api/review/{reviewId} | 正整数reviewId | 204，无响应体 | 待认证接入 |
+| GET /api/review/mine | productId必填 | 200 MyReviewDTO | 已接入正式认证 |
+| POST /api/review | JSON productId、recommended、content | 201 ReviewDTO | 已接入正式认证 |
+| PUT /api/review/{reviewId} | JSON recommended、content | 200 ReviewDTO | 已接入正式认证 |
+| DELETE /api/review/{reviewId} | 正整数reviewId | 204，无响应体 | 已接入正式认证 |
 
 page小于1时归1；pageSize小于1时归20，大于100截为100；越界页返回空items但保留total。非法数字/布尔绑定400；非法sort400。排序按 created_at，再按 review_id 同向排序，不使用更新时间排序。筛选true/false同时影响items和total。商品存在但无评价返回空页，商品不存在404，下架商品仍可查看。分页为普通offset分页，并发增删时不同请求间数据可能变化。
 
@@ -48,7 +48,7 @@ mine示例：
 
 数据库设计已有“Library只记录Game/DLC，捆绑包购买写入组成项”的规则，而本次任务规定未联调前按直接商品Library记录判断。因此正常Bundle用户暂无可用拥有记录时不可发表/修改Bundle评价。**不以拥有全部组成项推断购买过Bundle**；退款后也不删除历史评价。该问题必须由交易/用户负责人确认集成策略，不能默默改变已有拥有模型。测试中的Bundle直接拥有场景仅验证临时规则，不代表交易规则获批。
 
-## 用户模块集成清单
+## 用户模块集成清单（本轮已落实，保留接入说明）
 
 1. 用户模块正式合并，确认 `com.example.sdeam.security.SecurityUtils.getCurrentUserId()` 返回Integer，未登录拒绝；本次不复制main未提交代码。
 2. 将本目录模板复制为 `src/main/java/com/example/sdeam/controller/ReviewAccountController.java`，将ReviewExceptionHandler的assignableTypes改为 `{ReviewController.class, ReviewAccountController.class}`。这是接入正式认证的控制器源码，不是生产认证替身。

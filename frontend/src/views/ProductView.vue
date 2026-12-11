@@ -6,6 +6,7 @@ import DOMPurify from 'dompurify'
 import { getProduct } from '../api/store.js'
 import { useResource } from '../composables/useResource.js'
 import { typeNames, reviewText } from '../utils/catalog.js'
+import ReviewSection from '../components/ReviewSection.vue'
 import ResourceState from '../components/ResourceState.vue'
 import ProductImage from '../components/ProductImage.vue'
 import ProductList from '../components/ProductList.vue'
@@ -15,6 +16,13 @@ const product = resource.data
 watch(() => route.params.id, id => { active.value = 0; resource.reload(id) }, { immediate: true })
 const pictures = computed(() => product.value?.game?.screenshots?.length ? product.value.game.screenshots.map(s => s.imageUrl) : product.value?.coverUrl ? [product.value.coverUrl] : [])
 const description = computed(() => DOMPurify.sanitize(marked.parse(product.value?.detailedDescription || ''), { FORBID_TAGS: ['img', 'iframe', 'style', 'form', 'input'], FORBID_ATTR: ['style'] }))
+async function refreshStats() {
+  const id = route.params.id
+  statsError.value = ''
+  try { const latest = await getProduct(id); if (route.params.id === id && product.value) Object.assign(product.value, { reviewCount: latest.reviewCount, recommendedCount: latest.recommendedCount, positiveRate: latest.positiveRate }) }
+  catch (e) { statsError.value = e.message }
+}
+const statsError = ref('')
 function move(n) { if (pictures.value.length) active.value = (active.value + n + pictures.value.length) % pictures.value.length }
 </script>
 <template>
@@ -33,6 +41,7 @@ function move(n) { if (pictures.value.length) active.value = (active.value + n +
         <section v-if="product.detailedDescription"><h2>关于这款{{ typeNames[product.productType] }}</h2><div class="markdown" v-html="description" /></section>
         <section v-if="product.game"><h2>系统需求</h2><div class="requirements"><div><h3>最低配置</h3><p>{{ product.game.minimumRequirements || '尚无公开配置信息' }}</p></div><div><h3>推荐配置</h3><p>{{ product.game.recommendedRequirements || '尚无公开配置信息' }}</p></div></div></section>
       </div><aside><section v-if="product.game?.features.length" class="side-panel"><h3>游戏功能</h3><div v-for="feature in product.game.features" :key="feature.featureId" class="feature"><ProductImage :src="feature.iconUrl" :name="feature.name" /><span>{{ feature.name }}</span></div></section><section v-if="product.game?.languages.length" class="side-panel"><h3>语言支持</h3><p v-for="language in product.game.languages" :key="language.languageId">{{ language.name }}</p></section><section class="side-panel"><h3>用户评测</h3><p class="accent">{{ reviewText(product) }}</p><p>共 {{ product.reviewCount }} 条 · 课程模拟评价</p></section></aside></div>
+      <p v-if="statsError" class="error" role="alert">统计刷新失败：{{ statsError }} <button @click="refreshStats">重试</button></p><ReviewSection :product="product" @changed="refreshStats" />
     </template>
   </ResourceState>
 </template>

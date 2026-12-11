@@ -41,6 +41,26 @@ import org.springframework.http.HttpStatus;
         if(userId==null || friendId==null || userId.equals(friendId)) return false;
         var f=friends.findPair(userId,friendId);return f!=null && "ACCEPTED".equals(f.getStatus());
     }
-    public PageDTO<Friendship> requests(Integer id,int page,int size) { size=PageDTO.size(size);return PageDTO.of(friends.requests(id,size,PageDTO.offset(page,size)),friends.countRequests(id),page,size); }
+    public PageDTO<FriendRequestDTO> requests(Integer id,int page,int size) {
+        size=PageDTO.size(size);
+        var items=friends.requests(id,size,PageDTO.offset(page,size)).stream().map(f ->
+            new FriendRequestDTO(f.getFriendshipId(),f.getRequesterId(),f.getReceiverId(),f.getStatus(),
+                f.getCreatedAt(),users.findById(f.getRequesterId()).getUsername())).toList();
+        return PageDTO.of(items,friends.countRequests(id),page,size);
+    }
+    public PageDTO<UserSearchDTO> withRelations(Integer actor,PageDTO<PublicUserDTO> page) {
+        var items=page.items().stream().map(u -> {
+            String status="NONE";
+            if(actor.equals(u.userId())) status="SELF";
+            else {
+                var f=friends.findPair(actor,u.userId());
+                if(f!=null && "ACCEPTED".equals(f.getStatus())) status="FRIEND";
+                else if(f!=null && "PENDING".equals(f.getStatus()))
+                    status=actor.equals(f.getRequesterId())?"REQUEST_SENT":"REQUEST_RECEIVED";
+            }
+            return new UserSearchDTO(u.userId(),u.username(),status);
+        }).toList();
+        return new PageDTO<>(items,page.total(),page.page(),page.pageSize(),page.totalPages());
+    }
     public PageDTO<PublicUserDTO> list(Integer id,int page,int size) { size=PageDTO.size(size);return PageDTO.of(friends.friends(id,size,PageDTO.offset(page,size)),friends.countFriends(id),page,size); }
 }

@@ -155,7 +155,7 @@
 - 相关文件：[认证](../design/authentication.md)、[当前契约](../design/user-module.md)、[SQL](../../sql/migrations/004_user_social.sql)、[验收](../acceptance/user-module.md)。
 
 
-## DEC-014 | 2026-12-11 | 评论资格、退款后操作与独立认证接入
+## DEC-015 | 2026-12-11 | 评论资格、退款后操作与独立认证接入
 
 - 背景与问题：用户授权完整评论后端，用户模块并行且本分支尚无正式认证工具；Bundle现有Library模型与直接资格判断需要联调。
 - 最终决定：按本次用户任务，资格暂用对应商品Library记录；退款后保留评价、禁止发表/修改、允许物理删除；一人一商品一条，以唯一约束处理并发。公开列表先交付，四个登录控制器准备正式SecurityUtils接入模板，内部Service显式传入受信操作者测试，不创建生产认证替身。字段级契约见设计文档。
@@ -164,3 +164,13 @@
 - 影响范围：补充DEC-004评论业务细则；Bundle直接资格为本任务过渡规则，不取代原Library仅Game/DLC的写入规则，最终Bundle方案待确认。DEC-012模拟评价限定例外仍保留。
 - 状态：已确认（本次用户任务中的业务规则及隔离边界）；Bundle正式资格方案待确认。
 - 相关文件：[评论接口与联调](../design/review/README.md)、[验收](../acceptance/review/README.md)。
+
+## DEC-016 | 2026-12-11 | 用户与评论前端及好友只读字段补充
+
+- 背景与问题：已有认证、社交后端在main，评论后端在feature/review；搜索无双方关系字段，收到的申请没有用户名，前端无法在刷新后准确展示申请状态。
+- 最终决定：在feature/frontend-user-review独立Worktree集成现有评论分支并按其模板接入正式SecurityUtils；沿用Vue/Router/Fetch与Steam视觉、Session/Cookie/CSRF。用户明确批准补充搜索relationStatus及申请requesterUsername；精确字段见用户模块契约。不变更数据库或安全配置。
+- 决策原因：本次完整前端及真实联调任务，以及用户对两个只读字段补充的明确确认；以现有Service查询满足课程规模，不引入依赖或重写关系模型。
+- 备选方案：保留旧响应会造成刷新后无法准确区分申请状态；不采用本地缓存作为关系状态来源。
+- 影响范围：账户、好友通知、评论前端，两个只读DTO及认证评论控制器；交易、礼物领取与Library生产写入不在本次范围。独立测试库可建立真实约束下的拥有夹具。
+- 状态：已确认（任务授权与用户对只读字段补充的明确回复）
+- 相关文件：[用户模块](../design/user-module.md)、[评论接口](../design/review/README.md)、[前端技术](../design/frontend/technical-design.md)、[验收](../acceptance/frontend-user-review/README.md)。

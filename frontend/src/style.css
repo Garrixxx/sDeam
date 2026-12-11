@@ -47,3 +47,20 @@ small, .muted, .tag, .review-summary { font-size: 13px; }
 }
 
 .media-note { color: #8f98a0; font-size: 14px; margin-top: 20px; }
+
+/* 用户、社交及评测沿用商店视觉 */
+.user-nav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:14px!important;min-width:0;flex-wrap:wrap}
+.user-nav a{overflow-wrap:anywhere}.badge{background:#4c6b22;color:#beee11;padding:2px 6px}
+.panel{background:#16202d;padding:24px;margin:20px 0;overflow-wrap:anywhere}
+.auth-scene{padding:40px 0 64px;background:radial-gradient(ellipse at top,#2a475e55,transparent 70%)}
+.auth-card{max-width:620px;margin:auto;background:#171d25;padding:36px}
+.stack-form{display:flex;flex-direction:column;gap:12px}.stack-form label{color:#66c0f4}.stack-form input{height:44px}.stack-form>button{margin-top:16px}
+.primary{background:linear-gradient(#27a4f2,#1764d0);color:white;min-height:48px}
+.password-field{display:flex}.password-field input{flex:1;width:0}.password-field button{white-space:nowrap}
+.account-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:24px}.account-grid dd{margin:6px 0 24px;overflow-wrap:anywhere}
+.success{color:#beee11}.actions,.inline-form,.review-filters{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.inline-form input{flex:1}.social-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #344250;flex-wrap:wrap}.social-row small{display:block}
+.notification h2{margin:0;border:0;padding:0}.notification.unread{border-left:3px solid #66c0f4}
+textarea{font:inherit;background:#101b26;color:#c7d5e0;border:1px solid #344250;padding:12px;resize:vertical;width:100%;min-height:140px}
+.plain-text{white-space:pre-wrap;overflow-wrap:anywhere}.reviews{margin-top:48px}.review-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;background:#16202d;border-top:1px solid #34516a;padding:24px;margin:12px 0}.review-author{overflow-wrap:anywhere}.recommendation{background:#203f54;color:#66c0f4;padding:8px 12px;margin-top:0}.recommendation.negative{color:#e77e6d}.review-overview strong{font-size:24px}
+@media(max-width:767px){.global-header{height:auto;min-height:104px}.header-inner{padding:20px 0;gap:16px;flex-wrap:wrap}.user-nav{width:100%;margin:0;gap:18px}.account-grid{grid-template-columns:minmax(0,1fr);gap:0}.auth-card{padding:24px 16px}.auth-scene{padding:8px 0}.panel{padding:18px}.review-card{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px}.review-author p{display:none}.review-filters label,.review-filters select{width:100%}}

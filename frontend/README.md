@@ -34,3 +34,11 @@ node tests/acceptance.mjs
 搜索URL保存keyword、minPrice、maxPrice、tagIds、sort、page及pageSize，刷新和返回可恢复；后端完成筛选排序分页。详情Markdown经DOMPurify清理，语言只显示名称，购买按钮暂未开放。图片失败显示占位，接口失败保留重试，不伪造结果。
 
 已有18款游戏存在配置资料缺失，前端如实展示说明。人工推荐排期需后续维护。完整接口结果、浏览器流程、实际截图和后端局部修复说明见[验收材料](../docs/acceptance/store/README.md)。
+
+## 用户、社交与评论联调
+
+本轮新增路由及认证说明见[前端技术](../docs/design/frontend/technical-design.md)，精确后端契约见[用户](../docs/design/user-module.md)与[评论](../docs/design/review/README.md)。继续使用API_PROXY_TARGET及同源/api代理；不要混用localhost与127.0.0.1。
+
+一键真实验收（仓库根目录）：python scripts/frontend/verify.py。需本地MySQL创建临时库权限、pymysql、Java17+、已缓存Maven、Chrome，以及先在frontend运行npm ci。默认独立端口18083/5176，占用则拒绝启动；可用--backend-port/--frontend-port指定。新Worktree未包含被忽略的媒体时，使用--media-root指定主工作区src/main/resources/static，仅读取资源。脚本先分库运行用户/商品及评论测试，再只读复制sdeam到随机UI测试库，使用两个新账户和真实约束下的Library夹具完成Chrome验证。finally停止自身进程并删除自建数据库，核对共享库指纹；不使用reset.sql。
+
+详细测试结果、截图与尚未验证范围见[本轮验收](../docs/acceptance/frontend-user-review/README.md)。不能直接在共享库运行fixture.py；它要求本轮target/frontend-integration/database.json中的随机测试库。

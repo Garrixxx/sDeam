@@ -23,7 +23,7 @@ HTTP返回直接DTO，不额外套统一成功包装。JSON字段使用camelCase
 | GET /api/user/me | 登录 | 无 | 200 UserDTO |
 | PUT /api/user/profile | 登录+CSRF | `{email}` | 200 UserDTO |
 | PUT /api/user/password | 登录+CSRF | `{oldPassword,newPassword}` | 204；重新登录 |
-| GET /api/user/search | 登录 | keyword必填，page/pageSize可选 | 200 PageDTO<PublicUserDTO> |
+| GET /api/user/search | 登录 | keyword必填，page/pageSize可选 | 200 PageDTO<UserSearchDTO> |
 
 UserDTO：`{userId,username,email,createdAt}`。PublicUserDTO：`{userId,username}`。
 
@@ -129,3 +129,12 @@ isFriend正确处理双向ACCEPTED关系，参数为空/相同返回false。crea
 既有库：先备份并核对，再执行一次[004增量](../../sql/migrations/004_user_social.sql)，或从根目录运行 `python scripts/user_module/apply_local.py`。DDL自动提交，若中途失败应检查已建表，不盲目重试或清空数据库。新库：沿用schema.sql → data.sql，schema已包含新表，不再执行004。保留所有商品、用户、交易、评价原始数据；旧80用户格式均为有效BCrypt，无需重建用户或改口令。原用户名/邮箱/cart唯一约束已存在，未重复添加。
 
 `python scripts/user_module/verify.py` 创建独立随机测试库，装载初始化schema/data，完整Maven测试使用该库，Tomcat随机端口；finally只删除本脚本创建的随机库，并比较现有sdeam全表指纹。需要本地MySQL权限、pymysql和可用Maven缓存。当前Windows Wrapper启动异常，脚本使用已有Maven3.10.1并显式指定缓存路径；首次运行需联网补依赖。测试不会清空其他任务的库或固定占用其端口。
+
+## 2026-12-11 前端联调补充（用户已确认）
+
+GET /api/user/search 的条目现为 UserSearchDTO，包含userId、username、relationStatus。
+relationStatus 为 SELF（当前用户）、FRIEND（已是好友）、REQUEST_SENT（当前用户发出待处理申请）、REQUEST_RECEIVED（当前用户收到待处理申请）、NONE（无有效关系，含已拒绝）。由服务端当前认证用户和数据库关系计算，不接受客户端传入操作者ID。分页/关键词规则不变；不返回邮箱或密码。
+
+GET /api/friend/requests 的条目保留 Friendship 已有全部字段，增加requesterUsername，响应改用专用FriendRequestDTO。创建申请响应仍为原Friendship；好友列表仍为PublicUserDTO。仅增加只读字段，不改变写请求、表结构、鉴权、事务及错误规则。按当前课程规模逐条查询，最多100条；后续确有性能需要再批量查询。
+
+前端、真实浏览器及Cookie/CSRF验收见[本轮记录](../acceptance/frontend-user-review/README.md)。
