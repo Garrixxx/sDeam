@@ -1,0 +1,18 @@
+{
+  "applied_at": "2026-12-09 22:28:59+08:00",
+  "protected_tables": [
+    "cart",
+    "cart_item",
+    "order",
+    "order_item",
+    "payment",
+    "refund",
+    "gift",
+    "library",
+    "order_status_history"
+  ],
+  "old_user_review_rows_preserved": true,
+  "new_users": 60,
+  "review_total": 1624,
+  "products": 50
+}

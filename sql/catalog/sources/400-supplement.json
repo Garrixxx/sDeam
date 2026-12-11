@@ -1,0 +1,168 @@
+{
+  "source_url": "https://haha1.cn/data/history/400.json",
+  "collected_at": "2026-12-09T22:14:20+08:00",
+  "data": {
+    "appid": 400,
+    "name": "Portal",
+    "name_en": null,
+    "header_image": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/400/capsule_231x87.jpg?t=1745368554",
+    "header_image_big": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/400/capsule_231x87.jpg?t=1745368554",
+    "header_image_src": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/400/capsule_231x87.jpg?t=1745368554",
+    "added_at": "2026-12-05 13:50:44",
+    "current": 419,
+    "peak24h": 547,
+    "change_pct": -24.4,
+    "rank": null,
+    "all_rank": 1156,
+    "pool_kind": "main",
+    "retired": false,
+    "all_time_max": 611,
+    "profile": {
+      "developers": [
+        "Valve"
+      ],
+      "publishers": [
+        "Valve"
+      ],
+      "genres": [
+        "动作"
+      ],
+      "release_date": "2007-10-10",
+      "intro": "动作解谜，核心机制就一个：在墙上开传送门，把物体和自身弹射到另一边，靠空间折返来解物理关卡。开门改地形这套思路让方向感彻底失效，空间关系每过一关都在变，好评如潮的口碑确实有来由。",
+      "intro_source": "manual",
+      "steam_intro": "Portal™ 是 Valve 新开发的单人游戏。故事背景设定在神秘的光圈科技实验室，Portal 已被誉为业界最具创意的新游戏，它将为玩家带来数十小时独一无二的游戏体验。 此游戏旨在改变玩家在特定环境中处理、应付和推测可能性情况的方法；与 Half-Life® 2 的“重力枪”开辟在特定环境下处理目标的新方法类似。 玩家必须通过空间打开前往操纵物体和谜题的入口，解决物理难题和挑战。",
+      "tags": null,
+      "is_free": false,
+      "about_html": "Portal™ 是 Valve 新开发的单人游戏。故事背景设定在神秘的光圈科技实验室，Portal 已被誉为业界最具创意的新游戏，它将为玩家带来数十小时独一无二的游戏体验。<br>\r\n此游戏旨在改变玩家在特定环境中处理、应付和推测可能性情况的方法；与 Half-Life® 2 的“重力枪”开辟在特定环境下处理目标的新方法类似。<br>\r\n玩家必须通过空间打开前往操纵物体和谜题的入口，解决物理难题和挑战。",
+      "adult_note": null,
+      "sysreq": {
+        "pc": {
+          "min": [
+            "最低配置：1.7 GHz 处理器，512MB 内存，DirectX&reg; 8 显卡，Windows&reg 7（32/64位）/Vista/XP，鼠标，键盘，互联网连接",
+            "建议配置：Pentium 4 处理器（3.0GHz 或更高），1GB 内存，DirectX&reg; 9 显卡，Windows&reg 7（32/64位）/Vista/XP，鼠标，键盘，互联网连接"
+          ],
+          "rec": null
+        },
+        "mac": {
+          "min": [
+            "最低配置：OS X Leopard 版本 10.5.8，Snow Leopard 10.6.3，1GB 内存，NVIDIA GeForce 8 或更高，ATI X1600 或更高，或 Intel HD 3000 或更高，鼠标，键盘，互联网连接"
+          ],
+          "rec": null
+        }
+      },
+      "features": [
+        "单人",
+        "Steam 成就",
+        "完全支持控制器",
+        "支持字幕",
+        "视角舒适度",
+        "自定义音量控制",
+        "DUALSHOCK 控制器支持",
+        "DUALSHOCK 控制器支持",
+        "DualSense 控制器支持",
+        "DualSense 控制器支持",
+        "随时保存",
+        "Steam 输入 API 支持",
+        "立体声",
+        "字幕选项",
+        "环绕声",
+        "包含关卡编辑器",
+        "包括 Source SDK",
+        "解说可用",
+        "在手机上远程畅玩",
+        "在平板上远程畅玩"
+      ],
+      "languages": "英语（完全音频）, 法语（完全音频）, 德语（完全音频）, 俄语（完全音频）, 丹麦语, 荷兰语, 芬兰语, 意大利语, 日语, 挪威语, 波兰语, 葡萄牙语 - 葡萄牙, 简体中文, 西班牙语 - 西班牙（完全音频）, 瑞典语, 繁体中文（完全音频）, 韩语, 保加利亚语, 捷克语, 希腊语, 匈牙利语, 葡萄牙语 - 巴西, 罗马尼亚语, 西班牙语 - 拉丁美洲, 泰语, 土耳其语, 乌克兰语",
+      "metacritic": {
+        "score": 90,
+        "url": "https://www.metacritic.com/game/pc/portal?ftag=MCD-06-10aaa1f"
+      },
+      "price_note": null
+    },
+    "reviews": {
+      "total": 176043,
+      "percent": 98.5
+    },
+    "related": [
+      {
+        "appid": 730,
+        "name": "反恐精英 2",
+        "header_image": "https://media.steampowered.com/steam/apps/730/header.jpg",
+        "current": 1025406
+      },
+      {
+        "appid": 570,
+        "name": "Dota 2",
+        "header_image": "https://media.steampowered.com/steam/apps/570/header.jpg",
+        "current": 855072
+      },
+      {
+        "appid": 4262460,
+        "name": "ROB RUN",
+        "header_image": null,
+        "current": 422315
+      },
+      {
+        "appid": 578080,
+        "name": "绝地求生",
+        "header_image": "https://media.steampowered.com/steam/apps/578080/header.jpg",
+        "current": 210500
+      },
+      {
+        "appid": 252490,
+        "name": "Rust",
+        "header_image": "https://media.steampowered.com/steam/apps/252490/header.jpg",
+        "current": 111057
+      },
+      {
+        "appid": 440,
+        "name": "军团要塞 2",
+        "header_image": "https://media.steampowered.com/steam/apps/440/header.jpg",
+        "current": 104398
+      },
+      {
+        "appid": 3393110,
+        "name": "AION 2",
+        "header_image": null,
+        "current": 84830
+      },
+      {
+        "appid": 1938090,
+        "name": "使命召唤®",
+        "header_image": "https://media.steampowered.com/steam/apps/1938090/header.jpg",
+        "current": 74809
+      }
+    ],
+    "price": null,
+    "days": [
+      {
+        "date": "2026-12-05",
+        "max": 535,
+        "avg": 509,
+        "last": 535,
+        "samples": 3
+      },
+      {
+        "date": "2026-12-06",
+        "max": 611,
+        "avg": 453,
+        "last": 512,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-07",
+        "max": 554,
+        "avg": 349,
+        "last": 311,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-08",
+        "max": 419,
+        "avg": 397,
+        "last": 419,
+        "samples": 4
+      }
+    ]
+  }
+}

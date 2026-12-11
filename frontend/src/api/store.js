@@ -1,4 +1,4 @@
-// 路径来自接口汇总，字段约定见 docs/design/frontend/store-api.md。
+// 直接 DTO 契约：docs/design/product-browsing-api.md。
 const base = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
 export async function request(path, { signal } = {}) {
   const controller = new AbortController()
@@ -24,15 +24,8 @@ export async function request(path, { signal } = {}) {
   }
 }
 
-async function get(path, options) {
-  // 演示模式显式开启；真实接口失败绝不回退到演示数据。
-  if (import.meta.env.VITE_USE_MOCK === 'true') {
-    const { mockRequest } = await import('../demo/store.js')
-    return mockRequest(path, options)
-  }
-  return request(path, options)
-}
+const get = request
 export const getHome = options => get('/api/store/home', options)
 export const getTags = options => get('/api/store/tags', options)
 export const searchProducts = (params, options) => get(`/api/store/search?${new URLSearchParams(params)}`, options)
-export const getProduct = (id, options) => get(`/api/products/${encodeURIComponent(id)}`, options)
+export const getProduct = (id, options) => get(`/api/store/products/${encodeURIComponent(id)}`, options)

@@ -1,0 +1,9 @@
+{
+  "verified_at": "2026-12-11 16:35:48+08:00",
+  "checks": [
+    "50 Game/DLC/Bundle details, prices, reviews and relations",
+    "tags, keyword, combined price AND tags against SQL, sorting, pagination, 400/404, off-sale, zero reviews, daily home ordering",
+    "259 local image/icon URLs, response bytes match files"
+  ],
+  "database_unchanged": true
+}

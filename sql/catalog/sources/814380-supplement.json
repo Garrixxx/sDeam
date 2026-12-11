@@ -1,0 +1,1490 @@
+{
+  "source_url": "https://haha1.cn/data/history/814380.json",
+  "collected_at": "2026-12-09T22:14:45+08:00",
+  "data": {
+    "appid": 814380,
+    "name": "只狼：影逝二度",
+    "name_en": "Sekiro: Shadows Die Twice",
+    "header_image": "https://media.steampowered.com/steam/apps/814380/header.jpg",
+    "header_image_big": "https://media.steampowered.com/steam/apps/814380/header.jpg",
+    "header_image_src": "https://media.steampowered.com/steam/apps/814380/header.jpg",
+    "added_at": "2026-09-17 13:33:23",
+    "current": 2106,
+    "peak24h": 5894,
+    "change_pct": -19.1,
+    "rank": null,
+    "all_rank": 411,
+    "pool_kind": "main",
+    "retired": false,
+    "all_time_max": 10966,
+    "profile": {
+      "developers": [
+        "FromSoftware, Inc."
+      ],
+      "publishers": [
+        "Activision (Excluding Japan and Asia)",
+        "FromSoftware, Inc. (Japan)",
+        "方块游戏 (Asia)"
+      ],
+      "genres": [
+        "动作",
+        "冒险"
+      ],
+      "release_date": "2019-03-21",
+      "intro": "FromSoftware 的战国忍者题材动作冒险，独臂狼在苇名为复国而行。核心是弹刀累积敌人架势条后处决，忍杀与复活让高难度能靠读招反复推进，义手与拼刀节奏更强调进攻时机。",
+      "intro_source": "manual",
+      "steam_intro": "进入由打造了《黑暗之魂》系列的知名开发商FromSoftware倾力制作的全新冒险，用智慧和力量斩开复仇之路。 决死复仇，夺回荣誉，智杀强敌。",
+      "tags": [
+        "类魂系列",
+        "低容错",
+        "动作",
+        "单人",
+        "忍者",
+        "潜行",
+        "冒险",
+        "第三人称",
+        "开放世界",
+        "剧情丰富",
+        "刺客",
+        "暴力"
+      ],
+      "is_free": false,
+      "about_html": null,
+      "adult_note": null,
+      "sysreq": null,
+      "features": null,
+      "languages": null,
+      "metacritic": null,
+      "price_note": null
+    },
+    "reviews": {
+      "total": 264595,
+      "percent": 95.1
+    },
+    "related": [
+      {
+        "appid": 1174180,
+        "name": "Red Dead Redemption 2",
+        "header_image": "https://media.steampowered.com/steam/apps/1174180/header.jpg",
+        "current": 68680
+      },
+      {
+        "appid": 271590,
+        "name": "侠盗猎车手 5",
+        "header_image": "https://media.steampowered.com/steam/apps/271590/header.jpg",
+        "current": 65424
+      },
+      {
+        "appid": 252490,
+        "name": "Rust",
+        "header_image": "https://media.steampowered.com/steam/apps/252490/header.jpg",
+        "current": 111057
+      },
+      {
+        "appid": 3393110,
+        "name": "AION 2",
+        "header_image": null,
+        "current": 84830
+      },
+      {
+        "appid": 1938090,
+        "name": "使命召唤®",
+        "header_image": "https://media.steampowered.com/steam/apps/1938090/header.jpg",
+        "current": 74809
+      },
+      {
+        "appid": 1091500,
+        "name": "赛博朋克 2077",
+        "header_image": "https://media.steampowered.com/steam/apps/1091500/header.jpg",
+        "current": 69604
+      },
+      {
+        "appid": 3240220,
+        "name": "侠盗猎车手 5 增强版",
+        "header_image": "https://media.steampowered.com/steam/apps/3240220/header.jpg",
+        "current": 59721
+      },
+      {
+        "appid": 381210,
+        "name": "黎明杀机",
+        "header_image": "https://media.steampowered.com/steam/apps/381210/header.jpg",
+        "current": 50482
+      }
+    ],
+    "price": {
+      "fx_date": "2026-12-08",
+      "last_checked": "2026-10-27T03:24:15+08:00",
+      "last_checked_label": "10月27日",
+      "last_checked_days_ago": 42,
+      "earliest_checked": "2026-10-27T03:21:03+08:00",
+      "earliest_checked_label": "10月27日",
+      "stale": true,
+      "cn": {
+        "cc": "cn",
+        "name": "中国",
+        "cur": "CNY",
+        "final": 268,
+        "initial": null,
+        "off": 0,
+        "cny": 268,
+        "at": "2026-10-27T03:23:34+08:00",
+        "at_label": "10月27日"
+      },
+      "cheapest": {
+        "cc": "vn",
+        "name": "越南",
+        "cur": "VND",
+        "final": 645000,
+        "cny": 163.18,
+        "at": "2026-10-27T03:24:12+08:00"
+      },
+      "cn_is_lowest": false,
+      "save_pct": 39,
+      "gap_cny": 104.82,
+      "regions": [
+        {
+          "cc": "cn",
+          "name": "中国",
+          "cur": "CNY",
+          "final": 268,
+          "initial": null,
+          "off": 0,
+          "cny": 268,
+          "at": "2026-10-27T03:23:34+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "us",
+          "name": "美国",
+          "cur": "USD",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 400.37,
+          "at": "2026-10-27T03:23:37+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "gb",
+          "name": "英国",
+          "cur": "GBP",
+          "final": 49.9,
+          "initial": null,
+          "off": 0,
+          "cny": 432.18,
+          "at": "2026-10-27T03:22:01+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "de",
+          "name": "德国",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:06+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "jp",
+          "name": "日本",
+          "cur": "JPY",
+          "final": 8360,
+          "initial": null,
+          "off": 0,
+          "cny": 347.1,
+          "at": "2026-10-27T03:24:09+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "kr",
+          "name": "韩国",
+          "cur": "KRW",
+          "final": 75000,
+          "initial": null,
+          "off": 0,
+          "cny": 379.8,
+          "at": "2026-10-27T03:21:31+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "hk",
+          "name": "中国香港",
+          "cur": "HKD",
+          "final": 398,
+          "initial": null,
+          "off": 0,
+          "cny": 339.03,
+          "at": "2026-10-27T03:21:47+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "tw",
+          "name": "中国台湾",
+          "cur": "TWD",
+          "final": 1590,
+          "initial": null,
+          "off": 0,
+          "cny": 321.66,
+          "at": "2026-10-27T03:21:06+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "sg",
+          "name": "新加坡",
+          "cur": "SGD",
+          "final": 84,
+          "initial": null,
+          "off": 0,
+          "cny": 432.6,
+          "at": "2026-10-27T03:21:50+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "ar",
+          "name": "阿根廷",
+          "cur": "USD",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 400.37,
+          "at": "2026-10-27T03:23:42+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "tr",
+          "name": "土耳其",
+          "cur": "USD",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 400.37,
+          "at": "2026-10-27T03:23:50+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "ua",
+          "name": "乌克兰",
+          "cur": "UAH",
+          "final": 2035,
+          "initial": null,
+          "off": 0,
+          "cny": 300.78,
+          "at": "2026-10-27T03:23:48+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "kz",
+          "name": "哈萨克",
+          "cur": "KZT",
+          "final": 27137,
+          "initial": null,
+          "off": 0,
+          "cny": 393.49,
+          "at": "2026-10-27T03:24:04+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "in",
+          "name": "印度",
+          "cur": "INR",
+          "final": 4997,
+          "initial": null,
+          "off": 0,
+          "cny": 358.22,
+          "at": "2026-10-27T03:23:53+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "br",
+          "name": "巴西",
+          "cur": "BRL",
+          "final": 274,
+          "initial": null,
+          "off": 0,
+          "cny": 322,
+          "at": "2026-10-27T03:23:39+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "ae",
+          "name": "阿联酋",
+          "cur": "AED",
+          "final": 229,
+          "initial": null,
+          "off": 0,
+          "cny": 416.16,
+          "at": "2026-10-27T03:23:01+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "at",
+          "name": "奥地利",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:28+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "au",
+          "name": "澳洲",
+          "cur": "AUD",
+          "final": 89.95,
+          "initial": null,
+          "off": 0,
+          "cny": 395.04,
+          "at": "2026-10-27T03:23:04+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "be",
+          "name": "比利时",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:23+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "bg",
+          "name": "保加利亚",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:53+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "bo",
+          "name": "玻利维亚",
+          "cur": "USD",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 400.37,
+          "at": "2026-10-27T03:24:15+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "ca",
+          "name": "加拿大",
+          "cur": "CAD",
+          "final": 79.99,
+          "initial": null,
+          "off": 0,
+          "cny": 375.12,
+          "at": "2026-10-27T03:21:55+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "ch",
+          "name": "瑞士",
+          "cur": "CHF",
+          "final": 59.9,
+          "initial": null,
+          "off": 0,
+          "cny": 468.6,
+          "at": "2026-10-27T03:22:25+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "cl",
+          "name": "智利",
+          "cur": "CLP",
+          "final": 47650,
+          "initial": null,
+          "off": 0,
+          "cny": 308.5,
+          "at": "2026-10-27T03:24:07+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "co",
+          "name": "哥伦比亚",
+          "cur": "COP",
+          "final": 249100,
+          "initial": null,
+          "off": 0,
+          "cny": 471.19,
+          "at": "2026-10-27T03:21:58+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "cr",
+          "name": "哥斯达黎加",
+          "cur": "CRC",
+          "final": 34365,
+          "initial": null,
+          "off": 0,
+          "cny": 517.12,
+          "at": "2026-10-27T03:23:31+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "cz",
+          "name": "捷克",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:45+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "dk",
+          "name": "丹麦",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:37+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "ee",
+          "name": "爱沙尼亚",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:23:23+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "eg",
+          "name": "埃及",
+          "cur": "USD",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 400.37,
+          "at": "2026-10-27T03:21:03+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "es",
+          "name": "西班牙",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:12+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "fi",
+          "name": "芬兰",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:39+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "fr",
+          "name": "法国",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:09+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "gr",
+          "name": "希腊",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:56+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "hr",
+          "name": "克罗地亚",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:23:09+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "hu",
+          "name": "匈牙利",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:47+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "id",
+          "name": "印尼",
+          "cur": "IDR",
+          "final": 891000,
+          "initial": null,
+          "off": 0,
+          "cny": 322.54,
+          "at": "2026-10-27T03:23:58+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "ie",
+          "name": "爱尔兰",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:04+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "il",
+          "name": "以色列",
+          "cur": "ILS",
+          "final": 220,
+          "initial": null,
+          "off": 0,
+          "cny": 448.24,
+          "at": "2026-10-27T03:22:58+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "is",
+          "name": "冰岛",
+          "cur": "USD",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 400.37,
+          "at": "2026-10-27T03:23:26+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "it",
+          "name": "意大利",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:15+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "kw",
+          "name": "科威特",
+          "cur": "KWD",
+          "final": 18,
+          "initial": null,
+          "off": 0,
+          "cny": 380.42,
+          "at": "2026-10-27T03:21:36+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "lt",
+          "name": "立陶宛",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:23:17+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "lv",
+          "name": "拉脱维亚",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:23:20+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "md",
+          "name": "摩尔多瓦",
+          "cur": "USD",
+          "final": 31.99,
+          "initial": null,
+          "off": 0,
+          "cny": 213.5,
+          "at": "2026-10-27T03:21:09+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "mx",
+          "name": "墨西哥",
+          "cur": "MXN",
+          "final": 1299,
+          "initial": null,
+          "off": 0,
+          "cny": 441.27,
+          "at": "2026-10-27T03:21:44+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "my",
+          "name": "马来西亚",
+          "cur": "MYR",
+          "final": 285,
+          "initial": null,
+          "off": 0,
+          "cny": 457.17,
+          "at": "2026-10-27T03:21:25+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "ng",
+          "name": "尼日利亚",
+          "cur": "USD",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 400.37,
+          "at": "2026-10-27T03:23:28+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "nl",
+          "name": "荷兰",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:20+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "no",
+          "name": "挪威",
+          "cur": "NOK",
+          "final": 659,
+          "initial": null,
+          "off": 0,
+          "cny": 444.54,
+          "at": "2026-10-27T03:22:34+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "nz",
+          "name": "新西兰",
+          "cur": "NZD",
+          "final": 99.95,
+          "initial": null,
+          "off": 0,
+          "cny": 358.44,
+          "at": "2026-10-27T03:21:53+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "pa",
+          "name": "巴拿马",
+          "cur": "USD",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 400.37,
+          "at": "2026-10-27T03:21:12+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "pe",
+          "name": "秘鲁",
+          "cur": "PEN",
+          "final": 217,
+          "initial": null,
+          "off": 0,
+          "cny": 415.69,
+          "at": "2026-10-27T03:21:39+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "ph",
+          "name": "菲律宾",
+          "cur": "PHP",
+          "final": 3610,
+          "initial": null,
+          "off": 0,
+          "cny": 375.44,
+          "at": "2026-10-27T03:24:01+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "pk",
+          "name": "巴基斯坦",
+          "cur": "USD",
+          "final": 31.99,
+          "initial": null,
+          "off": 0,
+          "cny": 213.5,
+          "at": "2026-10-27T03:23:56+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "pl",
+          "name": "波兰",
+          "cur": "PLN",
+          "final": 254,
+          "initial": null,
+          "off": 0,
+          "cny": 414.02,
+          "at": "2026-10-27T03:22:42+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "pt",
+          "name": "葡萄牙",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:17+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "py",
+          "name": "巴拉圭",
+          "cur": "USD",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 400.37,
+          "at": "2026-10-27T03:21:14+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "qa",
+          "name": "卡塔尔",
+          "cur": "QAR",
+          "final": 218,
+          "initial": null,
+          "off": 0,
+          "cny": 399.71,
+          "at": "2026-10-27T03:21:42+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "ro",
+          "name": "罗马尼亚",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:50+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "rs",
+          "name": "塞尔维亚",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:23:07+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "sa",
+          "name": "沙特",
+          "cur": "SAR",
+          "final": 229,
+          "initial": null,
+          "off": 0,
+          "cny": 407.56,
+          "at": "2026-10-27T03:21:33+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "se",
+          "name": "瑞典",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:22:31+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "si",
+          "name": "斯洛文尼亚",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:23:15+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "sk",
+          "name": "斯洛伐克",
+          "cur": "EUR",
+          "final": 59.99,
+          "initial": null,
+          "off": 0,
+          "cny": 433.09,
+          "at": "2026-10-27T03:23:12+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "th",
+          "name": "泰国",
+          "cur": "THB",
+          "final": 2099,
+          "initial": null,
+          "off": 0,
+          "cny": 413.72,
+          "at": "2026-10-27T03:21:22+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "uy",
+          "name": "乌拉圭",
+          "cur": "UYU",
+          "final": 2583,
+          "initial": null,
+          "off": 0,
+          "cny": 421.16,
+          "at": "2026-10-27T03:21:20+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "vn",
+          "name": "越南",
+          "cur": "VND",
+          "final": 645000,
+          "initial": 1290000,
+          "off": 50,
+          "cny": 163.18,
+          "at": "2026-10-27T03:24:12+08:00",
+          "at_label": "10月27日"
+        },
+        {
+          "cc": "za",
+          "name": "南非",
+          "cur": "ZAR",
+          "final": 1075,
+          "initial": null,
+          "off": 0,
+          "cny": 413.86,
+          "at": "2026-10-27T03:21:28+08:00",
+          "at_label": "10月27日"
+        }
+      ]
+    },
+    "days": [
+      {
+        "date": "2026-09-17",
+        "max": 7641,
+        "avg": 7510,
+        "last": 7641,
+        "samples": 3
+      },
+      {
+        "date": "2026-09-18",
+        "max": 8339,
+        "avg": 4985,
+        "last": 7819,
+        "samples": 16
+      },
+      {
+        "date": "2026-09-19",
+        "max": 8544,
+        "avg": 5315,
+        "last": 8171,
+        "samples": 26
+      },
+      {
+        "date": "2026-09-20",
+        "max": 8735,
+        "avg": 4905,
+        "last": 6593,
+        "samples": 25
+      },
+      {
+        "date": "2026-09-21",
+        "max": 8088,
+        "avg": 4325,
+        "last": 7532,
+        "samples": 26
+      },
+      {
+        "date": "2026-09-22",
+        "max": 7949,
+        "avg": 3934,
+        "last": 7087,
+        "samples": 25
+      },
+      {
+        "date": "2026-09-23",
+        "max": 7408,
+        "avg": 3878,
+        "last": 6883,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-24",
+        "max": 7304,
+        "avg": 3710,
+        "last": 7038,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-25",
+        "max": 7141,
+        "avg": 4440,
+        "last": 6725,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-26",
+        "max": 7535,
+        "avg": 4719,
+        "last": 7103,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-27",
+        "max": 7449,
+        "avg": 4726,
+        "last": 6889,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-28",
+        "max": 6670,
+        "avg": 3743,
+        "last": 5968,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-29",
+        "max": 6617,
+        "avg": 3580,
+        "last": 6233,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-30",
+        "max": 6459,
+        "avg": 3525,
+        "last": 6122,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-01",
+        "max": 6085,
+        "avg": 3951,
+        "last": 5917,
+        "samples": 25
+      },
+      {
+        "date": "2026-10-02",
+        "max": 7657,
+        "avg": 4467,
+        "last": 7195,
+        "samples": 25
+      },
+      {
+        "date": "2026-10-03",
+        "max": 8698,
+        "avg": 5502,
+        "last": 8404,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-04",
+        "max": 9132,
+        "avg": 5990,
+        "last": 8760,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-05",
+        "max": 8099,
+        "avg": 5392,
+        "last": 7490,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-06",
+        "max": 8352,
+        "avg": 5187,
+        "last": 7953,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-07",
+        "max": 8733,
+        "avg": 5179,
+        "last": 8288,
+        "samples": 23
+      },
+      {
+        "date": "2026-10-08",
+        "max": 9370,
+        "avg": 4796,
+        "last": 8369,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-09",
+        "max": 9699,
+        "avg": 5181,
+        "last": 9348,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-10",
+        "max": 10966,
+        "avg": 5946,
+        "last": 10741,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-11",
+        "max": 10802,
+        "avg": 6977,
+        "last": 10119,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-12",
+        "max": 9945,
+        "avg": 5487,
+        "last": 8844,
+        "samples": 23
+      },
+      {
+        "date": "2026-10-13",
+        "max": 9853,
+        "avg": 5191,
+        "last": 8779,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-14",
+        "max": 9926,
+        "avg": 5086,
+        "last": 9144,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-15",
+        "max": 9692,
+        "avg": 4981,
+        "last": 8472,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-16",
+        "max": 9973,
+        "avg": 5103,
+        "last": 9613,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-17",
+        "max": 10533,
+        "avg": 6376,
+        "last": 10176,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-18",
+        "max": 10221,
+        "avg": 6470,
+        "last": 9360,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-19",
+        "max": 8850,
+        "avg": 4731,
+        "last": 7796,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-20",
+        "max": 8735,
+        "avg": 4387,
+        "last": 8125,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-21",
+        "max": 8501,
+        "avg": 4174,
+        "last": 7324,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-22",
+        "max": 8429,
+        "avg": 4242,
+        "last": 8014,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-23",
+        "max": 8896,
+        "avg": 4533,
+        "last": 8597,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-24",
+        "max": 9192,
+        "avg": 5557,
+        "last": 9124,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-25",
+        "max": 8954,
+        "avg": 5665,
+        "last": 8053,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-26",
+        "max": 7954,
+        "avg": 4242,
+        "last": 7288,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-27",
+        "max": 8025,
+        "avg": 3960,
+        "last": 7106,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-28",
+        "max": 8100,
+        "avg": 4091,
+        "last": 6899,
+        "samples": 23
+      },
+      {
+        "date": "2026-10-29",
+        "max": 7580,
+        "avg": 3812,
+        "last": 7102,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-30",
+        "max": 8512,
+        "avg": 4283,
+        "last": 8097,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-31",
+        "max": 9281,
+        "avg": 5453,
+        "last": 8948,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-01",
+        "max": 9389,
+        "avg": 5679,
+        "last": 8103,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-02",
+        "max": 8917,
+        "avg": 4441,
+        "last": 8343,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-03",
+        "max": 8928,
+        "avg": 4333,
+        "last": 7325,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-04",
+        "max": 8402,
+        "avg": 4119,
+        "last": 7615,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-05",
+        "max": 8008,
+        "avg": 3868,
+        "last": 7338,
+        "samples": 23
+      },
+      {
+        "date": "2026-11-06",
+        "max": 7651,
+        "avg": 4082,
+        "last": 7650,
+        "samples": 23
+      },
+      {
+        "date": "2026-11-07",
+        "max": 8649,
+        "avg": 5034,
+        "last": 8345,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-08",
+        "max": 8236,
+        "avg": 5188,
+        "last": 7256,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-09",
+        "max": 7563,
+        "avg": 3599,
+        "last": 7563,
+        "samples": 22
+      },
+      {
+        "date": "2026-11-10",
+        "max": 7123,
+        "avg": 3572,
+        "last": 6523,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-11",
+        "max": 7165,
+        "avg": 3507,
+        "last": 6553,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-12",
+        "max": 7243,
+        "avg": 3567,
+        "last": 6582,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-13",
+        "max": 7431,
+        "avg": 3650,
+        "last": 6811,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-14",
+        "max": 7798,
+        "avg": 4605,
+        "last": 7206,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-15",
+        "max": 7369,
+        "avg": 4575,
+        "last": 6110,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-16",
+        "max": 6967,
+        "avg": 3514,
+        "last": 5742,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-17",
+        "max": 7117,
+        "avg": 3387,
+        "last": 5964,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-18",
+        "max": 6985,
+        "avg": 3327,
+        "last": 5797,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-19",
+        "max": 6875,
+        "avg": 3379,
+        "last": 5681,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-20",
+        "max": 7220,
+        "avg": 3559,
+        "last": 6717,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-21",
+        "max": 7394,
+        "avg": 4408,
+        "last": 6577,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-22",
+        "max": 7116,
+        "avg": 4384,
+        "last": 5720,
+        "samples": 23
+      },
+      {
+        "date": "2026-11-23",
+        "max": 6679,
+        "avg": 3497,
+        "last": 4734,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-24",
+        "max": 6638,
+        "avg": 3330,
+        "last": 4818,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-25",
+        "max": 6693,
+        "avg": 3276,
+        "last": 4572,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-26",
+        "max": 6528,
+        "avg": 3303,
+        "last": 4918,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-27",
+        "max": 6787,
+        "avg": 3472,
+        "last": 5664,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-28",
+        "max": 7214,
+        "avg": 4185,
+        "last": 7002,
+        "samples": 23
+      },
+      {
+        "date": "2026-11-29",
+        "max": 6802,
+        "avg": 4358,
+        "last": 6330,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-30",
+        "max": 6376,
+        "avg": 3287,
+        "last": 5880,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-01",
+        "max": 6387,
+        "avg": 3187,
+        "last": 5995,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-02",
+        "max": 6072,
+        "avg": 3133,
+        "last": 5819,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-03",
+        "max": 6131,
+        "avg": 3068,
+        "last": 5871,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-04",
+        "max": 6183,
+        "avg": 3181,
+        "last": 6123,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-05",
+        "max": 6599,
+        "avg": 4086,
+        "last": 6126,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-06",
+        "max": 6224,
+        "avg": 4001,
+        "last": 5009,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-07",
+        "max": 5894,
+        "avg": 3197,
+        "last": 4949,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-08",
+        "max": 3332,
+        "avg": 2566,
+        "last": 2106,
+        "samples": 4
+      }
+    ]
+  }
+}

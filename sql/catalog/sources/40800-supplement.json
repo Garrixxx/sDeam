@@ -1,0 +1,190 @@
+{
+  "source_url": "https://haha1.cn/data/history/40800.json",
+  "collected_at": "2026-12-09T22:15:37+08:00",
+  "data": {
+    "appid": 40800,
+    "name": "Super Meat Boy",
+    "name_en": null,
+    "header_image": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/40800/capsule_231x87.jpg?t=1700669950",
+    "header_image_big": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/40800/capsule_231x87.jpg?t=1700669950",
+    "header_image_src": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/40800/capsule_231x87.jpg?t=1700669950",
+    "added_at": "2026-12-05 13:51:13",
+    "current": 161,
+    "peak24h": 171,
+    "change_pct": -8,
+    "rank": null,
+    "all_rank": 2028,
+    "pool_kind": "main",
+    "retired": false,
+    "all_time_max": 209,
+    "profile": {
+      "developers": [
+        "Team Meat"
+      ],
+      "publishers": null,
+      "genres": [
+        "独立"
+      ],
+      "release_date": "2010-11-30",
+      "intro": "2D 精确平台，核心就是极小判定点配合低容错，差一个像素就得重来。Super Meat Boy 把这套机制做成了像素肉块的硬核闯关，荒诞角色和严苛关卡的反差是它最出挑的气质。Steam 版还带了一个独占的 Head Crab 可玩角色，口碑上玩家基本一致地给了特别好评。",
+      "intro_source": "manual",
+      "steam_intro": "The infamous, tough-as-nails platformer comes to Steam with a playable Head Crab character (Steam-exclusive)!",
+      "tags": [
+        "精确平台",
+        "平台游戏",
+        "低容错",
+        "独立",
+        "2D 平台",
+        "像素图形",
+        "2D",
+        "单人",
+        "好评原声音轨",
+        "快节奏",
+        "复古",
+        "控制器"
+      ],
+      "is_free": false,
+      "about_html": "Super Meat Boy is a tough as nails platformer where you play as an animated cube of meat who's trying to save his girlfriend (who happens to be made of bandages) from an evil fetus in a jar wearing a tux.<br>\t\t\t\t\t<br>Our meaty hero will leap from walls, over seas of buzz saws, through crumbling caves and pools of old needles. Sacrificing his own well being to save his damsel in distress. Super Meat Boy brings the old school difficulty of classic NES titles like Mega Man 2, Ghost and Goblins and Super Mario Bros. 2 (The Japanese one) and stream lines them down to the essential no BS straight forward twitch reflex platforming. <br>\t\t\t\t\t<br>Ramping up in difficulty from hard to soul crushing SMB will drag Meat boy though haunted hospitals, salt factories and even hell itself. And if 300+ single player levels weren't enough SMB also throws in epic boss fights, a level editor and tons of unlock able secrets, warp zones and hidden characters.<br>\t\t\t\t\t<ul><li>Story mode, featuring over 300 levels spanning 5+ chapters<br>\t\t\t\t\t</li><li>Play as a Head Crab! (Steam Exclusive)<br>\t\t\t\t\t</li><li>33 legitimate Achievements<br>\t\t\t\t\t</li><li>Warp zones that will warp you into other games<br>\t\t\t\t\t</li><li>Over 16 unlockable able and playable characters from popular indie titles such as, Minecraft, Bit.Trip, VVVVVV and Machinarium<br>\t\t\t\t\t</li><li>Epic Boss fights<br>\t\t\t\t\t</li><li>Full Level Editor and Level Portal (January 2011)<br>\t\t\t\t\t</li><li>A story so moving you will cry yourself to sleep for the rest of your life<br>\t\t\t\t\t</li></ul>",
+      "adult_note": "The game is cartoonish in nature but the main protagonist dies frequently and leaves cartoon blood wherever he walks. This is not realistic in any way.",
+      "sysreq": {
+        "pc": {
+          "min": [
+            "OS *: Microsoft® Windows® XP / Vista / 7 (Windows 8 is not officially supported)",
+            "Processor: 1.4GHz or faster",
+            "Memory: 1 GB RAM",
+            "Graphics: Graphics Card made within the last 4 years (Pixel Shader 3.0, Vertex Shader 3.0)",
+            "DirectX®: DirectX® 9.0c",
+            "Hard Drive: 300 MB",
+            "Controller Support: Microsoft Xbox 360 Controller or Direct Input compatible controller"
+          ],
+          "rec": null
+        },
+        "mac": {
+          "min": [
+            "OS: 10.7 through 10.9 have been tested.",
+            "Processor: Intel based Macs only.",
+            "Memory: 1 GB RAM",
+            "Graphics: Graphics Card made within the last 4 years (Pixel Shader 3.0, Vertex Shader 3.0)",
+            "Hard Drive: 300 MB",
+            "Controller Support: Microsoft Xbox 360 Controller or Direct Input compatible controller"
+          ],
+          "rec": null
+        },
+        "linux": {
+          "min": [
+            "OS: If you're running the Steam client, you're good",
+            "Processor: 1.4GHz or faster",
+            "Memory: 1 GB RAM",
+            "Graphics: Graphics Card made within the last 4 years (Pixel Shader 3.0, Vertex Shader 3.0)",
+            "Hard Drive: 300 MB",
+            "Controller Support: Microsoft Xbox 360 Controller or Direct Input compatible controller"
+          ],
+          "rec": null
+        }
+      },
+      "features": [
+        "单人",
+        "Steam 成就",
+        "完全支持控制器",
+        "Steam 集换式卡牌",
+        "推荐使用手柄",
+        "Steam 排行榜",
+        "在手机上远程畅玩",
+        "在平板上远程畅玩",
+        "在电视上远程畅玩",
+        "家庭共享"
+      ],
+      "languages": "英语, 俄语",
+      "metacritic": {
+        "score": 87,
+        "url": "https://www.metacritic.com/game/pc/super-meat-boy?ftag=MCD-06-10aaa1f"
+      },
+      "price_note": null
+    },
+    "reviews": {
+      "total": 30504,
+      "percent": 93.9
+    },
+    "related": [
+      {
+        "appid": 322170,
+        "name": "Geometry Dash",
+        "header_image": "https://media.steampowered.com/steam/apps/322170/header.jpg",
+        "current": 46624
+      },
+      {
+        "appid": 250900,
+        "name": "以撒的结合：重生",
+        "header_image": "https://media.steampowered.com/steam/apps/250900/header.jpg",
+        "current": 30860
+      },
+      {
+        "appid": 1030300,
+        "name": "Hollow Knight: Silksong",
+        "header_image": "https://media.steampowered.com/steam/apps/1030300/header.jpg",
+        "current": 15596
+      },
+      {
+        "appid": 367520,
+        "name": "Hollow Knight",
+        "header_image": "https://media.steampowered.com/steam/apps/367520/header.jpg",
+        "current": 7012
+      },
+      {
+        "appid": 3419430,
+        "name": "Bongo Cat",
+        "header_image": "https://media.steampowered.com/steam/apps/3419430/header.jpg",
+        "current": 194951
+      },
+      {
+        "appid": 3678970,
+        "name": "TBH: 塔斯克巴·英雄",
+        "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3678970/b9a1e4d7e4f219b73cae99f7203b141c8cc41df3/header_alt_assets_0_schinese.jpg?t=1789203220",
+        "current": 51964
+      },
+      {
+        "appid": 291550,
+        "name": "Brawlhalla",
+        "header_image": "https://media.steampowered.com/steam/apps/291550/header.jpg",
+        "current": 11980
+      },
+      {
+        "appid": 431730,
+        "name": "Aseprite",
+        "header_image": "https://media.steampowered.com/steam/apps/431730/header.jpg",
+        "current": 6104
+      }
+    ],
+    "price": null,
+    "days": [
+      {
+        "date": "2026-12-05",
+        "max": 182,
+        "avg": 167,
+        "last": 182,
+        "samples": 3
+      },
+      {
+        "date": "2026-12-06",
+        "max": 209,
+        "avg": 141,
+        "last": 163,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-07",
+        "max": 180,
+        "avg": 105,
+        "last": 108,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-08",
+        "max": 161,
+        "avg": 136,
+        "last": 161,
+        "samples": 4
+      }
+    ]
+  }
+}

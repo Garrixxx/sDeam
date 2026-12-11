@@ -8,7 +8,7 @@
 
 ## 实体清单与字段来源
 
-精确字段、Java 类型及访问方法以 [entity 包源码](../../src/main/java/com/example/sdeam/entity/) 为唯一维护来源，不在文档复制完整属性表。数据库 PK、FK、UK、联合约束和行内 CHECK 维护于 [schema.sql](../../sql/schema.sql)，原23表已在本地 MySQL 实测；新增表在独立临时库验证，现有sdeam尚未应用增量。
+精确字段、Java 类型及访问方法以 [entity 包源码](../../src/main/java/com/example/sdeam/entity/) 为唯一维护来源，不在文档复制完整属性表。数据库 PK、FK、UK、联合约束和行内 CHECK 维护于 [schema.sql](../../sql/schema.sql)，原23表已在本地 MySQL 实测；新增表已通过独立临时库验证，本地增量部署状态统一见 [status](../status/status.md) 的DB-003。
 
 | 范围 | Entity 类 |
 | ---- | ---- |
@@ -70,3 +70,5 @@
 - 可推荐Game、DLC、Bundle；只存ID、日期与顺序，不冗余名称、封面、价格或统计。查询与DTO规则以[首页契约第4节](product-browsing-api.md)为准。
 - 当前源码/SQL为24实体、24表、105字段，31外键、10个UNIQUE约束（不含主键）、33个CHECK；旧23表/102字段的本地验收为历史记录，不能解释为新增表已部署。
 - 新库按schema.sql再data.sql；既有库按[增量说明](../../sql/README.md)执行，不运行reset或全量data。
+
+本次课程模拟评价例外见[DEC-012](../decisions/decisions.md)：仅新目录本批1624条模拟评价获用户明确豁免拥有校验，正常业务仍须合法获得商品；不补造交易或Library。真实目录、媒体及已知资料缺失见[数据报告](../../sql/catalog/REPORT.md)。

@@ -1,0 +1,422 @@
+[
+  {
+    "user_id": 21,
+    "username": "course_demo_001",
+    "email": "course_demo_001@example.test",
+    "password_hash": "{bcrypt}$2b$12$DB3u/ADDlHSLZ8ZrMDNnZ.gCUo3U6nFmyRGdDc6YNPzou0sN2anjq",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 22,
+    "username": "course_demo_002",
+    "email": "course_demo_002@example.test",
+    "password_hash": "{bcrypt}$2b$12$cD5jFRSZUuaTwBNEw4BqIOBAbtrwEu/yCyTIhtc6N2fo7UOFZd8Mi",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 23,
+    "username": "course_demo_003",
+    "email": "course_demo_003@example.test",
+    "password_hash": "{bcrypt}$2b$12$nLll0.QS04AR3TRshHb8F.x06bbMGWBn7OERIRzSvV6GLqmneYpFe",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 24,
+    "username": "course_demo_004",
+    "email": "course_demo_004@example.test",
+    "password_hash": "{bcrypt}$2b$12$Nx4aScIQAwdxStLocPsOiOedC84P5NbkOzqPGKl/rf88TI2Ipvavi",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 25,
+    "username": "course_demo_005",
+    "email": "course_demo_005@example.test",
+    "password_hash": "{bcrypt}$2b$12$X2meTZNo8QqAPHXOeNRzj.d/LaXkGMfXL75j4cmao7nfUgTBv97Iy",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 26,
+    "username": "course_demo_006",
+    "email": "course_demo_006@example.test",
+    "password_hash": "{bcrypt}$2b$12$yokgdVhjyGO.pJyQAu7Kzu3dhQOM3qCxhM2XUpaxcRXg1uMYq2jH2",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 27,
+    "username": "course_demo_007",
+    "email": "course_demo_007@example.test",
+    "password_hash": "{bcrypt}$2b$12$mstbh5o8.9sVybChippkkuS3kTdKvg3x4qlp1/oCsIZSrAkQkZEKO",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 28,
+    "username": "course_demo_008",
+    "email": "course_demo_008@example.test",
+    "password_hash": "{bcrypt}$2b$12$o5hM4x5VHnt2b/9HTgdtJe81ASG/we7MOX/oTeG.ytj7jlf9B9LIW",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 29,
+    "username": "course_demo_009",
+    "email": "course_demo_009@example.test",
+    "password_hash": "{bcrypt}$2b$12$DAzcyLBntLDNwT5YSQBpieHA/V6k/MVTBvz0aRuBhaabTMzGY9Ura",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 30,
+    "username": "course_demo_010",
+    "email": "course_demo_010@example.test",
+    "password_hash": "{bcrypt}$2b$12$li9FGcHDg.ugXWSuVAuK9OOMGhX1Bie2h2xe6CdOn9RGV7VDcnf5a",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 31,
+    "username": "course_demo_011",
+    "email": "course_demo_011@example.test",
+    "password_hash": "{bcrypt}$2b$12$Ia96B/wmTXrFXRuXMC8LGe3NMCf2JIuiyT88K/OF6meZup7JY4/dy",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 32,
+    "username": "course_demo_012",
+    "email": "course_demo_012@example.test",
+    "password_hash": "{bcrypt}$2b$12$L5gRqzGHQEZyC21zh4r9Ee74DVtkR96TBg7l9.SrA38g1P47SD2WC",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 33,
+    "username": "course_demo_013",
+    "email": "course_demo_013@example.test",
+    "password_hash": "{bcrypt}$2b$12$orIaaInqsiAp/5m.UnqMxOarX61G4sgznwVTcsvoKbTBBP6cchME.",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 34,
+    "username": "course_demo_014",
+    "email": "course_demo_014@example.test",
+    "password_hash": "{bcrypt}$2b$12$QeyIos5CScUl6pprHcWx4uP/S3bxINjY7QDusZbsnyRj8QQI/r1B2",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 35,
+    "username": "course_demo_015",
+    "email": "course_demo_015@example.test",
+    "password_hash": "{bcrypt}$2b$12$NRyEluZVRavi3RNq/UAArujJpJV9e.2gZWn/33cwgKm3ytdEn.JXa",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 36,
+    "username": "course_demo_016",
+    "email": "course_demo_016@example.test",
+    "password_hash": "{bcrypt}$2b$12$hj.7UcVCqTQMgCDEpUtTG.AGCqUHofZWRhnrsAYV5UAFd5tt4mmby",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 37,
+    "username": "course_demo_017",
+    "email": "course_demo_017@example.test",
+    "password_hash": "{bcrypt}$2b$12$mihfeavt42XWfGVab0SHPuyMmIaO6arTGpizdsXMCPlf.BHvetaW2",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 38,
+    "username": "course_demo_018",
+    "email": "course_demo_018@example.test",
+    "password_hash": "{bcrypt}$2b$12$AgzKe0Jns3LKEaN1k1tT3uzMiHZwAoYlG8B4WSHFkoU3qIq.VAVWO",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 39,
+    "username": "course_demo_019",
+    "email": "course_demo_019@example.test",
+    "password_hash": "{bcrypt}$2b$12$oMH2A0aA4C8MSQGDVHvMdu6Ah.SiGkqemsmjBR3TETFUJsXhW/39W",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 40,
+    "username": "course_demo_020",
+    "email": "course_demo_020@example.test",
+    "password_hash": "{bcrypt}$2b$12$e9PnaMmqh43TR/baOypzMuTM0KdLlyfoweS4aHgQtIhTr1ivlDPTq",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 41,
+    "username": "course_demo_021",
+    "email": "course_demo_021@example.test",
+    "password_hash": "{bcrypt}$2b$12$h/7J9NrVCki9Xb4mkK0/jO8kyAdPJa6P.895tKGZ8MhYlOa18J7NO",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 42,
+    "username": "course_demo_022",
+    "email": "course_demo_022@example.test",
+    "password_hash": "{bcrypt}$2b$12$HSTiXyL6v41EqoIffHTrHOtk6UMInl9bt.A3jfGqJqO0yoRpHLMam",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 43,
+    "username": "course_demo_023",
+    "email": "course_demo_023@example.test",
+    "password_hash": "{bcrypt}$2b$12$XX8.aRooaIOKyfPf3Ma2yem1ObIGOq8/olvwaKRb0T4cdEUZu47Gu",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 44,
+    "username": "course_demo_024",
+    "email": "course_demo_024@example.test",
+    "password_hash": "{bcrypt}$2b$12$J9TCa17GT8GSlij8XjjMWemTDccAGN8vONEKA7girOfcb89UnPjDC",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 45,
+    "username": "course_demo_025",
+    "email": "course_demo_025@example.test",
+    "password_hash": "{bcrypt}$2b$12$YXnFBTmuXcQVIfFN9o1QUew0Vm0bCNjiDKEjWaik4YbMMHc3aBdMi",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 46,
+    "username": "course_demo_026",
+    "email": "course_demo_026@example.test",
+    "password_hash": "{bcrypt}$2b$12$4dnYv1/M9p6gDIXJjBibQ.l8rRovhaR/dRimISOh8lLWaTlb.8fmC",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 47,
+    "username": "course_demo_027",
+    "email": "course_demo_027@example.test",
+    "password_hash": "{bcrypt}$2b$12$EEehlyYT3ZFZKtik3snOG.r5.IC7sY.xFIw8MR1Cl00ikNmzHotoa",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 48,
+    "username": "course_demo_028",
+    "email": "course_demo_028@example.test",
+    "password_hash": "{bcrypt}$2b$12$pbB9ORWvIkTPa55tTGUMdetMOJGWJnHgcxR8Zg4Md6e5q13MNCiOe",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 49,
+    "username": "course_demo_029",
+    "email": "course_demo_029@example.test",
+    "password_hash": "{bcrypt}$2b$12$4U52.eVeSQyYi8DbQOz28effzoHNmNMHSJShSyEkJLznFKz0Skb86",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 50,
+    "username": "course_demo_030",
+    "email": "course_demo_030@example.test",
+    "password_hash": "{bcrypt}$2b$12$cnt/TdX4eskIomD.vk1EyOee/KNEhMt.XRyVmsCNGIkfgiVDCCuJe",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 51,
+    "username": "course_demo_031",
+    "email": "course_demo_031@example.test",
+    "password_hash": "{bcrypt}$2b$12$m2sdM6cnogEgApiTMp6HCOs2mh5nmmXott7E4Vlw5n6ZrNXY3tKMK",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 52,
+    "username": "course_demo_032",
+    "email": "course_demo_032@example.test",
+    "password_hash": "{bcrypt}$2b$12$if7tKP.Mz1wLsMt9LgSI2.78/M05Yj8ebmbz6Nek5IXRP6z1MC4tG",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 53,
+    "username": "course_demo_033",
+    "email": "course_demo_033@example.test",
+    "password_hash": "{bcrypt}$2b$12$O5UVmW/4JbVHlZsz6zJGr.VQrA10.C.Q4WeQ40sQceB1g0jBvy8km",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 54,
+    "username": "course_demo_034",
+    "email": "course_demo_034@example.test",
+    "password_hash": "{bcrypt}$2b$12$qtbZWlur1A7VZVUHCCj8w.9gqHOF3xuDhlmvBvB9qpIh/EI/8bIMq",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 55,
+    "username": "course_demo_035",
+    "email": "course_demo_035@example.test",
+    "password_hash": "{bcrypt}$2b$12$rynNWqMKBasImvlLFg5rYeqioHv26cKG3t4.L8ztbOOZoNgJWGCM2",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 56,
+    "username": "course_demo_036",
+    "email": "course_demo_036@example.test",
+    "password_hash": "{bcrypt}$2b$12$QturXzSfjbw/97rgKnp1luUQUY/FWQuPdXi2e1j7CaOBe7tbJU/2y",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 57,
+    "username": "course_demo_037",
+    "email": "course_demo_037@example.test",
+    "password_hash": "{bcrypt}$2b$12$hIdy66luq1icUJpruwX4ZeIWnT2zIO3jJb68oFSsB0BTMWJDE3.YO",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 58,
+    "username": "course_demo_038",
+    "email": "course_demo_038@example.test",
+    "password_hash": "{bcrypt}$2b$12$9bDuvoseo4zLiQXy.dra..vLWrWROqrpz8ARJROuHQVxxrLVKfmN.",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 59,
+    "username": "course_demo_039",
+    "email": "course_demo_039@example.test",
+    "password_hash": "{bcrypt}$2b$12$4fPy/KOQqWgPac51IY3B9O8F0Tr.x.362rKJ.1JxvhhUS2zTi3B0q",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 60,
+    "username": "course_demo_040",
+    "email": "course_demo_040@example.test",
+    "password_hash": "{bcrypt}$2b$12$jTqloOg7OrcOYenddcF6Xezowj.Abte9vPaCqEVdyCKi4uEKmaGQ6",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 61,
+    "username": "course_demo_041",
+    "email": "course_demo_041@example.test",
+    "password_hash": "{bcrypt}$2b$12$Lzfnw.4XAT238XFANrE1/OMMBXnHbNuz8w5nmlXm9ddOB6xRhMssC",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 62,
+    "username": "course_demo_042",
+    "email": "course_demo_042@example.test",
+    "password_hash": "{bcrypt}$2b$12$ccQsRqPblKwh1nMcFM/TQ.y3blgunU5QSq595QDf09BbIGse3pbdG",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 63,
+    "username": "course_demo_043",
+    "email": "course_demo_043@example.test",
+    "password_hash": "{bcrypt}$2b$12$s6NUW/i8A/i70zB7as6J/ejjPRKITcKVyetA8Da0edgLp5EPHdRfK",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 64,
+    "username": "course_demo_044",
+    "email": "course_demo_044@example.test",
+    "password_hash": "{bcrypt}$2b$12$M3b6kUDVfWWfuFYLt5E2QOZAe42.15Ain2oV1jN2C0x3icRZWmbgG",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 65,
+    "username": "course_demo_045",
+    "email": "course_demo_045@example.test",
+    "password_hash": "{bcrypt}$2b$12$D13tSAeOvDgbiYd60S617.4mJE59enlxr5cCYH5D9ecrWRDi7LZB2",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 66,
+    "username": "course_demo_046",
+    "email": "course_demo_046@example.test",
+    "password_hash": "{bcrypt}$2b$12$toIKuvPJhZkYfPXDNhDLf.yi64rXKF6wmK.T42SWgUhb/rI31JFUe",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 67,
+    "username": "course_demo_047",
+    "email": "course_demo_047@example.test",
+    "password_hash": "{bcrypt}$2b$12$DmKKCR/q0xF66ruyHV3N8eqBnuUyMfsZjYdDCfWICXegbekkzpqyS",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 68,
+    "username": "course_demo_048",
+    "email": "course_demo_048@example.test",
+    "password_hash": "{bcrypt}$2b$12$ibQyWoUJteQSVNpqb8AIc.FsiBbR4if6i0zk9mSt4l87ApVqoCLpO",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 69,
+    "username": "course_demo_049",
+    "email": "course_demo_049@example.test",
+    "password_hash": "{bcrypt}$2b$12$oizEk8p0QrhMwpCy/FbUI.E.4.oxbqxxLlhsVLn6hduzBsd3GMeTu",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 70,
+    "username": "course_demo_050",
+    "email": "course_demo_050@example.test",
+    "password_hash": "{bcrypt}$2b$12$GFb6Ouml4gC2AdvRn09P6e3/zhw7ecD4moWGBQrZjcFixbcScrJdy",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 71,
+    "username": "course_demo_051",
+    "email": "course_demo_051@example.test",
+    "password_hash": "{bcrypt}$2b$12$TNKcOfYZhZnNh8plRk/kCejP6XCC3mmHUXe5wS6N8Ejpc5D3e/pvu",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 72,
+    "username": "course_demo_052",
+    "email": "course_demo_052@example.test",
+    "password_hash": "{bcrypt}$2b$12$XMV4uRCadnjAlwUktu28/O.Jw4Tf0gAJnDAJ22WKPQ9QZdGs0lH.2",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 73,
+    "username": "course_demo_053",
+    "email": "course_demo_053@example.test",
+    "password_hash": "{bcrypt}$2b$12$2LrY2c7WqFu3oJdAYkUFBunvMsJVqYnrBRZ0550h5tb/ET17EZ6Lu",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 74,
+    "username": "course_demo_054",
+    "email": "course_demo_054@example.test",
+    "password_hash": "{bcrypt}$2b$12$RWzXHdI6HRdKh3bSVfnyJ.vIOcMq9smRg0sON5aMUKH5wkSJ0rC3u",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 75,
+    "username": "course_demo_055",
+    "email": "course_demo_055@example.test",
+    "password_hash": "{bcrypt}$2b$12$yPwTDZpdRd59X6IV1sKyYeN6u00NZe706HCX8GVqQwvzT.mzh4FD.",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 76,
+    "username": "course_demo_056",
+    "email": "course_demo_056@example.test",
+    "password_hash": "{bcrypt}$2b$12$/./SGZe1liHmTHbIn6KCpu3/tTfBfmRdzwzCmSqzVzZC/dLLkskze",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 77,
+    "username": "course_demo_057",
+    "email": "course_demo_057@example.test",
+    "password_hash": "{bcrypt}$2b$12$qJCV4dSS3E6GVJL85DjTxup2dttyMWkqkbRFegmRFLQbxKfYszXX6",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 78,
+    "username": "course_demo_058",
+    "email": "course_demo_058@example.test",
+    "password_hash": "{bcrypt}$2b$12$Cj6zPwbjuwgpu6ya31d4j.E0SuJdFdMeWHYexa/5Pp4lRwPQVRdwS",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 79,
+    "username": "course_demo_059",
+    "email": "course_demo_059@example.test",
+    "password_hash": "{bcrypt}$2b$12$5ApYc6Ggp1Y0ObsyiqJ7/.UHCpyXOKVguXnpZArbq3HoxPfVFw4Wm",
+    "created_at": "2025-01-01 09:00:00"
+  },
+  {
+    "user_id": 80,
+    "username": "course_demo_060",
+    "email": "course_demo_060@example.test",
+    "password_hash": "{bcrypt}$2b$12$JAKmr4HcXhxl7uotHHMcOOKILfpgrbgp4K8ctERQAcw8lL.AdQy/G",
+    "created_at": "2025-01-01 09:00:00"
+  }
+]

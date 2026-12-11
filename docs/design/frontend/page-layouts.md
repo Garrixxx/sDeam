@@ -30,7 +30,7 @@ Bundle 保持公共封面与介绍、评测、购买面板，主区增加固定�
 | 购物车及购买方式 | Cart、CartItem | 无数量、无持久化价格；SELF/GIFT与recipientId，赠送流程待确认 |
 | 库所有权、获得时间 | Library关联Product | Bundle拆为组成项；来源OrderItem，不能显示包本身为可启动游戏 |
 
-详情使用[契约第6节](../product-browsing-api.md#6-标签与商品详情)的 /api/store/products/{productId} 和组合DTO：顶层公共属性、originalPrice/discountRate/finalPrice及评价计数，game/dlc/bundle仅一个非null；game内取发行日期、标签、语言等。关联商品不递归请求详情。没有评测显示“暂无评价”，仅有统计、不渲染具体评测列表。搜索按第5节后端分页；静态图仅作视觉参考，不代表字段已返回或HTTP验收通过，本轮不重绘图稿或改业务代码。
+详情使用[契约第6节](../product-browsing-api.md#6-标签与商品详情)的 /api/store/products/{productId} 和组合DTO：顶层公共属性、originalPrice/discountRate/finalPrice及评价计数，game/dlc/bundle仅一个非null；game内取发行日期、标签、语言等。关联商品不递归请求详情。没有评测显示“暂无评价”，仅有统计、不渲染具体评测列表。搜索按第5节后端分页；静态图仅作视觉参考，不代表字段已返回或HTTP验收通过，本轮沿用图稿视觉并完成商品浏览源码，实际截图见[验收](../../acceptance/store/README.md)。
 
 ## 其他页面规划（没有额外高保真稿）
 
@@ -41,7 +41,7 @@ Bundle 保持公共封面与介绍、评测、购买面板，主区增加固定�
 | 区域 | 数据来源与展示 |
 | ---- | ---- |
 | 精选与推荐 | featured：公共摘要+positiveRate/reviewCount，保持人工顺序；无评价显示“暂无评价”；没有排期显示“今日暂无推荐” |
-| 特别优惠 | specialOffers：公共摘要；先设最低优惠比例，再按原价×discountRate降序；门槛与数量待确认 |
-| 最新发行 | newReleases：公共摘要+releaseDate/tags；仅已发行在售Game，日期降序、同日ID升序；数量待确认 |
+| 特别优惠 | specialOffers：公共摘要；先设最低优惠比例，再按原价×discountRate降序；门槛30%、最多4件 |
+| 最新发行 | newReleases：公共摘要+releaseDate/tags；仅已发行在售Game，日期降序、同日ID升序；最多6件 |
 
 三类条目只使用返回字段；轮播右栏不能凭空构造简介、额外截图或标签。标签只在newReleases保证返回。旧静态图仅作视觉参考，不能据图中的列表切换项、热门好评或卡片数恢复第四栏目。详细字段和DTO继承见[契约第4节](../product-browsing-api.md)。

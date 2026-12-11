@@ -109,7 +109,7 @@ public class ProductService {
         }
 
         // 商品价格数据异常
-        if (detail.getOriginalPrice() == null) {
+        if (detail.getOriginalPrice() == null || detail.getFinalPrice() == null) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, "商品价格数据异常");
         }
@@ -182,7 +182,33 @@ public class ProductService {
                     productMapper.getRelatedBundles(productId));
         }
 
+        // 关联摘要也必须有完整价格，避免损坏数据被当成正常商品展示。
+        if (detail.getDlc() != null) {
+            checkRelatedPrice(detail.getDlc().getBaseGame());
+        }
+        if (detail.getBundle() != null) {
+            if (detail.getBundle().getComponents().isEmpty()) {
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "捆绑包组成数据异常");
+            }
+            for (ProductSearchItemDTO item : detail.getBundle().getComponents()) {
+                checkRelatedPrice(item);
+            }
+        }
+        if (detail.getGame() != null) {
+            for (ProductSearchItemDTO item : detail.getGame().getDlcs()) {
+                checkRelatedPrice(item);
+            }
+        }
+        for (ProductSearchItemDTO item : detail.getRelatedBundles()) {
+            checkRelatedPrice(item);
+        }
+
         // 5. 返回完整的商品详情
         return detail;
+    }
+    private void checkRelatedPrice(ProductSearchItemDTO item) {
+        if (item == null || item.getOriginalPrice() == null || item.getFinalPrice() == null) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "关联商品价格数据异常");
+        }
     }
 }

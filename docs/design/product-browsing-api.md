@@ -1,6 +1,6 @@
 # 商品浏览模块接口契约
 
-版本：V0.5；修订日期：2026-12-09（北京时间）。搜索与详情按当前 DTO 和本次用户确认方案对接；详情代码已编写、尚待完整测试，首页设计已确认，业务待用户完成。历史测试不代表当前工作区或前端联调通过。
+版本：V0.6；修订日期：2026-12-09（北京时间）。按当前DTO及用户确认方案实现；四个真实接口、50商品详情与前端Chrome流程已通过本轮验收，具体覆盖范围和限制见第10节。
 
 ## 1. 依据、范围与确认边界
 
@@ -10,12 +10,12 @@
 
 | 路径 | 功能 | 当前代码进度 |
 | ---- | ---- | ---- |
-| /api/store/tags | 全部标签 | 已实现，历史标签测试记录保留 |
+| /api/store/tags | 全部标签 | 已实现，本轮真实HTTP通过 |
 | /api/store/search | 商品搜索 | 已写筛选、排序、三类型和后端分页；历史8个搜索集成测试通过 |
-| /api/store/products/{productId} | 商品详情 | DTO、Mapper/XML、Service、Controller 已编写，待完整测试 |
-| /api/store/home | 商店首页 | 用户已有DTO和Controller入口；Service缺少对应方法，业务尚未完成 |
+| /api/store/products/{productId} | 商品详情 | 已实现，50详情、400/404及浏览器三类型流程通过 |
+| /api/store/home | 商店首页 | 用户已编写各层；本轮首页三栏目及统计HTTP通过 |
 
-详情旧路径 `/api/products/{productId}` 已废弃，不承诺兼容别名；前端旧调用待同步，见第 10 节。本次仅新增推荐实体及数据库脚本，同步设计；不改搜索/详情业务代码、原始表格或静态图稿。
+详情旧路径 `/api/products/{productId}` 已废弃，不承诺兼容别名；前端已同步新路径。本轮未改Controller/Mapper/XML/DTO，Service局部修复及验收见第10节。
 
 ## 2. 公共约定
 
@@ -67,14 +67,14 @@ Game、DLC 的 originalPrice 为自身基础价；Bundle 为固定组成商品�
 | StoreHomeDTO 属性 | Java 类型 | 选取与展示规则 |
 | ---- | ---- | ---- |
 | featured | List<FeaturedItemDTO> | 人工每日排期；见下文 |
-| specialOffers | List<ProductSearchItemDTO> | 先设最低优惠比例，再按优惠金额降序；门槛及数量待确认 |
-| newReleases | List<NewReleaseItemDTO> | 已发行且在售的 Game；数量待确认 |
+| specialOffers | List<ProductSearchItemDTO> | 优惠比例至少30%，按优惠金额降序，最多4件 |
+| newReleases | List<NewReleaseItemDTO> | 已发行且在售的Game，最多6件 |
 
 FeaturedItemDTO **继承 ProductSearchItemDTO**，增加 positiveRate（BigDecimal，0～100或null）及 reviewCount（Long）；NewReleaseItemDTO **继承 ProductSearchItemDTO**，增加 releaseDate（LocalDate）及 tags（List<Tag>，tagId/name，无标签为[]）。公共摘要沿用第3节六字段，不额外假定类型、截图或简介。继承用于这两个首页条目，详情仍使用对象组合。
 
 ### 4.1 精选与推荐
 
-- 来源为 featured_product 人工推荐表，关联 Product 及价格、Review 聚合；允许 GAME、DLC、BUNDLE。按推荐展示日期等于当天、Product.status=ON_SALE 查询，按 sort_order 升序，不要求位置连续。
+- 来源为 featured_product 人工推荐表，关联 Product 及价格、Review 聚合；允许 GAME、DLC、BUNDLE。按推荐展示日期等于当天、Product.status=ON_SALE 查询，按 sort_order 升序，最多6件，不要求位置连续。
 - 当天日期按北京时间自然日解释；SQL 模拟数据会话设置 +08:00，后续业务查询须保持同一日期口径，不能混用服务器其他时区。
 - 返回公共摘要、positiveRate、reviewCount；评价聚合只按当前商品，避免标签/评价明细 JOIN 导致重复或计数放大。无评价为 null、0。
 - 当天没有排期，或排期商品全部下架，返回 featured=[]；不随机补位、不使用用户行为或推荐算法。跨日切换后须重新请求，不把前一天缓存当作当天排期。
@@ -82,11 +82,11 @@ FeaturedItemDTO **继承 ProductSearchItemDTO**，增加 positiveRate（BigDecim
 
 ### 4.2 特别优惠与最新发行
 
-特别优惠查询在售商品，计划先按最低 discountRate 筛选，再按优惠金额降序，兼顾优惠比例和实际节省金额。优惠金额 = originalPrice × discountRate；原价沿用第2.3节（Bundle为组成商品基础价合计）。最低优惠比例、展示数量及金额相同时的次级排序仍待确认，不把旧草案的数量当作默认值。
+特别优惠查询在售商品，计划先按最低 discountRate 筛选，再按优惠金额降序，兼顾优惠比例和实际节省金额。优惠金额 = originalPrice × discountRate；原价沿用第2.3节（Bundle为组成商品基础价合计）。最低优惠比例30%，最多4件；同优惠金额按优惠比例降序、商品ID升序，且基础价需大于0。
 
-最新发行仅查 ON_SALE 的 GAME，releaseDate非null且不晚于当天；按 releaseDate 降序，同一天按 productId 升序，附带游戏 tags，不把 DLC/Bundle 或未来/未知发行日期商品混入。展示数量待确认。
+最新发行仅查 ON_SALE 的 GAME，releaseDate非null且不晚于当天；按 releaseDate 降序，同一天按 productId 升序，附带游戏 tags，不把 DLC/Bundle 或未来/未知发行日期商品混入。最多6件。
 
-所有栏目无数据返回[]；空响应形状为 `{"featured":[],"specialOffers":[],"newReleases":[]}`。本轮只实现实体、SQL和同步设计；工作区已有用户编写的首页DTO与Controller入口，不代表首页查询完成，本轮不修改它们。
+所有栏目无数据返回[]；空响应形状为 `{"featured":[],"specialOffers":[],"newReleases":[]}`。首页查询沿用用户已编写实现，本轮四接口真实验收通过；前端空栏目状态通过注入空响应验证，不修改人工排期制造空列表。
 
 ## 5. 搜索与筛选商品（当前实现）
 
@@ -408,7 +408,7 @@ BUNDLE（基础价100+40=140，自身优惠10%，售价126）：
 | getBundleComponents | 包组成，不过滤下架 |
 | getRelatedBundles | 包含当前商品的在售捆绑包 |
 
-必要价格或关联数据异常应返回500；当前顶层原价、缺失游戏记录及缺失本体已有检查，关联摘要价格缺失等检查尚不完整，见第10节。集合由DTO空列表初始值及MyBatis集合查询提供，无数据为[]。
+必要价格或关联数据异常返回500；顶层原价/售价、缺失游戏/本体以及本体、DLC、组成商品和关联包的摘要价格均有校验，空包也拒绝返回正常详情。集合由DTO空列表初始值及MyBatis集合查询提供，无数据为[]。
 
 ## 7. 异常约定
 
@@ -423,24 +423,21 @@ BUNDLE（基础价100+40=140，自身优惠10%，售价126）：
 ## 8. 前端对接与待验收场景
 
 - 使用统一 /api/store 路径；搜索读取分页DTO，详情读取顶层价格/统计及对应专属对象，不访问 data.price 或 reviewSummary。
-- 首页按第4节读取三个列表，保持人工顺序；featured=[]展示“今日暂无推荐”，不请求随机商品补位。特惠/最新数量未确认，不写死旧图稿卡片数。
+- 首页按第4节读取三个列表，保持人工顺序；featured=[]展示“今日暂无推荐”，不请求随机商品补位。按精选6、特惠4、最新6上限展示，不把数量不足视为错误。
 - 游戏语言只展示名称列表。关联商品仅有第3节六字段；日期、标签、语言只从详情game读取，不能在搜索行伪造类型/统计。
 - 排序单选或下拉，只传约定值，不传SQL字段/语句，不本地重排当前页冒充全局排序；修改筛选/排序回第一页。
-- 详情待测试：GAME/DLC/BUNDLE、三者互斥、下架详情/下架本体/组成、在售关联列表、空集合、无评价及零好评、缺价格/必要关联、400/404/500、JSON序列化。
-- 搜索测试历史见5.4；补充当前编译检查、详情测试后再联调，不能把静态核对或视觉完成视为验收。真实接口失败不得静默回退Mock；无图/错误/加载状态遵循前端规范。
+- 详情验收清单（实际已执行范围见第10节）：GAME/DLC/BUNDLE、三者互斥、下架详情/下架本体/组成、在售关联列表、空集合、无评价及零好评、缺价格/必要关联、400/404/500、JSON序列化。
+- 搜索测试见5.4，本轮重跑指定测试并完成真实端口和前端联调，覆盖范围见第10节。真实接口失败不得静默回退Mock；无图/错误/加载状态遵循前端规范。
 - 购买及用户评测列表不在本轮实现；不伪造加购成功或已拥有状态。
 
 ## 9. 仍需确认的设计
 
-首页特惠门槛与数量、最新发行数量及特惠同金额次级排序、标签列表是否固定排序、是否扩展搜索摘要以展示类型/评价/日期、额外类型/特惠筛选仍待确认。详情路径、组合DTO、简化语言、直接序列化及本次业务规则已确认，不再列为待审。通用交易与认证方案保持原决策状态。
+标签列表是否固定排序、是否扩展搜索摘要以展示类型/评价/日期、额外类型/特惠筛选仍待确认。详情路径、组合DTO、简化语言、直接序列化及本次业务规则已确认，不再列为待审。通用交易与认证方案保持原决策状态。
 
-## 10. 当前代码差异及待修复事项（不在本次修复）
+## 10. 实现与运行验收（2026-12-09）
 
-| 文件 | 现象与影响 | 建议 |
-| ---- | ---- | ---- |
-| [ProductController.java](../../src/main/java/com/example/sdeam/controller/ProductController.java) | 已有 /home 方法调用 productService.getStoreHome()，但Service无此方法，当前工程编译阻塞；首页DTO已有用户草稿，不代表查询实现 | 后续由用户完成首页Service后再编译，不在本轮代写首页 |
-| [ProductService.java](../../src/main/java/com/example/sdeam/service/ProductService.java)、[ProductMapper.xml](../../src/main/resources/mapper/ProductMapper.xml) | 顶层originalPrice及缺游戏/本体已有异常检查；关联摘要使用LEFT JOIN价格源却未校验originalPrice/finalPrice，损坏的本体/组成/关联包可能以空价格返回，与必要数据异常500要求存在缺口 | 后续补充必要关联价格完整性校验，并用异常数据测试确认，不把null价格当作免费 |
-| [frontend/src/api/store.js](../../frontend/src/api/store.js) | getProduct仍调用旧详情路径；注释指向不存在的frontend/store-api.md | 后续改为 /api/store/products/{productId}，契约引用本文件；本轮仅记录 |
-| [frontend/src/utils/catalog.js](../../frontend/src/utils/catalog.js) | pageSize=12、单tagId、缺minPrice，保留name/relevance及额外类型/特惠条件 | 后续按第5节同步，不修改已确定后端来迁就草稿 |
+前端已同步新详情路径、直接DTO、coverUrl/originalPrice、minPrice、多tagIds、单sort、后端20/100分页；移除草稿中不受支持的类型/特惠筛选和Mock分支。详情的关联价格保护已在Service局部补齐，没有修改Controller、Mapper、XML或DTO。
 
-当前正常数据下的字段、分层与用户本次方案基本一致；详情尚未完整测试。历史搜索测试报告和当前首页方法缺失问题必须分开记录，不能据历史构建成功声称当前工作区编译通过。
+[真实HTTP记录](../acceptance/store/http-results.json)覆盖四接口、50件详情、价格/评价、关键词、组合筛选与SQL结果、排序分页、400/404、下架及无评价；259本地资源响应与文件逐字节一致。标签113项，当天人工推荐顺序与数据库一致，特惠4件/至少30%、最新发行6件并含标签。数据库前后全部表DDL/内容指纹相同。
+
+[浏览器验收](../acceptance/store/README.md)覆盖真实操作流程与页面截图；无推荐/异常资源等边界处理见前端组件和验收范围。隔离Mapper响应测试覆盖缺价格及空包500保护；未在真实库破坏数据测试500，也未断言错误体总有message，前端按HTTP状态提供提示。

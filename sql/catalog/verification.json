@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-12-09 22:33:19+08:00",
+  "details": 50,
+  "official_covers": 46,
+  "demo_bundle_covers": 4,
+  "screenshots": 200,
+  "http_resources_checked": 259,
+  "checks": [
+    "tags",
+    "search rating order against SQL",
+    "pagination",
+    "home featured statistics",
+    "special offers",
+    "new releases",
+    "50 product details",
+    "zero review null/0",
+    "HTTP images and icons",
+    "fresh schema.sql + data.sql + catalog.sql executed successfully"
+  ]
+}

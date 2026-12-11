@@ -31,4 +31,10 @@ SOURCE sql/migrations/002_featured_product_data.sql;
 
 依次执行 schema.sql、data.sql。商品先于推荐插入，外键校验保持开启；data.sql不适用于已有业务库。reset.sql原本是整库DROP脚本，仍只在另外明确授权重建时手动执行；本次新增表无需运行它。若自行逐表删除，featured_product须先于product删除。
 
-本次已在独立临时MySQL库验证全量和增量两条路径、约束拒绝、重复初始化及排期保护；临时库已清理。没有在现有sdeam执行增量或全量初始化，原库23张表及全部数据未变。详细验证见[日志](../docs/logs/2026-12-09.md)。
+已在独立临时MySQL库验证全量和增量两条路径、约束拒绝、重复初始化及排期保护；临时库已清理。现有本地sdeam的建表部署与可选数据初始化状态统一见[status](../docs/status/status.md)的DB-003，执行记录见[日志](../docs/logs/2026-12-09.md)。
+
+## 真实商品与模拟评价目录
+
+现已交付[真实目录SQL](catalog/catalog.sql)、[完整清单与验收](catalog/REPORT.md)、[来源清单](catalog/manifest.json)及[采集/备份/迁移操作说明](../scripts/catalog/README.md)。既有库由工具核对备份和临时库后应用一次；新库可先schema.sql、data.sql再catalog/catalog.sql。请勿再次重置当前已迁移的本地数据库。
+
+2026-12-11已局部执行[migrations/003_bundle_presentation.sql](migrations/003_bundle_presentation.sql)，仅更正4组合包展示文字。原catalog.sql是历史初始化快照，不用于向现有库重复导入；当前文案见catalog/bundle-presentation.json。

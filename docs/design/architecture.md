@@ -23,4 +23,4 @@
 - 前端确认Vue 3/Vite/JavaScript/Vue Router/Fetch，frontend/仍为不完整草稿；视觉资料见[前端入口](frontend/README.md)，不视为可运行或联调完成。
 - 实体采用普通 Java 代码，具有 private 字段、无参构造和 Getter/Setter；通过 ID 关联，不继承、不嵌套 Entity 或关联集合，不使用 Lombok/JPA 注解。金额和优惠比例使用 BigDecimal，日期和时间使用 LocalDate、LocalDateTime，状态等使用 String。
 - 当前实体规则见[实体设计](entities.md)，HTTP接口以[商品浏览契约](product-browsing-api.md)为准；详情改为/api/store/products/{productId}，不使用统一响应包装，语言仅返回ID与名称。
-- 历史Maven及数据库验证记录见日志；当前首页Controller调用的Service方法尚缺，详情未完整测试。本轮24实体单独编译、临时MySQL库全量/增量验证通过；整项目Maven离线编译被缺失父POM缓存阻塞，现有sdeam仅只读检查，进度见[status](../status/status.md)。
+- 当前用户已编写首页Service和Mapper；本轮Maven compile及真实HTTP商品浏览验收通过。静态资源直接置于src/main/resources/static/uploads，沿用Spring Boot默认资源映射，未改配置或业务源码。精确范围与当前数据部署状态统一见[status](../status/status.md)。

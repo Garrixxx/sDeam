@@ -1,0 +1,750 @@
+{
+  "source_url": "https://haha1.cn/data/history/730.json",
+  "collected_at": "2026-12-09T22:14:24+08:00",
+  "data": {
+    "appid": 730,
+    "name": "反恐精英 2",
+    "name_en": "Counter-Strike 2",
+    "header_image": "https://media.steampowered.com/steam/apps/730/header.jpg",
+    "header_image_big": "https://media.steampowered.com/steam/apps/730/header.jpg",
+    "header_image_src": "https://media.steampowered.com/steam/apps/730/header.jpg",
+    "added_at": "2026-09-17 13:03:49",
+    "current": 1025406,
+    "peak24h": 1154782,
+    "change_pct": -4.6,
+    "rank": 1,
+    "all_rank": 1,
+    "pool_kind": "main",
+    "retired": false,
+    "all_time_max": 1436616,
+    "profile": {
+      "developers": [
+        "Valve"
+      ],
+      "publishers": [
+        "Valve"
+      ],
+      "genres": [
+        "动作",
+        "免费开玩"
+      ],
+      "release_date": "2012-08-21",
+      "intro": "Valve 的战术射击系列最新作，基于 Source 2 引擎重制。进攻与防守两阵营围绕炸弹点展开 5v5 攻防，胜负取决于枪法、投掷物配合与经济管理。创意工坊地图与成熟的电竞体系，使它长年占据 Steam 在线榜首。",
+      "intro_source": "manual",
+      "steam_intro": "二十多年来，在全球数百万玩家的共同铸就下，Counter-Strike 提供了精湛绝伦的竞技体验。而如今，CS 传奇的下一章即将揭开序幕，那就是 Counter-Strike 2。",
+      "tags": [
+        "第一人称射击",
+        "射击",
+        "多人",
+        "竞技",
+        "动作",
+        "团队导向",
+        "电竞",
+        "战术",
+        "第一人称",
+        "玩家对战",
+        "在线合作",
+        "合作"
+      ],
+      "is_free": true,
+      "about_html": "二十多年来，在全球数百万玩家的共同铸就下，Counter-Strike 提供了精湛绝伦的竞技体验。而如今，CS 传奇的下一章即将揭开序幕，那就是 Counter-Strike 2。<br><br>Counter-Strike 2 是 CS:GO 的免费升级版，展现了 Counter-Strike 历史上最大的技术飞跃。Counter-Strike 2 由 Source 2 引擎打造，具备基于物理的逼真渲染、最为先进的网络、经过升级的社区创意工坊工具，令人耳目一新。<br><br>Counter Strike 系列于 1999 年开创了以完成目标为重的游戏玩法，而 Counter Strike 2 除了将这一经典元素保留，还会呈现以下特色：<br><br><ul><li>全新 CS 综合得分与经过更新的优先权模式<br></li><li>全球及区域排行榜<br></li><li>经过升级和大改的地图<br></li><li>革命性的动态烟雾弹<br></li><li>不受刷新频率阻碍的游戏体验<br></li><li>全新设计的声画效果<br></li><li>CS:GO 的所有物品均迁移至 CS2</li></ul>",
+      "adult_note": "包含强烈暴力与血腥内容。",
+      "sysreq": {
+        "pc": {
+          "min": [
+            "操作系统: Windows® 10",
+            "处理器: 4 硬件线程 CPU——英特尔® 酷睿™ i5 750 或以上",
+            "内存: 8 GB RAM",
+            "显卡: 显卡须为 1 GB 或以上，且应兼容 DirectX 11 并支持 Shader Model 5.0",
+            "DirectX 版本: 11",
+            "存储空间: 需要 85 GB 可用空间"
+          ],
+          "rec": null
+        },
+        "mac": {
+          "min": [
+            "操作系统: macOS X 10.11（El Capitan）或更新版本",
+            "处理器: 英特尔酷睿双核处理器（2GHz 或以上）",
+            "内存: 2 GB RAM",
+            "显卡: ATI Radeon HD 2400 或以上 / NVidia 8600M 或以上",
+            "存储空间: 需要 15 GB 可用空间"
+          ],
+          "rec": null
+        },
+        "linux": {
+          "min": [
+            "操作系统: Ubuntu 20.04",
+            "处理器: 4 硬件线程 CPU——英特尔® 酷睿™ i5 750 或以上",
+            "内存: 8 GB RAM",
+            "显卡: 配备最新 Vulkan 驱动程序的 AMD GCN+ 或 NVIDIA Kepler+。强烈建议支持 vk_ext_Graphics_Pipeline_Library。",
+            "存储空间: 需要 85 GB 可用空间",
+            "声卡: 强烈建议"
+          ],
+          "rec": null
+        }
+      },
+      "features": [
+        "多人",
+        "跨平台多人",
+        "Steam 集换式卡牌",
+        "Steam 创意工坊",
+        "Steam 创意工坊",
+        "应用内购买",
+        "可调整文字大小",
+        "视角舒适度",
+        "可选颜色",
+        "自定义音量控制",
+        "无需应对快速反应事件",
+        "立体声",
+        "环绕声",
+        "已启用 Valve 反作弊保护",
+        "统计数据",
+        "在手机上远程畅玩",
+        "在平板上远程畅玩",
+        "在电视上远程畅玩",
+        "Steam 时间轴"
+      ],
+      "languages": "捷克语, 丹麦语, 荷兰语, 英语（完全音频）, 芬兰语, 法语, 德语, 匈牙利语, 意大利语, 日语, 韩语, 挪威语, 波兰语, 葡萄牙语 - 葡萄牙, 葡萄牙语 - 巴西, 罗马尼亚语, 俄语, 简体中文, 西班牙语 - 西班牙, 瑞典语, 泰语, 繁体中文, 土耳其语, 保加利亚语, 乌克兰语, 希腊语, 西班牙语 - 拉丁美洲, 越南语, 印度尼西亚语",
+      "metacritic": null,
+      "price_note": null
+    },
+    "reviews": {
+      "total": 10022016,
+      "percent": 85.7
+    },
+    "related": [
+      {
+        "appid": 359550,
+        "name": "彩虹六号：围攻",
+        "header_image": "https://media.steampowered.com/steam/apps/359550/header.jpg",
+        "current": 65870
+      },
+      {
+        "appid": 578080,
+        "name": "绝地求生",
+        "header_image": "https://media.steampowered.com/steam/apps/578080/header.jpg",
+        "current": 210500
+      },
+      {
+        "appid": 570,
+        "name": "Dota 2",
+        "header_image": "https://media.steampowered.com/steam/apps/570/header.jpg",
+        "current": 855072
+      },
+      {
+        "appid": 440,
+        "name": "军团要塞 2",
+        "header_image": "https://media.steampowered.com/steam/apps/440/header.jpg",
+        "current": 104398
+      },
+      {
+        "appid": 1172470,
+        "name": "Apex 英雄",
+        "header_image": "https://media.steampowered.com/steam/apps/1172470/header.jpg",
+        "current": 63872
+      },
+      {
+        "appid": 1938090,
+        "name": "使命召唤®",
+        "header_image": "https://media.steampowered.com/steam/apps/1938090/header.jpg",
+        "current": 74809
+      },
+      {
+        "appid": 2357570,
+        "name": "《守望先锋®》",
+        "header_image": "https://media.steampowered.com/steam/apps/2357570/header.jpg",
+        "current": 48811
+      },
+      {
+        "appid": 4262460,
+        "name": "ROB RUN",
+        "header_image": null,
+        "current": 422315
+      }
+    ],
+    "price": null,
+    "days": [
+      {
+        "date": "2026-09-17",
+        "max": 1243735,
+        "avg": 1211193,
+        "last": 1243735,
+        "samples": 3
+      },
+      {
+        "date": "2026-09-18",
+        "max": 1330975,
+        "avg": 816661,
+        "last": 1299323,
+        "samples": 18
+      },
+      {
+        "date": "2026-09-19",
+        "max": 1317931,
+        "avg": 880461,
+        "last": 1281688,
+        "samples": 26
+      },
+      {
+        "date": "2026-09-20",
+        "max": 1357155,
+        "avg": 872133,
+        "last": 1161822,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-21",
+        "max": 1214856,
+        "avg": 770021,
+        "last": 1175684,
+        "samples": 26
+      },
+      {
+        "date": "2026-09-22",
+        "max": 1207401,
+        "avg": 722794,
+        "last": 1167881,
+        "samples": 25
+      },
+      {
+        "date": "2026-09-23",
+        "max": 1436616,
+        "avg": 786326,
+        "last": 1394450,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-24",
+        "max": 1379355,
+        "avg": 848656,
+        "last": 1379355,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-25",
+        "max": 1305778,
+        "avg": 875198,
+        "last": 1305778,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-26",
+        "max": 1319726,
+        "avg": 906175,
+        "last": 1319726,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-27",
+        "max": 1343655,
+        "avg": 929595,
+        "last": 1303881,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-28",
+        "max": 1198543,
+        "avg": 797067,
+        "last": 1157895,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-29",
+        "max": 1191240,
+        "avg": 773864,
+        "last": 1160008,
+        "samples": 24
+      },
+      {
+        "date": "2026-09-30",
+        "max": 1292906,
+        "avg": 796662,
+        "last": 1292906,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-01",
+        "max": 1259303,
+        "avg": 835360,
+        "last": 1172422,
+        "samples": 25
+      },
+      {
+        "date": "2026-10-02",
+        "max": 1170001,
+        "avg": 769340,
+        "last": 1132838,
+        "samples": 25
+      },
+      {
+        "date": "2026-10-03",
+        "max": 1169265,
+        "avg": 835798,
+        "last": 1169265,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-04",
+        "max": 1277473,
+        "avg": 879349,
+        "last": 1277473,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-05",
+        "max": 1232612,
+        "avg": 811162,
+        "last": 1105416,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-06",
+        "max": 1140629,
+        "avg": 759871,
+        "last": 1140629,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-07",
+        "max": 1275943,
+        "avg": 791736,
+        "last": 1212162,
+        "samples": 23
+      },
+      {
+        "date": "2026-10-08",
+        "max": 1212128,
+        "avg": 787941,
+        "last": 1156092,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-09",
+        "max": 1241693,
+        "avg": 771274,
+        "last": 1205922,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-10",
+        "max": 1388296,
+        "avg": 846091,
+        "last": 1378092,
+        "samples": 23
+      },
+      {
+        "date": "2026-10-11",
+        "max": 1403794,
+        "avg": 946673,
+        "last": 1327427,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-12",
+        "max": 1225004,
+        "avg": 789992,
+        "last": 1199250,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-13",
+        "max": 1189527,
+        "avg": 744585,
+        "last": 1137388,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-14",
+        "max": 1275351,
+        "avg": 769573,
+        "last": 1205913,
+        "samples": 22
+      },
+      {
+        "date": "2026-10-15",
+        "max": 1163494,
+        "avg": 745547,
+        "last": 1107574,
+        "samples": 23
+      },
+      {
+        "date": "2026-10-16",
+        "max": 1267613,
+        "avg": 764483,
+        "last": 1267613,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-17",
+        "max": 1355475,
+        "avg": 881621,
+        "last": 1317499,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-18",
+        "max": 1330869,
+        "avg": 916223,
+        "last": 1259937,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-19",
+        "max": 1180247,
+        "avg": 759061,
+        "last": 1137707,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-20",
+        "max": 1203644,
+        "avg": 742530,
+        "last": 1123548,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-21",
+        "max": 1261470,
+        "avg": 731347,
+        "last": 1206254,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-22",
+        "max": 1207096,
+        "avg": 759533,
+        "last": 1179842,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-23",
+        "max": 1250385,
+        "avg": 770042,
+        "last": 1231406,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-24",
+        "max": 1333095,
+        "avg": 884959,
+        "last": 1308249,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-25",
+        "max": 1328680,
+        "avg": 895431,
+        "last": 1259027,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-26",
+        "max": 1166469,
+        "avg": 757560,
+        "last": 1032339,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-27",
+        "max": 1130823,
+        "avg": 718166,
+        "last": 1061709,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-28",
+        "max": 1267867,
+        "avg": 762962,
+        "last": 1205925,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-29",
+        "max": 1201037,
+        "avg": 781022,
+        "last": 1144832,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-30",
+        "max": 1216496,
+        "avg": 763324,
+        "last": 1216496,
+        "samples": 24
+      },
+      {
+        "date": "2026-10-31",
+        "max": 1263492,
+        "avg": 852861,
+        "last": 1254244,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-01",
+        "max": 1283835,
+        "avg": 856333,
+        "last": 1202331,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-02",
+        "max": 1123285,
+        "avg": 742917,
+        "last": 1046905,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-03",
+        "max": 1120878,
+        "avg": 710346,
+        "last": 1056813,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-04",
+        "max": 1264807,
+        "avg": 758231,
+        "last": 1189174,
+        "samples": 23
+      },
+      {
+        "date": "2026-11-05",
+        "max": 1122080,
+        "avg": 729382,
+        "last": 1066640,
+        "samples": 23
+      },
+      {
+        "date": "2026-11-06",
+        "max": 1171787,
+        "avg": 733148,
+        "last": 1171787,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-07",
+        "max": 1299040,
+        "avg": 858959,
+        "last": 1258584,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-08",
+        "max": 1269367,
+        "avg": 872811,
+        "last": 1232720,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-09",
+        "max": 1127430,
+        "avg": 715603,
+        "last": 1072820,
+        "samples": 22
+      },
+      {
+        "date": "2026-11-10",
+        "max": 1068057,
+        "avg": 703391,
+        "last": 1033211,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-11",
+        "max": 1214794,
+        "avg": 717623,
+        "last": 1167740,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-12",
+        "max": 1113710,
+        "avg": 733312,
+        "last": 1081561,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-13",
+        "max": 1182683,
+        "avg": 720367,
+        "last": 1182683,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-14",
+        "max": 1287884,
+        "avg": 859127,
+        "last": 1283220,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-15",
+        "max": 1275114,
+        "avg": 884862,
+        "last": 1223707,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-16",
+        "max": 1125108,
+        "avg": 732194,
+        "last": 1005627,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-17",
+        "max": 1105676,
+        "avg": 705874,
+        "last": 1026278,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-18",
+        "max": 1215371,
+        "avg": 731922,
+        "last": 1179058,
+        "samples": 23
+      },
+      {
+        "date": "2026-11-19",
+        "max": 1098388,
+        "avg": 710011,
+        "last": 1043510,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-20",
+        "max": 1180735,
+        "avg": 714335,
+        "last": 1180735,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-21",
+        "max": 1242951,
+        "avg": 827061,
+        "last": 1232050,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-22",
+        "max": 1213818,
+        "avg": 826504,
+        "last": 1120944,
+        "samples": 23
+      },
+      {
+        "date": "2026-11-23",
+        "max": 1092874,
+        "avg": 707879,
+        "last": 1001555,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-24",
+        "max": 1069654,
+        "avg": 675797,
+        "last": 975388,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-25",
+        "max": 1207614,
+        "avg": 690780,
+        "last": 1085812,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-26",
+        "max": 1140188,
+        "avg": 732628,
+        "last": 1049284,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-27",
+        "max": 1198945,
+        "avg": 736041,
+        "last": 1175667,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-28",
+        "max": 1279224,
+        "avg": 853212,
+        "last": 1238750,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-29",
+        "max": 1278864,
+        "avg": 870144,
+        "last": 1185985,
+        "samples": 24
+      },
+      {
+        "date": "2026-11-30",
+        "max": 1089280,
+        "avg": 732420,
+        "last": 997132,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-01",
+        "max": 1118828,
+        "avg": 715664,
+        "last": 1042513,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-02",
+        "max": 1217504,
+        "avg": 726396,
+        "last": 1111384,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-03",
+        "max": 1117366,
+        "avg": 745983,
+        "last": 1029903,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-04",
+        "max": 1216580,
+        "avg": 735238,
+        "last": 1176252,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-05",
+        "max": 1264003,
+        "avg": 854014,
+        "last": 1264003,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-06",
+        "max": 1271472,
+        "avg": 879937,
+        "last": 1167028,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-07",
+        "max": 1154782,
+        "avg": 762608,
+        "last": 1069335,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-08",
+        "max": 1025406,
+        "avg": 1006456,
+        "last": 1025406,
+        "samples": 4
+      }
+    ]
+  }
+}

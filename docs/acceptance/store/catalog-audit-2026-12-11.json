@@ -1,0 +1,727 @@
+{
+  "verified_at": "2026-12-11 16:29:24+08:00",
+  "products": 89,
+  "on_sale": 50,
+  "missing_subtype": [],
+  "empty_descriptions": [],
+  "valid_images": 250,
+  "missing_media": [
+    {
+      "product_id": 1,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/1/cover.jpg"
+    },
+    {
+      "product_id": 2,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/2/cover.jpg"
+    },
+    {
+      "product_id": 3,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/3/cover.jpg"
+    },
+    {
+      "product_id": 4,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/4/cover.jpg"
+    },
+    {
+      "product_id": 5,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/5/cover.jpg"
+    },
+    {
+      "product_id": 6,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/6/cover.jpg"
+    },
+    {
+      "product_id": 7,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/7/cover.jpg"
+    },
+    {
+      "product_id": 8,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/8/cover.jpg"
+    },
+    {
+      "product_id": 9,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/9/cover.jpg"
+    },
+    {
+      "product_id": 10,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/10/cover.jpg"
+    },
+    {
+      "product_id": 11,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/11/cover.jpg"
+    },
+    {
+      "product_id": 12,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/12/cover.jpg"
+    },
+    {
+      "product_id": 13,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/13/cover.jpg"
+    },
+    {
+      "product_id": 14,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/14/cover.jpg"
+    },
+    {
+      "product_id": 15,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/15/cover.jpg"
+    },
+    {
+      "product_id": 16,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/16/cover.jpg"
+    },
+    {
+      "product_id": 17,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/17/cover.jpg"
+    },
+    {
+      "product_id": 18,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/18/cover.jpg"
+    },
+    {
+      "product_id": 19,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/19/cover.jpg"
+    },
+    {
+      "product_id": 20,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/20/cover.jpg"
+    },
+    {
+      "product_id": 21,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/21/cover.jpg"
+    },
+    {
+      "product_id": 22,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/22/cover.jpg"
+    },
+    {
+      "product_id": 23,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/23/cover.jpg"
+    },
+    {
+      "product_id": 24,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/24/cover.jpg"
+    },
+    {
+      "product_id": 25,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/25/cover.jpg"
+    },
+    {
+      "product_id": 26,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/26/cover.jpg"
+    },
+    {
+      "product_id": 27,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/27/cover.jpg"
+    },
+    {
+      "product_id": 28,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/28/cover.jpg"
+    },
+    {
+      "product_id": 29,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/29/cover.jpg"
+    },
+    {
+      "product_id": 30,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/30/cover.jpg"
+    },
+    {
+      "product_id": 31,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/31/cover.jpg"
+    },
+    {
+      "product_id": 32,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/32/cover.jpg"
+    },
+    {
+      "product_id": 33,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/33/cover.jpg"
+    },
+    {
+      "product_id": 34,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/34/cover.jpg"
+    },
+    {
+      "product_id": 35,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/35/cover.jpg"
+    },
+    {
+      "product_id": 36,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/36/cover.jpg"
+    },
+    {
+      "product_id": 37,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/37/cover.jpg"
+    },
+    {
+      "product_id": 38,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/38/cover.jpg"
+    },
+    {
+      "product_id": 39,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/39/cover.jpg"
+    },
+    {
+      "product_id": 1,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/1/screenshots/1.jpg"
+    },
+    {
+      "product_id": 1,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/1/screenshots/2.jpg"
+    },
+    {
+      "product_id": 1,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/1/screenshots/3.jpg"
+    },
+    {
+      "product_id": 2,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/2/screenshots/1.jpg"
+    },
+    {
+      "product_id": 2,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/2/screenshots/2.jpg"
+    },
+    {
+      "product_id": 2,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/2/screenshots/3.jpg"
+    },
+    {
+      "product_id": 3,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/3/screenshots/1.jpg"
+    },
+    {
+      "product_id": 3,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/3/screenshots/2.jpg"
+    },
+    {
+      "product_id": 3,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/3/screenshots/3.jpg"
+    },
+    {
+      "product_id": 4,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/4/screenshots/1.jpg"
+    },
+    {
+      "product_id": 4,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/4/screenshots/2.jpg"
+    },
+    {
+      "product_id": 4,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/4/screenshots/3.jpg"
+    },
+    {
+      "product_id": 5,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/5/screenshots/1.jpg"
+    },
+    {
+      "product_id": 5,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/5/screenshots/2.jpg"
+    },
+    {
+      "product_id": 5,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/5/screenshots/3.jpg"
+    },
+    {
+      "product_id": 6,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/6/screenshots/1.jpg"
+    },
+    {
+      "product_id": 6,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/6/screenshots/2.jpg"
+    },
+    {
+      "product_id": 6,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/6/screenshots/3.jpg"
+    },
+    {
+      "product_id": 7,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/7/screenshots/1.jpg"
+    },
+    {
+      "product_id": 7,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/7/screenshots/2.jpg"
+    },
+    {
+      "product_id": 7,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/7/screenshots/3.jpg"
+    },
+    {
+      "product_id": 8,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/8/screenshots/1.jpg"
+    },
+    {
+      "product_id": 8,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/8/screenshots/2.jpg"
+    },
+    {
+      "product_id": 8,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/8/screenshots/3.jpg"
+    },
+    {
+      "product_id": 9,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/9/screenshots/1.jpg"
+    },
+    {
+      "product_id": 9,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/9/screenshots/2.jpg"
+    },
+    {
+      "product_id": 9,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/9/screenshots/3.jpg"
+    },
+    {
+      "product_id": 10,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/10/screenshots/1.jpg"
+    },
+    {
+      "product_id": 10,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/10/screenshots/2.jpg"
+    },
+    {
+      "product_id": 10,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/10/screenshots/3.jpg"
+    },
+    {
+      "product_id": 11,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/11/screenshots/1.jpg"
+    },
+    {
+      "product_id": 11,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/11/screenshots/2.jpg"
+    },
+    {
+      "product_id": 11,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/11/screenshots/3.jpg"
+    },
+    {
+      "product_id": 12,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/12/screenshots/1.jpg"
+    },
+    {
+      "product_id": 12,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/12/screenshots/2.jpg"
+    },
+    {
+      "product_id": 12,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/12/screenshots/3.jpg"
+    },
+    {
+      "product_id": 13,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/13/screenshots/1.jpg"
+    },
+    {
+      "product_id": 13,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/13/screenshots/2.jpg"
+    },
+    {
+      "product_id": 13,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/13/screenshots/3.jpg"
+    },
+    {
+      "product_id": 14,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/14/screenshots/1.jpg"
+    },
+    {
+      "product_id": 14,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/14/screenshots/2.jpg"
+    },
+    {
+      "product_id": 14,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/14/screenshots/3.jpg"
+    },
+    {
+      "product_id": 15,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/15/screenshots/1.jpg"
+    },
+    {
+      "product_id": 15,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/15/screenshots/2.jpg"
+    },
+    {
+      "product_id": 15,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/15/screenshots/3.jpg"
+    },
+    {
+      "product_id": 16,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/16/screenshots/1.jpg"
+    },
+    {
+      "product_id": 16,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/16/screenshots/2.jpg"
+    },
+    {
+      "product_id": 16,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/16/screenshots/3.jpg"
+    },
+    {
+      "product_id": 17,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/17/screenshots/1.jpg"
+    },
+    {
+      "product_id": 17,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/17/screenshots/2.jpg"
+    },
+    {
+      "product_id": 17,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/17/screenshots/3.jpg"
+    },
+    {
+      "product_id": 18,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/18/screenshots/1.jpg"
+    },
+    {
+      "product_id": 18,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/18/screenshots/2.jpg"
+    },
+    {
+      "product_id": 18,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/18/screenshots/3.jpg"
+    },
+    {
+      "product_id": 19,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/19/screenshots/1.jpg"
+    },
+    {
+      "product_id": 19,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/19/screenshots/2.jpg"
+    },
+    {
+      "product_id": 19,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/19/screenshots/3.jpg"
+    },
+    {
+      "product_id": 20,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/20/screenshots/1.jpg"
+    },
+    {
+      "product_id": 20,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/20/screenshots/2.jpg"
+    },
+    {
+      "product_id": 20,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/20/screenshots/3.jpg"
+    },
+    {
+      "product_id": 21,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/21/screenshots/1.jpg"
+    },
+    {
+      "product_id": 21,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/21/screenshots/2.jpg"
+    },
+    {
+      "product_id": 21,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/21/screenshots/3.jpg"
+    },
+    {
+      "product_id": 22,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/22/screenshots/1.jpg"
+    },
+    {
+      "product_id": 22,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/22/screenshots/2.jpg"
+    },
+    {
+      "product_id": 22,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/22/screenshots/3.jpg"
+    },
+    {
+      "product_id": 23,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/23/screenshots/1.jpg"
+    },
+    {
+      "product_id": 23,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/23/screenshots/2.jpg"
+    },
+    {
+      "product_id": 23,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/23/screenshots/3.jpg"
+    },
+    {
+      "product_id": 24,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/24/screenshots/1.jpg"
+    },
+    {
+      "product_id": 24,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/24/screenshots/2.jpg"
+    },
+    {
+      "product_id": 24,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/24/screenshots/3.jpg"
+    },
+    {
+      "product_id": 25,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/25/screenshots/1.jpg"
+    },
+    {
+      "product_id": 25,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/25/screenshots/2.jpg"
+    },
+    {
+      "product_id": 25,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/25/screenshots/3.jpg"
+    },
+    {
+      "product_id": 26,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/26/screenshots/1.jpg"
+    },
+    {
+      "product_id": 26,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/26/screenshots/2.jpg"
+    },
+    {
+      "product_id": 26,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/26/screenshots/3.jpg"
+    },
+    {
+      "product_id": 27,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/27/screenshots/1.jpg"
+    },
+    {
+      "product_id": 27,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/27/screenshots/2.jpg"
+    },
+    {
+      "product_id": 27,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/27/screenshots/3.jpg"
+    },
+    {
+      "product_id": 28,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/28/screenshots/1.jpg"
+    },
+    {
+      "product_id": 28,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/28/screenshots/2.jpg"
+    },
+    {
+      "product_id": 28,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/28/screenshots/3.jpg"
+    },
+    {
+      "product_id": 29,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/29/screenshots/1.jpg"
+    },
+    {
+      "product_id": 29,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/29/screenshots/2.jpg"
+    },
+    {
+      "product_id": 29,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/29/screenshots/3.jpg"
+    },
+    {
+      "product_id": 30,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/30/screenshots/1.jpg"
+    },
+    {
+      "product_id": 30,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/30/screenshots/2.jpg"
+    },
+    {
+      "product_id": 30,
+      "status": "OFF_SALE",
+      "url": "/uploads/products/30/screenshots/3.jpg"
+    }
+  ],
+  "new_game_screenshots": {
+    "1000": 5,
+    "1001": 5,
+    "1002": 5,
+    "1003": 5,
+    "1004": 5,
+    "1005": 5,
+    "1006": 5,
+    "1007": 5,
+    "1008": 5,
+    "1009": 5,
+    "1010": 5,
+    "1011": 5,
+    "1012": 5,
+    "1013": 5,
+    "1014": 5,
+    "1015": 5,
+    "1016": 5,
+    "1017": 5,
+    "1018": 5,
+    "1019": 5,
+    "1020": 5,
+    "1021": 5,
+    "1022": 5,
+    "1023": 5,
+    "1024": 5,
+    "1025": 5,
+    "1026": 5,
+    "1027": 5,
+    "1028": 5,
+    "1029": 5,
+    "1030": 5,
+    "1031": 5,
+    "1032": 5,
+    "1033": 5,
+    "1034": 5,
+    "1035": 5,
+    "1036": 5,
+    "1037": 5,
+    "1038": 5,
+    "1039": 5
+  },
+  "renamed_bundles": {
+    "1046": {
+      "name": "赛博朋克 2077：终极版",
+      "short_description": "包含《赛博朋克 2077》与资料片《往日之影》，一次体验夜之城的完整冒险。",
+      "detailed_description": "## 赛博朋克 2077：终极版\n\n包含《赛博朋克 2077》与资料片《往日之影》，一次体验夜之城的完整冒险。\n\n### 此组合包包含\n\n- 赛博朋克 2077\n- 《赛博朋克 2077：往日之影》\n\n组合包价格按组成商品原价合计应用本包优惠，不叠加单品折扣。\n\n此组合由本站编排；具体内容以上述清单为准。"
+    },
+    "1047": {
+      "name": "艾尔登法环：黄金树幽影版",
+      "short_description": "包含《艾尔登法环》本体与《黄金树幽影》扩展内容，探索交界地与幽影之地。",
+      "detailed_description": "## 艾尔登法环：黄金树幽影版\n\n包含《艾尔登法环》本体与《黄金树幽影》扩展内容，探索交界地与幽影之地。\n\n### 此组合包包含\n\n- 艾尔登法环\n- 艾尔登法环 黄金树幽影\n\n组合包价格按组成商品原价合计应用本包优惠，不叠加单品折扣。\n\n此组合由本站编排；具体内容以上述清单为准。"
+    },
+    "1048": {
+      "name": "RimWorld：皇权与文化组合包",
+      "short_description": "包含 RimWorld 本体、皇权和文化两个扩展，拓展殖民地的统治与信仰故事。",
+      "detailed_description": "## RimWorld：皇权与文化组合包\n\n包含 RimWorld 本体、皇权和文化两个扩展，拓展殖民地的统治与信仰故事。\n\n### 此组合包包含\n\n- 边缘世界 RimWorld\n- RimWorld - 皇权\n- RimWorld - 文化\n\n组合包价格按组成商品原价合计应用本包优惠，不叠加单品折扣。\n\n此组合由本站编排；具体内容以上述清单为准。"
+    },
+    "1049": {
+      "name": "Monster Hunter World: Iceborne 大师版",
+      "short_description": "包含 Monster Hunter: World 本体与 Iceborne 扩展，开启新大陆与冰原的狩猎旅程。",
+      "detailed_description": "## Monster Hunter World: Iceborne 大师版\n\n包含 Monster Hunter: World 本体与 Iceborne 扩展，开启新大陆与冰原的狩猎旅程。\n\n### 此组合包包含\n\n- Monster Hunter: World\n- Monster Hunter World: Iceborne\n\n组合包价格按组成商品原价合计应用本包优惠，不叠加单品折扣。\n\n此组合由本站编排；具体内容以上述清单为准。"
+    }
+  },
+  "other_tables_unchanged": true,
+  "detail_http_count": 89,
+  "detail_http_errors": [],
+  "missing_legacy_feature_icons": [
+    3,
+    4,
+    5
+  ]
+}

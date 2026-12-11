@@ -1,0 +1,183 @@
+{
+  "source_url": "https://haha1.cn/data/history/219150.json",
+  "collected_at": "2026-12-09T22:15:47+08:00",
+  "data": {
+    "appid": 219150,
+    "name": "火线迈阿密",
+    "name_en": null,
+    "header_image": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/219150/capsule_231x87.jpg?t=1785434922",
+    "header_image_big": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/219150/capsule_231x87.jpg?t=1785434922",
+    "header_image_src": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/219150/capsule_231x87.jpg?t=1785434922",
+    "added_at": "2026-12-05 13:51:02",
+    "current": 372,
+    "peak24h": 455,
+    "change_pct": -21.7,
+    "rank": null,
+    "all_rank": 1218,
+    "pool_kind": "main",
+    "retired": false,
+    "all_time_max": 500,
+    "profile": {
+      "developers": [
+        "Dennaton Games"
+      ],
+      "publishers": [
+        "Devolver Digital"
+      ],
+      "genres": [
+        "动作",
+        "独立"
+      ],
+      "release_date": "2012-10-23",
+      "intro": "火线迈阿密是一款热血刺激、原始残暴的动作游戏，处处充斥激烈枪战和拳拳致命的近身战斗，仿佛下一秒头骨就会粉碎四溢。",
+      "intro_source": "store",
+      "steam_intro": "火线迈阿密是一款热血刺激、原始残暴的动作游戏，处处充斥激烈枪战和拳拳致命的近身战斗，仿佛下一秒头骨就会粉碎四溢。",
+      "tags": null,
+      "is_free": false,
+      "about_html": "火线迈阿密是一款热血刺激、原始残暴的动作游戏，处处充斥激烈枪战和拳拳致命的近身战斗，仿佛下一秒头骨就会粉碎四溢。身处架空的1989年迈阿密，你将变身为神秘的黑暗反派英雄，依据手中对讲机下达的命令，带着杀气横冲很快，你会发现自己在竭力弄清楚正在发生的事情，也想知道自己为什么容易变得如此冲动暴力。<br>\r\n<br>\r\n常常面对人多势众的恶势力，你总是孤身一人，似乎陷入末路，你要借助自己的智慧运筹帷幄走出困境。行动无情，枪枪致命，如果想要活下来，揭露流血事件背后的邪恶势力，一切行动必须迅速果断。独树一帜的视觉风格，让人心跳加速的背景音乐，加上古怪离奇的任务链，迈阿密热线绝对能唤起你对血液的渴望，挑战自己的极限，迎接严酷残忍的挑战。",
+      "adult_note": null,
+      "sysreq": {
+        "pc": {
+          "min": [
+            "OS *:Microsoft® Windows® XP / Vista / 7",
+            "Processor:1.2GHz processor",
+            "Memory:512 MB RAM",
+            "Graphics:DirectX 8-compatible graphics card with at least 32MB of video memory",
+            "DirectX®:9.0c",
+            "Hard Drive:250 MB HD space",
+            "Additional:Microsoft Xbox 360 Controller or Direct Input compatible controller, OpenGL 2.x or better highly recommended."
+          ],
+          "rec": [
+            "OS *:Microsoft® Windows® XP / Vista / 7",
+            "Processor:1.4GHz processor or faster",
+            "Memory:1 GB RAM",
+            "Graphics:DirectX 8-compatible graphics card with at least 32MB of video memory",
+            "DirectX®:9.0c",
+            "Hard Drive:250 MB HD space",
+            "Additional:Microsoft Xbox 360 Controller or Direct Input compatible controller"
+          ]
+        },
+        "mac": {
+          "min": [
+            "OS:Mac OS 10.6+",
+            "Processor:2.4 GHz Intel Core 2 Duo or better",
+            "Memory:1 GB RAM",
+            "Hard Drive:130 MB HD space"
+          ],
+          "rec": [
+            "OS:Mac OS 10.6+",
+            "Processor:2.8 GHz Intel Core 2 Duo or better",
+            "Memory:2 GB RAM",
+            "Hard Drive:130 MB HD space"
+          ]
+        },
+        "linux": {
+          "min": [
+            "Processor:1.8 GHz Dual-Core",
+            "Memory:512 MB",
+            "Hard Drive:130 MB HD space",
+            "Note: 32-bit only [/list]"
+          ],
+          "rec": null
+        }
+      },
+      "features": [
+        "单人",
+        "Steam 成就",
+        "完全支持控制器",
+        "Steam 集换式卡牌",
+        "Steam 云",
+        "Steam 排行榜",
+        "家庭共享"
+      ],
+      "languages": "英语, 法语, 德语, 西班牙语 - 西班牙, 葡萄牙语 - 巴西, 俄语, 波兰语",
+      "metacritic": {
+        "score": 85,
+        "url": "https://www.metacritic.com/game/pc/hotline-miami?ftag=MCD-06-10aaa1f"
+      },
+      "price_note": null
+    },
+    "reviews": null,
+    "related": [
+      {
+        "appid": 252490,
+        "name": "Rust",
+        "header_image": "https://media.steampowered.com/steam/apps/252490/header.jpg",
+        "current": 111057
+      },
+      {
+        "appid": 730,
+        "name": "反恐精英 2",
+        "header_image": "https://media.steampowered.com/steam/apps/730/header.jpg",
+        "current": 1025406
+      },
+      {
+        "appid": 570,
+        "name": "Dota 2",
+        "header_image": "https://media.steampowered.com/steam/apps/570/header.jpg",
+        "current": 855072
+      },
+      {
+        "appid": 4262460,
+        "name": "ROB RUN",
+        "header_image": null,
+        "current": 422315
+      },
+      {
+        "appid": 578080,
+        "name": "绝地求生",
+        "header_image": "https://media.steampowered.com/steam/apps/578080/header.jpg",
+        "current": 210500
+      },
+      {
+        "appid": 3419430,
+        "name": "Bongo Cat",
+        "header_image": "https://media.steampowered.com/steam/apps/3419430/header.jpg",
+        "current": 194951
+      },
+      {
+        "appid": 440,
+        "name": "军团要塞 2",
+        "header_image": "https://media.steampowered.com/steam/apps/440/header.jpg",
+        "current": 104398
+      },
+      {
+        "appid": 3393110,
+        "name": "AION 2",
+        "header_image": null,
+        "current": 84830
+      }
+    ],
+    "price": null,
+    "days": [
+      {
+        "date": "2026-12-05",
+        "max": 461,
+        "avg": 448,
+        "last": 461,
+        "samples": 3
+      },
+      {
+        "date": "2026-12-06",
+        "max": 500,
+        "avg": 351,
+        "last": 403,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-07",
+        "max": 491,
+        "avg": 287,
+        "last": 309,
+        "samples": 24
+      },
+      {
+        "date": "2026-12-08",
+        "max": 392,
+        "avg": 376,
+        "last": 372,
+        "samples": 4
+      }
+    ]
+  }
+}
