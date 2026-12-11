@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.sdeam.mapper.UserMapper">
+<resultMap id="user" type="com.example.sdeam.entity.User">
+<id column="user_id" property="userId"/><result column="username" property="username"/><result column="email" property="email"/><result column="password_hash" property="passwordHash"/><result column="created_at" property="createdAt"/>
+</resultMap>
+<resultMap id="publicUser" type="com.example.sdeam.dto.PublicUserDTO"><constructor><idArg column="user_id" javaType="java.lang.Integer"/><arg column="username" javaType="java.lang.String"/></constructor></resultMap>
+<select id="findById" resultMap="user">SELECT * FROM `user` WHERE user_id=#{id}</select>
+<select id="lockById" resultMap="user">SELECT * FROM `user` WHERE user_id=#{id} FOR UPDATE</select>
+<select id="findByLogin" resultMap="user">SELECT * FROM `user` WHERE <choose><when test="login.contains(&quot;@&quot;)">email=#{login}</when><otherwise>username=#{login}</otherwise></choose></select>
+<insert id="insert" useGeneratedKeys="true" keyProperty="userId">INSERT INTO `user` (username,email,password_hash,created_at) VALUES (#{username},#{email},#{passwordHash},NOW())</insert>
+<insert id="insertCart">INSERT INTO cart(user_id) VALUES (#{id})</insert>
+<update id="updateEmail">UPDATE `user` SET email=#{email} WHERE user_id=#{id}</update>
+<update id="updatePassword">UPDATE `user` SET password_hash=#{hash} WHERE user_id=#{id}</update>
+<select id="search" resultMap="publicUser">SELECT user_id,username FROM `user` WHERE username LIKE #{pattern} ESCAPE '!' ORDER BY user_id LIMIT #{size} OFFSET #{offset}</select>
+<select id="countSearch" resultType="long">SELECT COUNT(*) FROM `user` WHERE username LIKE #{pattern} ESCAPE '!'</select>
+</mapper>
