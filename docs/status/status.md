@@ -39,13 +39,13 @@
 | UI-003 | 用户审查前端设计初稿 | 已完成 | [前端设计索引](../design/frontend/README.md)、[DEC-006](../decisions/decisions.md) | 用户本次明确视觉已确定；已核对现有图稿与规范入口，不代表页面实测通过 |
 | UI-004 | 前端工程初始化 | 已完成 | [技术设计](../design/frontend/technical-design.md)、[启动说明](../../frontend/README.md) | 安装锁文件、构建及2项前端测试通过 |
 | UI-005 | 正式商品浏览前端与交互 | 已完成 | [源码](../../frontend/src/)、[截图及验收](../acceptance/store/README.md) | 首页、搜索、三类详情真实联调，4种宽度检查通过；购买暂未开放 |
-| UI-006 | 用户、好友、通知和评论前端及真实联调 | 已完成 | [技术](../design/frontend/technical-design.md)、[验收](../acceptance/frontend-user-review/README.md) | 35项后端/3项前端测试、构建、15组Chrome功能及商品回归通过；仅在feature/frontend-user-review，未合并main |
+| UI-006 | 用户、好友、通知和评论前端及真实联调 | 已完成 | [技术](../design/frontend/technical-design.md)、[验收](../acceptance/frontend-user-review/README.md) | 35项后端/3项前端测试、构建、15组Chrome功能及商品回归通过；已按用户要求快进合并main（0a43bc0） |
 
 这些任务用于现状盘点，不代表本次已授权实现全部模块，也不设定开发先后顺序。
 
 ## 正在进行与下一步
 
-用户、好友、通知与评论前端在feature/frontend-user-review独立Worktree完成；已集成main现有后端及feature/review评论提交，公共认证评论控制器启用。经用户批准补充好友只读关系状态及申请人用户名。真实隔离MySQL+Tomcat+Vite+Chrome验收通过，证据见[本轮记录](../acceptance/frontend-user-review/README.md)。按负责人安排审核/集成该分支，交易模块继续由负责人开发；未自动合并main或push。
+用户、好友、通知与评论前端在feature/frontend-user-review独立Worktree完成；已集成main现有后端及feature/review评论提交，公共认证评论控制器启用。经用户批准补充好友只读关系状态及申请人用户名。真实隔离MySQL+Tomcat+Vite+Chrome验收通过，证据见[本轮记录](../acceptance/frontend-user-review/README.md)。已按用户本次要求将该分支快进合并main（0a43bc0），无冲突；交易模块继续由负责人开发，未push。
 
 
 ## 当前问题与限制
@@ -55,7 +55,7 @@
 - 本轮分库Maven测试共35项通过；用户与评论已完成真实浏览器联调。HTTPS生产部署、实等30分钟自然超时及非Chrome浏览器未验收；详情见本轮验收。
 - 浏览器正常流程使用真实接口；网络失败、缺图和恶意Markdown使用明确的请求拦截测试。未进行多浏览器、生产部署或大规模压力验收。
 - 历史报告DOCX和用例图原件仍缺失；不阻塞本模块。Steam现场研究限制属于历史参考研究，不代表本次本地页面未实测。
-- 本轮基于main提交2ec3e0a（已含用户/好友/通知后端），评论分支1f3aa9c已合入前端专用分支；本轮未改负责人main工作区。旧独立评论交付的未接入描述见历史验收，不作为本分支当前状态。
+- 本轮基于main提交2ec3e0a（已含用户/好友/通知后端），评论分支1f3aa9c已合入前端专用分支；开发期间未改负责人main工作区；现已按用户要求快进合并main。旧独立评论交付的未接入描述见历史验收，不作为本分支当前状态。
 
 ## 2026-12-11 当前复核补充
 
