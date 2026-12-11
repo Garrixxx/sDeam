@@ -24,3 +24,7 @@
 - 实体采用普通 Java 代码，具有 private 字段、无参构造和 Getter/Setter；通过 ID 关联，不继承、不嵌套 Entity 或关联集合，不使用 Lombok/JPA 注解。金额和优惠比例使用 BigDecimal，日期和时间使用 LocalDate、LocalDateTime，状态等使用 String。
 - 当前实体规则见[实体设计](entities.md)，HTTP接口以[商品浏览契约](product-browsing-api.md)为准；详情改为/api/store/products/{productId}，不使用统一响应包装，语言仅返回ID与名称。
 - 当前用户已编写首页Service和Mapper；本轮Maven compile及真实HTTP商品浏览验收通过。静态资源直接置于src/main/resources/static/uploads，沿用Spring Boot默认资源映射，未改配置或业务源码。精确范围与当前数据部署状态统一见[status](../status/status.md)。
+
+## 用户模块后端（2026-12-11）
+
+已增加Spring Security依赖、config/security、User/Friend/Notification Controller与Service，以及Mapper接口+XML/ResultMap。实体增至26个。使用Session/Cookie/BCrypt，不引入JWT、Redis或WebSocket。公共认证独立提交1b7adb3；当前接口、流程和模块调用见[认证](authentication.md)及[用户模块](user-module.md)，实际测试见[验收](../acceptance/user-module.md)。上文历史测试/开发描述不作为最新进度，最新状态以status为准。

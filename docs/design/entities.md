@@ -12,14 +12,14 @@
 
 | 范围 | Entity 类 |
 | ---- | ---- |
-| 用户 | User |
+| 用户 | User、Friendship、Notification |
 | 商品及详情 | FeaturedProduct、Product、Game、Dlc、Bundle、Tag、GameTag、BundleComponent、GameScreenshot、Language、GameLanguage、Feature、GameFeature |
 | 购物车 | Cart、CartItem |
 | 订单及交易 | Order、OrderItem、Payment、Refund、Gift、OrderStatusHistory |
 | 游戏库 | Library |
 | 评测 | Review |
 
-共 24 类、105 个字段，全部直接位于 `com.example.sdeam.entity`，没有模块子包。使用普通 POJO、private 字段、无参构造及 Getter/Setter；关联只保存 ID，不使用继承或关联对象集合。金额与优惠比例为 BigDecimal，日期与时间为 LocalDate、LocalDateTime；状态、商品类型和购买方式暂用 String，不新增框架、依赖或枚举。
+共 26 类、118 个实体字段，全部直接位于 `com.example.sdeam.entity`，没有模块子包。使用普通 POJO、private 字段、无参构造及 Getter/Setter；关联只保存 ID，不使用继承或关联对象集合。金额与优惠比例为 BigDecimal，日期与时间为 LocalDate、LocalDateTime；状态、商品类型和购买方式暂用 String，不新增框架、依赖或枚举。
 
 ## 商品详情与价格
 
@@ -72,3 +72,7 @@
 - 新库按schema.sql再data.sql；既有库按[增量说明](../../sql/README.md)执行，不运行reset或全量data。
 
 本次课程模拟评价例外见[DEC-012](../decisions/decisions.md)：仅新目录本批1624条模拟评价获用户明确豁免拥有校验，正常业务仍须合法获得商品；不补造交易或Library。真实目录、媒体及已知资料缺失见[数据报告](../../sql/catalog/REPORT.md)。
+
+## 用户模块补充（2026-12-11）
+
+新增Friendship、Notification，普通POJO/Integer ID；数据库无向用户对另有2个生成列，仅用于唯一性，不重复映射为实体属性。现在26表/120数据库列；好友、通知及手动礼物通知边界见[当前契约](user-module.md)，SQL以[004增量](../../sql/migrations/004_user_social.sql)为准。本任务不改交易表及Review实体。

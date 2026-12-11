@@ -3,7 +3,7 @@
 -- Test login: tester01 ... tester20 / SdeamTest!2026 (NOT the MySQL password).
 -- password_hash: {bcrypt} + BCrypt 2a cost 12, independently salted.
 -- Compatible with Spring Security PasswordEncoderFactories.createDelegatingPasswordEncoder().
--- No authentication implementation/dependency is added by these scripts.
+-- Authentication supports these BCrypt hashes; scripts do not create login sessions.
 -- TODO media: ALL /uploads/products/{product_id}/cover.jpg,
 -- /uploads/products/{game_product_id}/screenshots/{1,2,3}.jpg and
 -- /uploads/features/{feature_id}.svg are missing. Existing docs reference images

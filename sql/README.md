@@ -38,3 +38,7 @@ SOURCE sql/migrations/002_featured_product_data.sql;
 现已交付[真实目录SQL](catalog/catalog.sql)、[完整清单与验收](catalog/REPORT.md)、[来源清单](catalog/manifest.json)及[采集/备份/迁移操作说明](../scripts/catalog/README.md)。既有库由工具核对备份和临时库后应用一次；新库可先schema.sql、data.sql再catalog/catalog.sql。请勿再次重置当前已迁移的本地数据库。
 
 2026-12-11已局部执行[migrations/003_bundle_presentation.sql](migrations/003_bundle_presentation.sql)，仅更正4组合包展示文字。原catalog.sql是历史初始化快照，不用于向现有库重复导入；当前文案见catalog/bundle-presentation.json。
+
+## 用户模块增量004
+
+既有库新增friendship/notification使用[migrations/004_user_social.sql](migrations/004_user_social.sql)，只执行一次，不运行reset。schema.sql已含004，空库初始化不再重复执行增量。可用`python scripts/user_module/apply_local.py`先备份及校验原约束/BCrypt，再建2表；DDL自动提交，部分失败须人工检查，不盲目重试。原user/cart唯一约束不变，未更新任何已有数据。执行记录见[验收](../docs/acceptance/user-module.md)。

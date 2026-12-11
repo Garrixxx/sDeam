@@ -10,5 +10,8 @@ export function searchParams(query) {
   const ids = [...new Set(String(query.tagIds || '').split(',').map(v => positiveInt(v, null)).filter(Boolean))]
   if (ids.length) params.tagIds = ids.join(',')
   for (const key of ['minPrice', 'maxPrice']) if (query[key] !== undefined && query[key] !== '' && Number.isFinite(Number(query[key])) && Number(query[key]) >= 0) params[key] = Number(query[key])
+  if (params.minPrice !== undefined && params.maxPrice !== undefined && params.minPrice > params.maxPrice) {
+    [params.minPrice, params.maxPrice] = [params.maxPrice, params.minPrice]
+  }
   return params
 }

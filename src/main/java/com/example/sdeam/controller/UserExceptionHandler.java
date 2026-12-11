@@ -7,7 +7,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import java.util.Map;
-@RestControllerAdvice(assignableTypes={UserController.class})
+@RestControllerAdvice(assignableTypes={UserController.class,FriendController.class,NotificationController.class})
 public class UserExceptionHandler {
     private ResponseEntity<?> error(int status,String code,String message) { return ResponseEntity.status(status).body(Map.of("status",status,"code",code,"message",message)); }
     @ExceptionHandler(ResponseStatusException.class) ResponseEntity<?> business(ResponseStatusException e) { return error(e.getStatusCode().value(),"BUSINESS_ERROR",e.getReason()==null?"请求失败":e.getReason()); }

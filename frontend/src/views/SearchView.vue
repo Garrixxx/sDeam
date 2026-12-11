@@ -18,6 +18,8 @@ watch(() => route.query, () => {
 onMounted(() => tags.reload())
 function apply() {
   const p = searchParams({ ...form, tagIds: form.tagIds.join(','), pageSize: params.value.pageSize })
+  // 即使交换后与当前 URL 相同、没有触发路由更新，也同步输入框。
+  Object.assign(form, { minPrice: p.minPrice ?? '', maxPrice: p.maxPrice ?? '' })
   delete p.page
   router.push({ path: '/search', query: p })
 }
