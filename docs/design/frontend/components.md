@@ -24,3 +24,5 @@
 商品详情数据绑定以[契约第6节](../product-browsing-api.md#6-标签与商品详情)为准：PriceDisplay读顶层originalPrice/discountRate/finalPrice，评测区域读顶层reviewCount/recommendedCount/positiveRate；语言组件只展示game.languages的名称列表，不设置界面/音频/字幕三列表格。专属对象先判null，集合按[]处理；关联商品只具备ProductSearchItemDTO六字段。
 
 首页GameCarousel仅消费featured的公共摘要及评价统计，支持Game/DLC/Bundle，不要求未提供的截图、简介、类型字段；最新发行列表使用newReleases的日期和标签。详情组合DTO与首页条目继承各自遵循[契约](../product-browsing-api.md)，不把搜索摘要假定为含有统计字段。
+
+2026-12-11：ReviewSection按用户要求改为Steam式总览/工具栏/作者与正文双栏卡片；尺寸统一见[视觉规范](visual-guidelines.md)末尾，实际截图见[验收](../../acceptance/review-layout/README.md)。复用原接口和权限逻辑，右侧分类联动现有筛选。

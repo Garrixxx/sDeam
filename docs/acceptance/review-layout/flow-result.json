@@ -1,0 +1,39 @@
+{
+  "checks": [
+    "匿名受保护页面引导登录；评论公开且无拥有资格",
+    "两个账户真实注册与重复注册409",
+    "密码显示隐藏、错误密码反馈、用户名登录及刷新恢复",
+    "浏览器真实CSRF拒绝无Token写请求；401/400/404区分",
+    "邮箱更新后邮箱登录；账户数据隔离",
+    "好友搜索、发送、重复冲突与接收通知",
+    "拒绝后重申请、接受、双方列表与历史通知处理",
+    "消息分页、礼物占位、全部已读与隔离",
+    "删除好友确认及双方同步",
+    "未拥有商品禁评、真实资格及纯文本发表、统计刷新",
+    "修改推荐正文、筛选排序分页与权限隔离",
+    "失去拥有资格禁止修改仍可删除；无评论状态",
+    "改密使另一个会话失效，当前退出及新密码登录",
+    "无效Session重新识别；响应式页面无横向溢出",
+    "未读数真实30秒轮询，退出后停止"
+  ],
+  "errors": [],
+  "mock": false,
+  "verification": [
+    {
+      "suite": "!ReviewModuleTest",
+      "result": "Tests run: 24, Failures: 0, Errors: 0, Skipped: 0"
+    },
+    {
+      "suite": "ReviewModuleTest",
+      "result": "Tests run: 11, Failures: 0, Errors: 0, Skipped: 0"
+    },
+    {
+      "browser": "passed",
+      "mock": false
+    },
+    {
+      "sharedDatabaseUnchanged": true,
+      "temporaryDatabasesRemoved": 3
+    }
+  ]
+}
