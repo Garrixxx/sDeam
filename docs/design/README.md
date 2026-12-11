@@ -37,3 +37,7 @@
 - 商品浏览前端已完成真实运行验收，入口见[启动说明](../../frontend/README.md)和[验收材料](../acceptance/store/README.md)；当前状态统一见status，历史开发记录不作为当前阻塞。
 
 - 2026-12-11用户模块：[公共认证与评论集成](authentication.md)、[用户/好友/通知契约与Vue联调](user-module.md)、[验收](../acceptance/user-module.md)。本次明确任务替代旧报告/接口汇总中涉及账户、好友与通知的冲突路径及字段；评论仅确认GET /api/review/list公开，其余评论接口由独立任务开发。
+
+
+
+- 评论模块：[接口与联调](review/README.md)、[后端验收](../acceptance/review/README.md)。
