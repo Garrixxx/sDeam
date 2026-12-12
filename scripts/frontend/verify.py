@@ -93,6 +93,7 @@ def main():
         results.append({'browser':'passed','mock':False})
         if args.trade:
             env['TRADE_TEST_DB']=db
+            env['TRADE_EVIDENCE_DIR']=str(evidence)
             (ROOT/'target/transaction').mkdir(parents=True,exist_ok=True)
             run([sys.executable,'scripts/transaction/verify.py'],'trade-http',env)
             run(['node','frontend/tests/transaction-acceptance.mjs'],'trade-browser',env)

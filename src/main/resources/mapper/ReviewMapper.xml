@@ -6,12 +6,13 @@
         <result column="user_id" property="userId"/>
         <result column="product_id" property="productId"/>
         <result column="username" property="username"/>
+        <result column="nickname" property="nickname"/>
         <result column="recommended" property="recommended"/>
         <result column="content" property="content"/>
         <result column="created_at" property="createdAt"/>
         <result column="updated_at" property="updatedAt"/>
     </resultMap>
-    <sql id="columns">r.review_id, r.user_id, r.product_id, u.username, r.recommended,
+    <sql id="columns">r.review_id, r.user_id, r.product_id, u.username, u.nickname, r.recommended,
         r.content, r.created_at, r.updated_at</sql>
     <sql id="conditions">r.product_id = #{productId}
         <if test="recommended != null">AND r.recommended = #{recommended}</if>

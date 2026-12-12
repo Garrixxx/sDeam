@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.sdeam.mapper.NotificationMapper">
-<resultMap id="message" type="com.example.sdeam.entity.Notification"><id column="notification_id" property="notificationId"/><result column="sender_id" property="senderId"/><result column="receiver_id" property="receiverId"/><result column="type" property="type"/><result column="reference_id" property="referenceId"/><result column="content" property="content"/><result column="is_read" property="isRead"/><result column="created_at" property="createdAt"/></resultMap>
+<resultMap id="message" type="com.example.sdeam.entity.Notification"><id column="notification_id" property="notificationId"/><result column="sender_id" property="senderId"/><result column="sender_username" property="senderUsername"/><result column="sender_nickname" property="senderNickname"/><result column="receiver_id" property="receiverId"/><result column="type" property="type"/><result column="reference_id" property="referenceId"/><result column="content" property="content"/><result column="is_read" property="isRead"/><result column="created_at" property="createdAt"/></resultMap>
 <!-- 只对唯一事件重复做无操作，不使用INSERT IGNORE吞掉其他完整性错误。 -->
 <insert id="insert">INSERT INTO notification(sender_id,receiver_id,type,reference_id,content,is_read,created_at) VALUES (#{senderId},#{receiverId},#{type},#{referenceId},#{content},0,NOW()) ON DUPLICATE KEY UPDATE notification_id=notification_id</insert>
 <select id="findEvent" resultMap="message">SELECT * FROM notification WHERE receiver_id=#{receiver} AND type=#{type} AND reference_id=#{reference} FOR UPDATE</select>
-<select id="list" resultMap="message">SELECT * FROM notification WHERE receiver_id=#{id} ORDER BY created_at DESC,notification_id DESC LIMIT #{size} OFFSET #{offset}</select>
+<select id="list" resultMap="message">SELECT n.*, u.username AS sender_username, u.nickname AS sender_nickname
+  FROM notification n LEFT JOIN `user` u ON n.sender_id = u.user_id
+  WHERE n.receiver_id=#{id} ORDER BY n.created_at DESC,n.notification_id DESC LIMIT #{size} OFFSET #{offset}</select>
 <select id="count" resultType="long">SELECT COUNT(*) FROM notification WHERE receiver_id=#{id}</select>
 <select id="unread" resultType="long">SELECT COUNT(*) FROM notification WHERE receiver_id=#{id} AND is_read=0</select>
 <update id="mark">UPDATE notification SET is_read=1 WHERE notification_id=#{id} AND receiver_id=#{receiver}</update>

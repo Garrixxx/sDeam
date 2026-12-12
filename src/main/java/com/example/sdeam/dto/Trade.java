@@ -20,6 +20,7 @@ public class Trade {
         public String purchaseType;
         public Integer recipientId;
         public String recipientName;
+        public String recipientNickname;
         public BigDecimal discountRate;
         public BigDecimal originalPrice;
         public BigDecimal finalPrice;
@@ -72,6 +73,9 @@ public class Trade {
         public Integer recipientId;
         public Integer senderId;
         public String senderName;
+        public String senderNickname;
+        public String recipientName;
+        public String recipientNickname;
         public String name;
         public String status;
         public BigDecimal finalPrice;

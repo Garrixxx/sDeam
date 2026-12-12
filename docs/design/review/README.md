@@ -25,7 +25,7 @@ page小于1时归1；pageSize小于1时归20，大于100截为100；越界页返
 列表示例：`GET /api/review/list?productId=1&recommended=true&sort=newest&page=1&pageSize=20`
 
 ```json
-{"items":[{"reviewId":10,"userId":1,"productId":1,"username":"tester01","recommended":true,"content":"推荐","createdAt":"2026-12-11T17:00:00","updatedAt":"2026-12-11T17:00:00"}],"total":1,"page":1,"pageSize":20,"totalPages":1}
+{"items":[{"reviewId":10,"userId":1,"productId":1,"username":"tester01","nickname":"tester01","recommended":true,"content":"推荐","createdAt":"2026-12-11T17:00:00","updatedAt":"2026-12-11T17:00:00"}],"total":1,"page":1,"pageSize":20,"totalPages":1}
 ```
 
 无评价：`{"items":[],"total":0,"page":1,"pageSize":20,"totalPages":0}`。
@@ -44,7 +44,7 @@ mine示例：
 
 ## 业务与事务
 
-复用Review实体；DTO显式投影用户名，不查询密码或邮箱。资格严格按 `library(user_id,product_id)` 查询。创建/修改事务内对该拥有行 `FOR UPDATE`，与退款删除同一行互斥；不修改Library。创建依靠数据库联合唯一约束兜底并发冲突，转换成409。修改/删除在Service检查作者，SQL再次使用user_id限定，不绑定客户端身份。物理删除；删除不要求Library仍有记录。推荐计数和好评率继续使用ProductMapper动态聚合，无冗余统计字段。
+复用Review实体；DTO显式投影用户名及昵称，不查询密码或邮箱。资格严格按 `library(user_id,product_id)` 查询。创建/修改事务内对该拥有行 `FOR UPDATE`，与退款删除同一行互斥；不修改Library。创建依靠数据库联合唯一约束兜底并发冲突，转换成409。修改/删除在Service检查作者，SQL再次使用user_id限定，不绑定客户端身份。物理删除；删除不要求Library仍有记录。推荐计数和好评率继续使用ProductMapper动态聚合，无冗余统计字段。
 
 DEC-017 确认 Bundle 关闭评论，公开列表与写入接口将其排除，商品详情隐藏评论区和统计。保留历史行。Game 和 DLC 仍按 Library 判定，退款后保留原评论。
 

@@ -1,2 +1,2 @@
 package com.example.sdeam.dto;
-public record PublicUserDTO(Integer userId, String username) {}
+public record PublicUserDTO(Integer userId, String username, String nickname) {}

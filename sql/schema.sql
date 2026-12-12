@@ -18,12 +18,14 @@ SET SESSION sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_DATE,NO_ZERO_IN_DATE,ERROR_F
 CREATE TABLE `user` (
   `user_id` INT NOT NULL AUTO_INCREMENT,
   `username` VARCHAR(50) NOT NULL,
+  `nickname` VARCHAR(50) NOT NULL,
   `email` VARCHAR(254) NOT NULL,
   `password_hash` VARCHAR(255) NOT NULL,
   `created_at` DATETIME NOT NULL,
   PRIMARY KEY (`user_id`),
   CONSTRAINT `uq_user_1` UNIQUE (`username`),
-  CONSTRAINT `uq_user_2` UNIQUE (`email`)
+  CONSTRAINT `uq_user_2` UNIQUE (`email`),
+  CONSTRAINT ck_user_nickname_nonblank CHECK (REGEXP_LIKE(nickname, '[^[:space:]]'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Product

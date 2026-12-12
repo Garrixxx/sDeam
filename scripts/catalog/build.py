@@ -157,7 +157,7 @@ def main():
         new_users=[dict(user_id=max(u[0] for u in users)+i+1,username=f'course_demo_{i+1:03}',email=f'course_demo_{i+1:03}@example.test',password_hash='{bcrypt}'+bcrypt.hashpw(b'SdeamTest!2026',bcrypt.gensalt(rounds=12)).decode(),created_at='2025-01-01 09:00:00') for i in range(max(0,max_count-len(users)))]
         save_json(userfile,new_users)
     for row in new_users:
-        insert('user',row);users.append((row['user_id'],datetime.fromisoformat(row['created_at'])))
+        insert('user',dict(row, nickname=row.get('nickname', row['username'])));users.append((row['user_id'],datetime.fromisoformat(row['created_at'])))
     reviews=[]
     prefixes=['','这次体验里，','按我的习惯，','仔细玩下来，','个人感受是：','值得说说的是，','对我而言，','这一点很明确：']
     for n,m in enumerate(manifest):

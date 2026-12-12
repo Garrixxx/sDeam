@@ -35,7 +35,7 @@ class ReviewModuleTest {
         jdbc.update("INSERT INTO product VALUES (?, '评论测试', '', '', '/test.jpg', 'GAME', 'ON_SALE', 0)", product);
         jdbc.update("INSERT INTO game VALUES (?,100,'2024-01-01','','','','')", product);
         for (int id=91001; id<=91003; id++)
-            jdbc.update("INSERT INTO `user` VALUES (?, ?, ?, '', NOW())",id,"review-"+id,id+"@review.invalid");
+            jdbc.update("INSERT INTO `user` (user_id, username, nickname, email, password_hash, created_at) VALUES (?, ?, '同名作者', ?, '', NOW())",id,"review-"+id,id+"@review.invalid");
         own(91001);
         mvc=MockMvcBuilders.standaloneSetup(controller).setControllerAdvice(new ReviewExceptionHandler()).build();
     }
@@ -66,12 +66,15 @@ class ReviewModuleTest {
         var json=JsonMapper.builder().build().readTree(response.getContentAsString());
         assertEquals(5,json.size()); assertEquals(1,json.path("total").asInt());
         var item=json.path("items").get(0);
-        assertEquals(8,item.size()); assertEquals("review-91001",item.path("username").asString());
+        assertEquals(9,item.size()); assertEquals("同名作者",item.path("nickname").asString()); assertEquals("review-91001",item.path("username").asString());
         assertFalse(item.has("email"));assertFalse(item.has("passwordHash"));
     }
     @Test void filterSortAndPagination() {
         var a=service.create(91001,request(true,"a"));own(91002);own(91003);
         var b=service.create(91002,request(false,"b"));var c=service.create(91003,request(true,"c"));
+        assertEquals(a.getNickname(), b.getNickname());
+        assertNotEquals(a.getUserId(), b.getUserId());
+        assertNotEquals(a.getUsername(), b.getUsername());
         jdbc.update("UPDATE review SET created_at='2026-01-01', updated_at=NOW() WHERE product_id=?",product);
         assertEquals(List.of(c.getReviewId(),b.getReviewId(),a.getReviewId()),ids(service.list(product,null,null,1,20)));
         assertEquals(List.of(a.getReviewId(),b.getReviewId(),c.getReviewId()),ids(service.list(product,null,"oldest",1,20)));

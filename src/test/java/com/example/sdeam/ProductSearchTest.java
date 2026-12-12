@@ -42,7 +42,7 @@ class ProductSearchTest {
         // 只在当前事务中隐藏原有在售商品，保证空关键词也有确定的完整预期。
         jdbc.update("UPDATE product SET status = 'OFF_SALE' WHERE status = 'ON_SALE'");
         String suffix = UUID.randomUUID().toString();
-        for (int i = 1; i <= 4; i++) jdbc.update("INSERT INTO `user` VALUES (?, ?, ?, '', NOW())",
+        for (int i = 1; i <= 4; i++) jdbc.update("INSERT INTO `user` (user_id, username, nickname, email, password_hash, created_at) VALUES (?, ?, '搜索测试用户', ?, '', NOW())",
                 base+i, "search-"+i+suffix, i+suffix+"@test.invalid");
         jdbc.update("INSERT INTO tag VALUES (-99999, ?),(-99998, ?)", "search-a-"+suffix, "search-b-"+suffix);
         String[] types = {"GAME", "GAME", "GAME", "DLC", "BUNDLE", "GAME", "DLC", "BUNDLE", "GAME"};

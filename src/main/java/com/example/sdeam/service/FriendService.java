@@ -43,9 +43,11 @@ import org.springframework.http.HttpStatus;
     }
     public PageDTO<FriendRequestDTO> requests(Integer id,int page,int size) {
         size=PageDTO.size(size);
-        var items=friends.requests(id,size,PageDTO.offset(page,size)).stream().map(f ->
-            new FriendRequestDTO(f.getFriendshipId(),f.getRequesterId(),f.getReceiverId(),f.getStatus(),
-                f.getCreatedAt(),users.findById(f.getRequesterId()).getUsername())).toList();
+        var items = friends.requests(id, size, PageDTO.offset(page, size)).stream().map(f -> {
+            var requester = users.findById(f.getRequesterId());
+            return new FriendRequestDTO(f.getFriendshipId(), f.getRequesterId(), f.getReceiverId(),
+                    f.getStatus(), f.getCreatedAt(), requester.getUsername(), requester.getNickname());
+        }).toList();
         return PageDTO.of(items,friends.countRequests(id),page,size);
     }
     public PageDTO<UserSearchDTO> withRelations(Integer actor,PageDTO<PublicUserDTO> page) {
@@ -58,7 +60,7 @@ import org.springframework.http.HttpStatus;
                 else if(f!=null && "PENDING".equals(f.getStatus()))
                     status=actor.equals(f.getRequesterId())?"REQUEST_SENT":"REQUEST_RECEIVED";
             }
-            return new UserSearchDTO(u.userId(),u.username(),status);
+            return new UserSearchDTO(u.userId(),u.username(),u.nickname(),status);
         }).toList();
         return new PageDTO<>(items,page.total(),page.page(),page.pageSize(),page.totalPages());
     }

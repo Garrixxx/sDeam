@@ -97,15 +97,22 @@ public class TradeService {
     }
 
     public void add(int user, Selection selection) {
-        validateSelection(selection);
-        input(selection.productId()!=null && selection.productId()>0,"商品编号无效");
-        Integer target = "GIFT".equals(selection.purchaseType()) ? selection.recipientId() : null;
+        input(selection != null && selection.productId() != null && selection.productId() > 0, "商品编号无效");
+        String type = selection.purchaseType();
+        if (type != null) validateSelection(selection);
+        Integer target = "GIFT".equals(type) ? selection.recipientId() : null;
         var ids = new TreeSet<>(Set.of(user));
         if (target != null) ids.add(target);
         lock(ids);
-        check(!db.parts(selection.productId()).isEmpty(),"商品不存在或缺少组成商品");
+        var parts = db.parts(selection.productId());
+        check(!parts.isEmpty(), "商品不存在或缺少组成商品");
+        if (type == null) {
+            var missing = parts.stream().filter(part -> !db.owns(user, part.productId)).toList();
+            boolean selfBlocked = missing.isEmpty() || missing.stream().anyMatch(part -> db.reserved(user, part.productId));
+            type = selfBlocked ? "GIFT" : "SELF";
+        }
         db.ensureCart(user);
-        check(db.add(user,selection.productId(),selection.purchaseType(),target)==1,"购物车不存在");
+        check(db.add(user, selection.productId(), type, target) == 1, "购物车不存在");
         checkLine(user, db.cart(user).stream().filter(i -> i.productId.equals(selection.productId())).findFirst().orElseThrow());
     }
 
@@ -159,7 +166,7 @@ public class TradeService {
 
     public Receipt create(int user, Confirmation confirmation) {
         input(confirmation!=null && confirmation.requestKey()!=null && confirmation.requestKey().matches("[A-Za-z0-9-]{16,64}"),"无效的结算请求编号");
-        input("WECHAT".equals(confirmation.paymentMethod()) || "ALIPAY".equals(confirmation.paymentMethod()),"请选择模拟支付方式");
+        input("WECHAT".equals(confirmation.paymentMethod()) || "ALIPAY".equals(confirmation.paymentMethod()),"请选择支付方式");
         var actors=actors(user,db.cart(user));
         lock(actors);
         var existing=db.retry(user,confirmation.requestKey());

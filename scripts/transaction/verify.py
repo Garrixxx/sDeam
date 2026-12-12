@@ -282,6 +282,9 @@ def remaining_cases():
 
 def main():
     a,b,c = Client(),Client(),Client()
+    shared_nickname = '同名玩家'
+    for client in (a,b,c):
+        assert client.call('PUT', 'user/profile', json={'nickname':shared_nickname})['nickname'] == shared_nickname
     for x,y in [(a,b),(c,b),(a,c)]:
         sql("INSERT INTO friendship(requester_id,receiver_id,status,created_at) VALUES(%s,%s,'ACCEPTED',NOW())",x.id,y.id)
     products=[r[0] for r in sql("SELECT product_id FROM product WHERE product_type='GAME' AND status='ON_SALE' ORDER BY product_id LIMIT 10")]
@@ -339,6 +342,12 @@ def main():
     second=c.order()
     assert sorted(race(lambda:a.pay(first,[200,409]),lambda:c.pay(second,[200,409])))==[200,409]
     gift=b.get('gifts')[0]
+    winner = a if gift['senderId'] == a.id else c
+    assert gift['senderName'] == winner.name and gift['recipientName'] == b.name
+    assert gift['senderNickname'] == gift['recipientNickname'] == shared_nickname
+    receipt = winner.get(f"orders/{first if winner is a else second}")
+    assert receipt['items'][0]['recipientNickname'] == shared_nickname
+    assert receipt['items'][0]['recipientId'] == b.id
     b.add(j,expect=[409])
     assert scalar("SELECT COUNT(*) FROM notification WHERE receiver_id=%s AND reference_id=%s AND type='GIFT_RECEIVED'",b.id,gift['giftId'])==1
     path=f"gifts/{gift['giftId']}/"
@@ -378,8 +387,8 @@ def main():
     a.pay(order)
     done('injected grant failure rolls back payment; retry succeeds')
     remaining_cases()
-    (ROOT/'target/transaction/browser-user.json').write_text(json.dumps({'username':c.name,'password':password,'product':m,'selfProduct':n,'friend':b.name}),encoding='utf8')
-    evidence=ROOT/'docs/acceptance/transaction'
+    (ROOT/'target/transaction/browser-user.json').write_text(json.dumps({'username':c.name,'password':password,'product':m,'selfProduct':n,'friend':b.name,'nickname':shared_nickname}),encoding='utf8')
+    evidence=Path(os.environ.get('TRADE_EVIDENCE_DIR', ROOT/'docs/acceptance/transaction'))
     evidence.mkdir(parents=True,exist_ok=True)
     (evidence/'http-results.json').write_text(json.dumps(results,indent=2),encoding='utf8')
 

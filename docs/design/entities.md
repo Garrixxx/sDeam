@@ -21,6 +21,12 @@
 
 共 27 类，均位于 `com.example.sdeam.entity`。成交分项使用不可变 record，其余使用普通 POJO；关联只保存 ID，不使用继承或关联对象集合。金额与优惠比例为 BigDecimal，日期与时间为 LocalDate、LocalDateTime；状态、商品类型和购买方式暂用 String，不新增框架、依赖或枚举。
 
+## 账号字段
+
+- `User.userId` 是内部关联标识。好友、通知、评论、订单和礼物继续通过该 ID 关联。
+- `User.username` 是唯一且不可修改的登录账号。`User.email` 是唯一且可修改的邮箱登录凭据。
+- `User.nickname` 是非唯一、可修改的公开显示名。006 增量为已有账号使用其 username 作为初始昵称。公开 DTO 保留 username 以区分同名账号。校验和接口见[用户契约](user-module.md)。
+
 ## 商品详情与价格
 
 - Product 保存公共信息，商品类型为 GAME、DLC、BUNDLE，上架状态为 ON_SALE、OFF_SALE。

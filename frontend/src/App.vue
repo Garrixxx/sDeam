@@ -11,7 +11,7 @@ function search() { router.push({ path: '/search', query: keyword.value.trim() ?
 </script>
 <template>
   <a class="skip-link" href="#main" @click.prevent="focusMain">跳到主要内容</a>
-  <header class="global-header"><div class="container header-inner"><RouterLink class="brand" to="/" aria-label="sDeam 商店首页"><span class="brand-ring" />sDeam</RouterLink><nav aria-label="主导航"><RouterLink to="/" class="active">商店</RouterLink></nav><nav class="user-nav" aria-label="账户导航"><template v-if="auth.user"><RouterLink to="/notifications">消息 <span class="badge">{{ auth.unread }}</span></RouterLink><RouterLink to="/friends">好友</RouterLink><RouterLink to="/account">{{ auth.user.username }}</RouterLink></template><RouterLink v-else :to="{ path: '/login', query: { redirect: route.fullPath } }">登录</RouterLink></nav></div></header>
+  <header class="global-header"><div class="container header-inner"><RouterLink class="brand" to="/" aria-label="sDeam 商店首页"><span class="brand-ring" />sDeam</RouterLink><nav aria-label="主导航"><RouterLink to="/" class="active">商店</RouterLink></nav><nav class="user-nav" aria-label="账户导航"><template v-if="auth.user"><RouterLink to="/notifications">消息 <span class="badge">{{ auth.unread }}</span></RouterLink><RouterLink to="/friends">好友</RouterLink><RouterLink to="/account" :title="'@' + auth.user.username">{{ auth.user.nickname || auth.user.username }}</RouterLink></template><RouterLink v-else :to="{ path: '/login', query: { redirect: route.fullPath } }">登录</RouterLink></nav></div></header>
   <div class="container store-shell">
     <nav class="store-nav" aria-label="商店导航">
       <RouterLink to="/">您的商店</RouterLink><RouterLink to="/search?sort=release_desc">最新发行</RouterLink>

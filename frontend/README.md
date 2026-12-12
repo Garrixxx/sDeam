@@ -31,7 +31,7 @@ node tests/acceptance.mjs
 
 ## 范围与限制
 
-搜索URL保存keyword、minPrice、maxPrice、tagIds、sort、page及pageSize，刷新和返回可恢复；后端完成筛选排序分页。详情Markdown经DOMPurify清理，语言只显示名称，在售商品支持自购或赠送，登录后可进入整车结算。图片失败显示占位，接口失败保留重试，不伪造结果。
+搜索URL保存keyword、minPrice、maxPrice、tagIds、sort、page及pageSize，刷新和返回可恢复；后端完成筛选排序分页。详情Markdown经DOMPurify清理，语言只显示名称，在售商品可从详情加入购物车，在购物车内选择自购或赠送并整车结算。图片失败显示占位，接口失败保留重试，不伪造结果。
 
 已有18款游戏存在配置资料缺失，前端如实展示说明。人工推荐排期需后续维护。完整接口结果、浏览器流程、实际截图和后端局部修复说明见[验收材料](../docs/acceptance/store/README.md)。
 

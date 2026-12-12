@@ -9,8 +9,8 @@ import java.util.List;
     User findByLogin(String login);
     void insert(User user);
     void insertCart(Integer id);
-    void updateEmail(@Param("id") Integer id,@Param("email") String email);
+    void updateProfile(@Param("id") Integer id, @Param("email") String email, @Param("nickname") String nickname);
     void updatePassword(@Param("id") Integer id,@Param("hash") String hash);
-    List<PublicUserDTO> search(@Param("pattern") String pattern,@Param("size") int size,@Param("offset") long offset);
-    long countSearch(String pattern);
+    List<PublicUserDTO> search(@Param("keyword") String keyword,@Param("size") int size,@Param("offset") long offset);
+    long countSearch(String keyword);
 }

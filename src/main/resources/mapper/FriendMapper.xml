@@ -10,6 +10,6 @@
 <select id="requests" resultMap="friend">SELECT * FROM friendship WHERE receiver_id=#{id} AND status='PENDING' ORDER BY created_at DESC,friendship_id DESC LIMIT #{size} OFFSET #{offset}</select>
 <select id="countRequests" resultType="long">SELECT COUNT(*) FROM friendship WHERE receiver_id=#{id} AND status='PENDING'</select>
 <sql id="friendSource">FROM friendship f JOIN `user` u ON u.user_id=IF(f.requester_id=#{id},f.receiver_id,f.requester_id) WHERE (f.requester_id=#{id} OR f.receiver_id=#{id}) AND f.status='ACCEPTED'</sql>
-<select id="friends" resultMap="com.example.sdeam.mapper.UserMapper.publicUser">SELECT u.user_id,u.username <include refid="friendSource"/> ORDER BY u.user_id LIMIT #{size} OFFSET #{offset}</select>
+<select id="friends" resultMap="com.example.sdeam.mapper.UserMapper.publicUser">SELECT u.user_id,u.username,u.nickname <include refid="friendSource"/> ORDER BY u.user_id LIMIT #{size} OFFSET #{offset}</select>
 <select id="countFriends" resultType="long">SELECT COUNT(*) <include refid="friendSource"/></select>
 </mapper>

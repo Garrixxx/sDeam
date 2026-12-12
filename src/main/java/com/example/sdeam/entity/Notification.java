@@ -5,6 +5,8 @@ import java.time.LocalDateTime;
 public class Notification {
     private Integer notificationId;
     private Integer senderId;
+    private String senderUsername;
+    private String senderNickname;
     private Integer receiverId;
     private String type;
     private Integer referenceId;
@@ -16,6 +18,10 @@ public class Notification {
     public void setNotificationId(Integer notificationId) { this.notificationId = notificationId; }
     public Integer getSenderId() { return senderId; }
     public void setSenderId(Integer senderId) { this.senderId = senderId; }
+    public String getSenderUsername() { return senderUsername; }
+    public void setSenderUsername(String senderUsername) { this.senderUsername = senderUsername; }
+    public String getSenderNickname() { return senderNickname; }
+    public void setSenderNickname(String senderNickname) { this.senderNickname = senderNickname; }
     public Integer getReceiverId() { return receiverId; }
     public void setReceiverId(Integer receiverId) { this.receiverId = receiverId; }
     public String getType() { return type; }

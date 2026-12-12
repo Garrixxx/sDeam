@@ -6,7 +6,7 @@
 
 ## 当前阶段
 
-商品浏览、账户、好友、通知和评论已接入商店前端。购物车、模拟支付、订单、礼物和游戏库退款已在 main 工作区实现。数据库已应用 005 增量，现有 27 张表。交易规则和验证范围见[设计](../design/transaction-module.md)与[验收](../acceptance/transaction/README.md)。
+商品浏览、账户、好友、通知和评论已接入商店前端。购物车、模拟支付、订单、礼物和游戏库退款已在 main 工作区实现。数据库已应用至 006 增量，现有 27 张表。交易规则和验证范围见[设计](../design/transaction-module.md)与[验收](../acceptance/transaction/README.md)。
 
 ## 任务与模块进度
 
@@ -17,7 +17,7 @@
 | ENV-001 | 验证工程构建、数据源与启动 | 已完成 | [配置](../../src/main/resources/application.yaml)、[用户验收](../acceptance/user-module.md) | 本轮完整Maven test 24项通过；用户模块Tomcat随机端口+隔离MySQL；历史商品浏览验收保留 |
 | ENTITY-001 | 落实 24 个实体数据模型 | 已完成 | [Entity 源码](../../src/main/java/com/example/sdeam/entity/)、[实体设计](../design/entities.md) | 新增FeaturedProduct，共24类/105字段；Java17兼容编译通过；首页三栏目已通过真实HTTP验证 |
 | DB-001 | 数据库实际表结构与约束设计 | 已完成 | [schema](../../sql/schema.sql)、[data](../../sql/data.sql)、[reset](../../sql/reset.sql) | 用户明确确认后已重建本地 sdeam；MySQL 实测23表/102字段、30外键、9唯一约束、32 CHECK，20项一致性诊断零异常，7项非法写入被正确拒绝 |
-| AUTH-001 | 用户注册、登录、退出与账户管理 | 已完成 | [认证契约](../design/authentication.md)、[接口](../design/user-module.md)、[验收](../acceptance/user-module.md) | 真实HTTP/MySQL完整24项测试通过；公共认证独立提交1b7adb3；无管理员系统 |
+| AUTH-001 | 用户注册、登录、退出与账户管理 | 已完成 | [认证契约](../design/authentication.md)、[接口](../design/user-module.md)、[验收](../acceptance/user-module.md) | 已部署昵称增量，82 个既有账号回填。账户与昵称的 API、Chrome 联调通过，见[当日日志](../logs/2026-12-12.md) |
 | FRIEND-001 | 好友申请、处理、查询与删除 | 已完成 | [接口与规则](../design/user-module.md)、[验收](../acceptance/user-module.md) | 双向唯一、旧请求隔离、状态并发及事务回滚通过；供交易模块调用isFriend |
 | NOTIFY-001 | 通知列表、未读、已读及公共创建能力 | 已完成 | [接口与公共方法](../design/user-module.md)、[004增量](../../sql/migrations/004_user_social.sql) | 已备份并应用本地新增2表；原24表结构/数据不变；礼物幂等通知预留，未实现领取业务 |
 | DB-002 | 每日推荐表与全量/增量SQL | 已完成 | [SQL说明](../../sql/README.md)、[新增实体](../../src/main/java/com/example/sdeam/entity/FeaturedProduct.java) | 临时MySQL库验证24表/105字段、10条排期及约束通过；本地部署见DB-003 |
@@ -42,6 +42,8 @@
 ## 正在进行与下一步
 
 交易模块已通过 35 项 Maven 回归、3 项前端测试、18 组真实交易场景及 Chrome 联调，证据见[交易验收](../acceptance/transaction/README.md)。历史捆绑包分摊缺失的限制保留在[迁移说明](../../sql/README.md)。
+
+本轮完成商品详情加购入口、支付文案、游戏库列表、交易导航，以及注册冲突提示和好友完整用户名匹配调整。完整回归通过，记录见[当日日志](../logs/2026-12-12.md)。
 
 ## 当前问题与限制
 

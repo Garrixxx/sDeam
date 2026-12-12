@@ -35,5 +35,9 @@ export async function signIn(form) {
   await refreshCsrf().catch(() => {})
 }
 export async function signOut() { await account.logout(); clearAuth(); await refreshCsrf().catch(() => {}) }
-export async function changeEmail(email) { state.user = await account.updateEmail(email) }
+export async function changeProfile(profile) {
+  const version = generation
+  const user = await account.updateProfile(profile)
+  if (version === generation) state.user = user
+}
 export async function changePassword(json) { await account.updatePassword(json); clearAuth(); await refreshCsrf().catch(() => {}) }

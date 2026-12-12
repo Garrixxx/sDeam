@@ -56,16 +56,84 @@ class UserModuleTest {
         var b=new Browser();b.csrf();
         var body=Map.of("username","reg"+suffix,"email",suffix+"@example.test","password",pass);
         var r=b.call("POST","/api/user/register",body,true);assertEquals(201,status(r));assertFalse(r.body().contains("password"));
+        assertEquals("reg"+suffix, JSON.readTree(r.body()).path("nickname").asString());
         int id=JSON.readTree(r.body()).path("userId").asInt();
         assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM cart WHERE user_id=?",Integer.class,id));
         assertEquals(401,status(b.call("GET","/api/user/me",null,false)));
-        assertEquals(409,status(b.call("POST","/api/user/register",body,true)));
+        for (var duplicate : List.of(
+                Map.of("username", "reg"+suffix, "email", "other"+suffix+"@example.test", "password", pass),
+                Map.of("username", "other"+suffix, "email", suffix+"@example.test", "password", pass))) {
+            var response = b.call("POST", "/api/user/register", duplicate, true);
+            assertEquals(409, status(response));
+            assertEquals("用户名或邮箱已存在", JSON.readTree(response.body()).path("message").asString());
+        }
         for(var invalid:List.of(Map.of("username","x","email","bad","password","short"),Map.of("username","bad@user","email","good@example.test","password",pass),Map.of("username","validname","email","bad","password",pass),Map.of("username","validname","email","good@example.test","password","中".repeat(25))))
             assertEquals(400,status(b.call("POST","/api/user/register",invalid,true)));
         jdbc.execute("CREATE TRIGGER test_cart_failure BEFORE INSERT ON cart FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='forced rollback'");
         try { assertThrows(Exception.class,()->user("rollback")); } finally { jdbc.execute("DROP TRIGGER test_cart_failure"); }
         assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM `user` WHERE username=?",Integer.class,"rollback"+suffix));
     }
+    @Test @Order(11) void nicknameRegistrationProfileSearchAndIdentity() throws Exception {
+        var first = new Browser();
+        var second = new Browser();
+        first.csrf();
+        second.csrf();
+        String nameA = "nickA"+suffix, nameB = "nickB"+suffix;
+        String shared = "星际旅人"+suffix;
+        var accountA = first.call("POST", "/api/user/register",
+                Map.of("username", nameA, "nickname", "\u3000"+shared+"\u00a0", "email", nameA+"@example.test", "password", pass), true);
+        var accountB = second.call("POST", "/api/user/register",
+                Map.of("username", nameB, "nickname", shared, "email", nameB+"@example.test", "password", pass), true);
+        assertEquals(201, status(accountA));
+        assertEquals(201, status(accountB));
+        var a = JSON.readTree(accountA.body());
+        var b = JSON.readTree(accountB.body());
+        assertEquals(shared, a.path("nickname").asString());
+        assertEquals(shared, b.path("nickname").asString());
+        first.login(nameA, pass);
+        second.login(nameB, pass);
+        int idA = a.path("userId").asInt(), idB = b.path("userId").asInt();
+        var request = friends.request(idA, idB);
+        var incoming = friends.requests(idB, 1, 20).items().get(0);
+        assertEquals(shared, incoming.requesterNickname());
+        assertEquals(nameA, incoming.requesterUsername());
+        friends.handle(idB, request.getFriendshipId(), true);
+        assertEquals(idB, friends.list(idA, 1, 20).items().get(0).userId());
+        assertEquals(shared, friends.list(idA, 1, 20).items().get(0).nickname());
+        String nextNickname = "🌟".repeat(20);
+        var rename = first.call("PUT", "/api/user/profile",
+                Map.of("nickname", nextNickname, "username", "replacement", "userId", idB, "password", "unrelated"), true);
+        assertEquals(200, status(rename));
+        var renamed = JSON.readTree(rename.body());
+        assertEquals(nameA, renamed.path("username").asString());
+        assertEquals(idA, renamed.path("userId").asInt());
+        assertEquals(nameA+"@example.test", renamed.path("email").asString());
+        String newEmail = nameB+"new@example.test";
+        assertEquals(200, status(second.call("PUT", "/api/user/profile",
+                Map.of("nickname", nextNickname, "email", newEmail), true)));
+        var note = notifications.list(idB, 1, 20).items().get(0);
+        assertEquals(nextNickname, note.getSenderNickname());
+        assertEquals(nameA, note.getSenderUsername());
+        for (String invalid : List.of("", " \t\u3000", "🌟".repeat(21))) {
+            assertEquals(400, status(first.call("PUT", "/api/user/profile", Map.of("nickname", invalid), true)));
+        }
+        assertEquals(400, status(first.call("PUT", "/api/user/profile", Map.of("username", "replacement"), true)));
+        assertEquals(409, status(first.call("PUT", "/api/user/profile", Map.of("email", newEmail, "nickname", "will rollback"), true)));
+        assertEquals(nextNickname, JSON.readTree(first.call("GET", "/api/user/me", null, false).body()).path("nickname").asString());
+        String keyword = URLEncoder.encode(nextNickname, java.nio.charset.StandardCharsets.UTF_8);
+        var result = JSON.readTree(first.call("GET", "/api/user/search?keyword="+keyword, null, false).body());
+        assertEquals(2, result.path("total").asInt());
+        assertEquals(nameA, result.path("items").get(0).path("username").asString());
+        assertEquals(nameB, result.path("items").get(1).path("username").asString());
+        assertEquals("SELF", result.path("items").get(0).path("relationStatus").asString());
+        assertEquals("FRIEND", result.path("items").get(1).path("relationStatus").asString());
+        assertFalse(result.path("items").get(1).has("email"));
+        assertFalse(result.path("items").get(1).has("passwordHash"));
+        assertEquals(401, status(first.call("POST", "/api/user/login", "username="+keyword+"&password="+pass, true)));
+        first.login(nameA, pass);
+        second.login(newEmail, pass);
+    }
+
     @Test @Order(2) void realLoginSessionsCsrfAndPublicStore() throws Exception {
         user("auth");var b=new Browser();
         assertEquals(401,status(b.call("GET","/api/user/me",null,false)));
@@ -130,7 +198,18 @@ class UserModuleTest {
         long count=notifications.list(b,1,20).total();
         assertThrows(IllegalStateException.class,()->new TransactionTemplate(transactions).execute(s->{notifications.createNotification(a,b,"GIFT_RECEIVED",1000,"回滚");throw new IllegalStateException();}));
         assertEquals(count,notifications.list(b,1,20).total());
-        var search=other.call("GET","/api/user/search?keyword=message&pageSize=1",null,false);assertEquals(200,status(search));assertFalse(search.body().contains("email"));assertFalse(search.body().contains("password"));
+        var search = other.call("GET", "/api/user/search?keyword=messageB"+suffix, null, false);
+        assertEquals(200, status(search));
+        var found = JSON.readTree(search.body());
+        assertEquals(1, found.path("total").asInt());
+        assertEquals(b, found.path("items").get(0).path("userId").asInt());
+        assertFalse(search.body().contains("email"));
+        assertFalse(search.body().contains("password"));
+        for (String partial : List.of("message", "MessageB"+suffix, "messageB"+suffix+"%20", "message%25")) {
+            var miss = other.call("GET", "/api/user/search?keyword="+partial, null, false);
+            assertEquals(200, status(miss));
+            assertEquals(0, JSON.readTree(miss.body()).path("total").asInt(), partial);
+        }
     }
     @Test @Order(6) void concurrentRequestsAndDatabaseConstraints() throws Exception {
         int a=user("raceA"),b=user("raceB");var pool=Executors.newFixedThreadPool(4);

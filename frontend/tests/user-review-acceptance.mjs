@@ -75,11 +75,31 @@ try {
   expect((await call(b, '/api/user/me')).body.email).toBe(ub + '@example.test')
   await click(a, '退出登录'); await expect(a).toHaveURL(/#\/$/); await login(a, ua + 'new@example.test')
  })
+ const nickname = '测试旅人'+suffix
+ await check('昵称编辑更新导航，重名搜索按账号区分', async () => {
+  for (const p of [a, b]) {
+   await go(p, '/account')
+   await p.getByLabel('新昵称').fill(nickname)
+   await click(p, '保存昵称')
+   await expect(p.locator('.user-nav')).toContainText(nickname)
+  }
+  await go(a, '/friends')
+  await a.getByLabel('用户名或昵称').fill(nickname)
+  await click(a, '搜索用户')
+  await expect(a.getByText('@'+ua, {exact:true})).toBeVisible()
+  await expect(a.getByText('@'+ub, {exact:true})).toBeVisible()
+ })
  await check('好友搜索、发送、重复冲突与接收通知', async () => {
-  await go(a, '/friends'); await a.getByLabel('用户名', { exact: true }).fill(ub); await click(a, '搜索用户')
+  await go(a, '/friends')
+  await a.getByLabel('用户名或昵称', { exact: true }).fill(ub.slice(0, -1))
+  await click(a, '搜索用户')
+  await expect(a.getByText('未找到匹配用户')).toBeVisible()
+  await expect(a.getByRole('button',{name:'添加好友',exact:true})).toHaveCount(0)
+  await a.getByLabel('用户名或昵称', { exact: true }).fill(ub)
+  await click(a, '搜索用户')
   await click(a, '添加好友'); await expect(a.locator('.success')).toContainText('已发送')
   await expect(a.getByText('已发送申请', { exact: true })).toBeVisible()
-  await a.reload(); await a.getByLabel('用户名', { exact: true }).fill(ub); await click(a, '搜索用户')
+  await a.reload(); await a.getByLabel('用户名或昵称', { exact: true }).fill(ub); await click(a, '搜索用户')
   await expect(a.getByText('已发送申请', { exact: true })).toBeVisible()
   const search = (await call(a, '/api/user/search?keyword=' + ub)).body.items[0]
   expect(search.relationStatus).toBe('REQUEST_SENT'); expect(search.email).toBeUndefined()
@@ -88,16 +108,18 @@ try {
   expect((await call(a, '/api/friend/request', 'POST', { receiverId: bid })).status).toBe(409)
   await go(b, '/notifications'); await expect(b.locator('.notification')).toContainText('好友申请'); await expect(b.locator('.badge')).toHaveText('1')
   const notice = (await call(b, '/api/notification/list')).body.items[0]
+  expect(notice.senderNickname).toBe(nickname)
+  await expect(b.locator('.notification')).toContainText(nickname)
   expect((await call(a, '/api/notification/' + notice.notificationId + '/read', 'PUT')).status).toBe(404)
   await click(b, '标记已读'); await expect(b.locator('.badge')).toHaveText('0')
  })
  await check('拒绝后重申请、接受、双方列表与历史通知处理', async () => {
   await b.getByRole('link', { name: '查看当前待处理申请' }).click(); await click(b, '拒绝')
   await expect(b.locator('#requests')).toContainText('暂无待处理')
-  await a.reload(); await a.getByLabel('用户名', { exact: true }).fill(ub); await click(a, '搜索用户'); await click(a, '添加好友')
+  await a.reload(); await a.getByLabel('用户名或昵称', { exact: true }).fill(ub); await click(a, '搜索用户'); await click(a, '添加好友')
   await expect(a.locator('.success')).toContainText('已发送'); await go(b, '/friends'); await click(b, '刷新好友及申请'); await click(b, '接受'); await expect(b.locator('.success')).toContainText('已接受'); await expect(b.locator('main')).toContainText(ua)
   await go(a, '/friends'); await click(a, '刷新好友及申请'); await expect(a.getByRole('button', { name: '删除好友', exact: true })).toBeVisible()
-  await a.getByLabel('用户名', { exact: true }).fill(ub); await click(a, '搜索用户'); await expect(a.getByText('已是好友', { exact: true })).toBeVisible()
+  await a.getByLabel('用户名或昵称', { exact: true }).fill(ub); await click(a, '搜索用户'); await expect(a.getByText('已是好友', { exact: true })).toBeVisible()
   await shot(a, 'friends')
   await go(b, '/notifications'); await expect(b.getByRole('button', { name: '接受', exact: true })).toHaveCount(0)
  })
@@ -124,7 +146,10 @@ try {
   await expect(a.locator('.review-overview')).toContainText('共 ' + (before + 1))
   expect(await a.evaluate(() => window.bad)).toBeUndefined(); await expect(a.locator('.reviews script')).toHaveCount(0)
  })
- const rid = (await call(a, '/api/review/mine?productId=1000')).body.review.reviewId
+ const authored = (await call(a, '/api/review/mine?productId=1000')).body.review
+ expect(authored.nickname).toBe(nickname)
+ await expect(a.locator('.review-author').filter({hasText:ua})).toContainText(nickname)
+ const rid = authored.reviewId
  await check('修改推荐正文、筛选排序分页与权限隔离', async () => {
   expect((await call(b, '/api/review/' + rid, 'DELETE')).status).toBe(403)
   expect((await call(b, '/api/review/' + rid, 'PUT', { recommended: false, content: '越权' })).status).toBe(403)

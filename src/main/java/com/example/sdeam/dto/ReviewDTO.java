@@ -8,6 +8,7 @@ public class ReviewDTO {
     private Integer userId;
     private Integer productId;
     private String username;
+    private String nickname;
     private Boolean recommended;
     private String content;
     private LocalDateTime createdAt;
@@ -18,6 +19,8 @@ public class ReviewDTO {
     public void setUserId(Integer userId) { this.userId = userId; }
     public Integer getProductId() { return productId; }
     public void setProductId(Integer productId) { this.productId = productId; }
+    public String getNickname() { return nickname; }
+    public void setNickname(String nickname) { this.nickname = nickname; }
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
     public Boolean getRecommended() { return recommended; }

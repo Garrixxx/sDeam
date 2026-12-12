@@ -92,7 +92,7 @@ async function save(remove = false) {
         <template v-else-if="data">
           <p v-if="!data.items.length" class="review-empty">当前条件下暂无评价。</p>
           <article v-for="review in data.items" :key="review.reviewId" class="review-card">
-            <div class="review-author"><span class="review-avatar" aria-hidden="true">{{ Array.from(review.username || '?')[0].toUpperCase() }}</span><strong :title="review.username">{{ review.username }}</strong></div>
+            <div class="review-author"><span class="review-avatar" aria-hidden="true">{{ Array.from(review.nickname || review.username || '?')[0].toUpperCase() }}</span><div><strong>{{ review.nickname || review.username }}</strong><small v-if="review.nickname !== review.username" class="muted"> @{{ review.username }}</small></div></div>
             <div class="review-body">
               <div class="recommendation" :class="{ negative: !review.recommended }"><ReviewVoteIcon :recommended="review.recommended" /><span>{{ review.recommended ? '推荐' : '不推荐' }}</span></div>
               <p class="review-date">发表于 {{ displayDate(review.createdAt) }}</p>

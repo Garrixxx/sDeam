@@ -19,27 +19,27 @@ SET SESSION time_zone = '+08:00';
 START TRANSACTION;
 
 -- user: 20 rows
-INSERT INTO `user` (`user_id`, `username`, `email`, `password_hash`, `created_at`) VALUES
-(1, 'tester01', 'tester01@example.test', '{bcrypt}$2a$12$4Modq9HBBlfjHyuFMInqw.YJDxYso3zXd0Tff0y7e58sRlNbFHZmC', '2026-10-01 09:00:00'),
-(2, 'tester02', 'tester02@example.test', '{bcrypt}$2a$12$PAcpihYTCMPa6Z426MHx4uHGeCBq1.1wShPLaJUWtS9I4asaDfMIW', '2026-10-01 09:00:00'),
-(3, 'tester03', 'tester03@example.test', '{bcrypt}$2a$12$2mF2PXOrwUF.KBwpTHN0WOu4Nu6od6rOfcLGzA.bRZflhR8FjLcPW', '2026-10-01 09:00:00'),
-(4, 'tester04', 'tester04@example.test', '{bcrypt}$2a$12$N64sBu2lwJXmz4K0PcouJOH2ixzIsbjLj.17vyRkXCeX1qp.NGxG.', '2026-10-01 09:00:00'),
-(5, 'tester05', 'tester05@example.test', '{bcrypt}$2a$12$vqBXklDkcSticrqxNJnBwuKxCFHMb3l8W4SifF.Ata7.LbvYNpsIm', '2026-10-01 09:00:00'),
-(6, 'tester06', 'tester06@example.test', '{bcrypt}$2a$12$FmVziXpVP8Vm69AS3u9YSeSn5l0AH3D8kr.Uv.daxNiquB0qW8vSS', '2026-10-01 09:00:00'),
-(7, 'tester07', 'tester07@example.test', '{bcrypt}$2a$12$3SMXMczZQycNG61Oenb1m..c/jUuMBwhrvzZrPuXr9VeDInDbK.pW', '2026-10-01 09:00:00'),
-(8, 'tester08', 'tester08@example.test', '{bcrypt}$2a$12$PPtyGWs.H4YgsSUJkLiL7uXj4ArqarnA2SqXdzayBASkLvMmcLfH2', '2026-10-01 09:00:00'),
-(9, 'tester09', 'tester09@example.test', '{bcrypt}$2a$12$axsT.4G8KZJT.EzlsEEfnuE0a0vP3eKNdfa9E1S5DEAec/3YsCw.e', '2026-10-01 09:00:00'),
-(10, 'tester10', 'tester10@example.test', '{bcrypt}$2a$12$.2e8l0EAk04/QperHbsk4eQPJ/NNwVR9j1p6uZVIR67wTSdO8FC6m', '2026-10-01 09:00:00'),
-(11, 'tester11', 'tester11@example.test', '{bcrypt}$2a$12$8PQvKPobnSE6XgsJorYZ3ObVASgY220R3okHYpvrr.eNhYMwH.B1a', '2026-10-01 09:00:00'),
-(12, 'tester12', 'tester12@example.test', '{bcrypt}$2a$12$rQHBEthGu86g9IZMoqCQHecgLoPup7LikeNP4UL6PBYxSgjKsJXZ6', '2026-10-01 09:00:00'),
-(13, 'tester13', 'tester13@example.test', '{bcrypt}$2a$12$WDbC8DluGquB/YcIl9RXUe.6dOszXN7qRC3hgEjIs6I4.wwHGDcmG', '2026-10-01 09:00:00'),
-(14, 'tester14', 'tester14@example.test', '{bcrypt}$2a$12$5bObcoHAbmqVtnWJVRvdSeI2ha5jCxShg05ctRkf1s/R0uHutTzWq', '2026-10-01 09:00:00'),
-(15, 'tester15', 'tester15@example.test', '{bcrypt}$2a$12$LPnVjElMI8AjGF8cDbc3ZOhgf5bS3w4fIPJCsB3.JxcPgFL500Age', '2026-10-01 09:00:00'),
-(16, 'tester16', 'tester16@example.test', '{bcrypt}$2a$12$cZeAibSFpnl8Kj.cjQrYh.8TRcBYj3aW3nkEI46lSnRiRrgQTABh.', '2026-10-01 09:00:00'),
-(17, 'tester17', 'tester17@example.test', '{bcrypt}$2a$12$3KR..0Ipt3x4FXoXsWkIQexo9W.HubCm7E1iLOCKchbv3XtGRp9oS', '2026-10-01 09:00:00'),
-(18, 'tester18', 'tester18@example.test', '{bcrypt}$2a$12$tayrNlOEkv3FvszgYdAZ.umMsZuLHOGZk.x/KSkT2byNNpZPZ8eTK', '2026-10-01 09:00:00'),
-(19, 'tester19', 'tester19@example.test', '{bcrypt}$2a$12$5GeMl2rLnlwnxFsdsxg03.tt1QDNPJZYqvEpHC8EysEwQtZgUht1O', '2026-10-01 09:00:00'),
-(20, 'tester20', 'tester20@example.test', '{bcrypt}$2a$12$WHR.wzPvD21V99Frza/3LOuUQTBsnylH33okv63BEjX.8s6nItaCW', '2026-10-01 09:00:00');
+INSERT INTO `user` (`user_id`, `username`, `nickname`, `email`, `password_hash`, `created_at`) VALUES
+(1, 'tester01', 'tester01', 'tester01@example.test', '{bcrypt}$2a$12$4Modq9HBBlfjHyuFMInqw.YJDxYso3zXd0Tff0y7e58sRlNbFHZmC', '2026-10-01 09:00:00'),
+(2, 'tester02', 'tester02', 'tester02@example.test', '{bcrypt}$2a$12$PAcpihYTCMPa6Z426MHx4uHGeCBq1.1wShPLaJUWtS9I4asaDfMIW', '2026-10-01 09:00:00'),
+(3, 'tester03', 'tester03', 'tester03@example.test', '{bcrypt}$2a$12$2mF2PXOrwUF.KBwpTHN0WOu4Nu6od6rOfcLGzA.bRZflhR8FjLcPW', '2026-10-01 09:00:00'),
+(4, 'tester04', 'tester04', 'tester04@example.test', '{bcrypt}$2a$12$N64sBu2lwJXmz4K0PcouJOH2ixzIsbjLj.17vyRkXCeX1qp.NGxG.', '2026-10-01 09:00:00'),
+(5, 'tester05', 'tester05', 'tester05@example.test', '{bcrypt}$2a$12$vqBXklDkcSticrqxNJnBwuKxCFHMb3l8W4SifF.Ata7.LbvYNpsIm', '2026-10-01 09:00:00'),
+(6, 'tester06', 'tester06', 'tester06@example.test', '{bcrypt}$2a$12$FmVziXpVP8Vm69AS3u9YSeSn5l0AH3D8kr.Uv.daxNiquB0qW8vSS', '2026-10-01 09:00:00'),
+(7, 'tester07', 'tester07', 'tester07@example.test', '{bcrypt}$2a$12$3SMXMczZQycNG61Oenb1m..c/jUuMBwhrvzZrPuXr9VeDInDbK.pW', '2026-10-01 09:00:00'),
+(8, 'tester08', 'tester08', 'tester08@example.test', '{bcrypt}$2a$12$PPtyGWs.H4YgsSUJkLiL7uXj4ArqarnA2SqXdzayBASkLvMmcLfH2', '2026-10-01 09:00:00'),
+(9, 'tester09', 'tester09', 'tester09@example.test', '{bcrypt}$2a$12$axsT.4G8KZJT.EzlsEEfnuE0a0vP3eKNdfa9E1S5DEAec/3YsCw.e', '2026-10-01 09:00:00'),
+(10, 'tester10', 'tester10', 'tester10@example.test', '{bcrypt}$2a$12$.2e8l0EAk04/QperHbsk4eQPJ/NNwVR9j1p6uZVIR67wTSdO8FC6m', '2026-10-01 09:00:00'),
+(11, 'tester11', 'tester11', 'tester11@example.test', '{bcrypt}$2a$12$8PQvKPobnSE6XgsJorYZ3ObVASgY220R3okHYpvrr.eNhYMwH.B1a', '2026-10-01 09:00:00'),
+(12, 'tester12', 'tester12', 'tester12@example.test', '{bcrypt}$2a$12$rQHBEthGu86g9IZMoqCQHecgLoPup7LikeNP4UL6PBYxSgjKsJXZ6', '2026-10-01 09:00:00'),
+(13, 'tester13', 'tester13', 'tester13@example.test', '{bcrypt}$2a$12$WDbC8DluGquB/YcIl9RXUe.6dOszXN7qRC3hgEjIs6I4.wwHGDcmG', '2026-10-01 09:00:00'),
+(14, 'tester14', 'tester14', 'tester14@example.test', '{bcrypt}$2a$12$5bObcoHAbmqVtnWJVRvdSeI2ha5jCxShg05ctRkf1s/R0uHutTzWq', '2026-10-01 09:00:00'),
+(15, 'tester15', 'tester15', 'tester15@example.test', '{bcrypt}$2a$12$LPnVjElMI8AjGF8cDbc3ZOhgf5bS3w4fIPJCsB3.JxcPgFL500Age', '2026-10-01 09:00:00'),
+(16, 'tester16', 'tester16', 'tester16@example.test', '{bcrypt}$2a$12$cZeAibSFpnl8Kj.cjQrYh.8TRcBYj3aW3nkEI46lSnRiRrgQTABh.', '2026-10-01 09:00:00'),
+(17, 'tester17', 'tester17', 'tester17@example.test', '{bcrypt}$2a$12$3KR..0Ipt3x4FXoXsWkIQexo9W.HubCm7E1iLOCKchbv3XtGRp9oS', '2026-10-01 09:00:00'),
+(18, 'tester18', 'tester18', 'tester18@example.test', '{bcrypt}$2a$12$tayrNlOEkv3FvszgYdAZ.umMsZuLHOGZk.x/KSkT2byNNpZPZ8eTK', '2026-10-01 09:00:00'),
+(19, 'tester19', 'tester19', 'tester19@example.test', '{bcrypt}$2a$12$5GeMl2rLnlwnxFsdsxg03.tt1QDNPJZYqvEpHC8EysEwQtZgUht1O', '2026-10-01 09:00:00'),
+(20, 'tester20', 'tester20', 'tester20@example.test', '{bcrypt}$2a$12$WHR.wzPvD21V99Frza/3LOuUQTBsnylH33okv63BEjX.8s6nItaCW', '2026-10-01 09:00:00');
 
 -- product: 39 rows
 INSERT INTO `product` (`product_id`, `name`, `short_description`, `detailed_description`, `cover_url`, `product_type`, `status`, `discount_rate`) VALUES

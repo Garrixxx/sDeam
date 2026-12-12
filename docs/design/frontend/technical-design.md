@@ -2,7 +2,7 @@
 
 当前实现：Vue 3 + Vite + JavaScript + Vue Router（hash路由）+ Fetch；沿用现有依赖，package-lock锁定安装结果。Markdown使用marked与DOMPurify，禁用内容中的图片、脚本、表单和样式。没有引入组件库或状态管理框架。
 
-- 商店使用 /、/search、/products/:id。交易使用 /cart、/gift-options、/payment-method、/checkout、/orders、/orders/:id、/library、/library/:id 和 /gifts，均经过登录路由守卫。待支付订单详情支持模拟支付与取消。
+- 商店使用 /、/search、/products/:id。交易使用 /cart、/gift-options、/payment-method、/checkout、/orders、/orders/:id、/library、/library/:id 和 /gifts，均经过登录路由守卫。待支付订单详情支持支付与取消。交易页面使用顶部导航，游戏库列表只显示名称、入库时间和游戏的游玩时间，退款资格和操作位于拥有详情。
 - Fetch直接读取DTO，15秒超时；useResource取消旧请求并检查请求身份，避免连续搜索覆盖。真实失败显示错误与重试，没有Mock运行分支。
 - 搜索使用URL作为已应用条件来源，草稿表单由URL恢复；提交价格、修改标签或排序时回第1页。标签传tagIds=1,2，pageSize默认20并接受上限100。
   前端在两个价格均有效且最低价高于最高价时交换上下限，用于请求及提交后的URL，并同步输入框；即使交换后URL未变也更新回显。直接打开反向价格URL时，输入框与请求按交换后的范围处理，URL在提交时同步。后端继续保留价格规范化逻辑。

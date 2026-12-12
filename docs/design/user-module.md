@@ -6,7 +6,7 @@
 
 HTTP返回直接DTO，不额外套统一成功包装。JSON字段使用camelCase，时间为数据库本地日期时间字符串。除表单登录，写接口使用application/json。ID均为Integer；操作者一律从SecurityUtils读取。用户名/邮箱按已有MySQL utf8mb4_0900_ai_ci唯一规则比较（包括忽略大小写等既有排序规则），不修改已有用户资料。
 
-除公开接口外必须登录。所有POST/PUT/DELETE包括注册、登录、退出都需要CSRF Token。GET只读。响应不得包含密码哈希；用户搜索及好友列表仅返回userId、username。
+除公开接口外必须登录。所有POST/PUT/DELETE包括注册、登录、退出都需要CSRF Token。GET只读。响应不得包含密码哈希；公开账户标识包含 userId、username、nickname。搜索附带 relationStatus，邮箱仅在自己的账户接口返回。
 
 常见失败：400非法业务参数/JSON或参数类型不合法；401未登录、凭据错误或旧会话失效；403无权处理申请、CSRF失败或来源不允许；404用户/申请/自己的消息/好友关系不存在；409用户名邮箱冲突、重复申请或过期状态操作。业务错误结构示例：`{"status":409,"code":"BUSINESS_ERROR","message":"已有待处理申请或已是好友"}`。唯一键冲突code为CONFLICT，安全层code为UNAUTHENTICATED、BAD_CREDENTIALS、SESSION_EXPIRED或FORBIDDEN；客户端优先按HTTP状态处理。非法CORS来源由框架拒绝（403，响应不保证JSON）。数据库故障等未知500不暴露SQL，客户端显示通用错误。
 
@@ -17,19 +17,19 @@ HTTP返回直接DTO，不额外套统一成功包装。JSON字段使用camelCase
 | 方法与路径 | 认证 | 请求 | 成功响应 |
 | --- | --- | --- | --- |
 | GET /api/user/csrf | 公开 | 无 | 200 `{token,headerName}` |
-| POST /api/user/register | 公开+CSRF | `{username,email,password}` | 201 UserDTO；不登录 |
+| POST /api/user/register | 公开+CSRF | `{username,email,password,nickname?}` | 201 UserDTO；不登录 |
 | POST /api/user/login | 公开+CSRF | 表单username、password | 200 `{message:"登录成功"}`；Cookie更新 |
 | POST /api/user/logout | CSRF | 无 | 204；清除会话 |
 | GET /api/user/me | 登录 | 无 | 200 UserDTO |
-| PUT /api/user/profile | 登录+CSRF | `{email}` | 200 UserDTO |
+| PUT /api/user/profile | 登录+CSRF | `{email?,nickname?}`，至少提交一项 | 200 UserDTO |
 | PUT /api/user/password | 登录+CSRF | `{oldPassword,newPassword}` | 204；重新登录 |
 | GET /api/user/search | 登录 | keyword必填，page/pageSize可选 | 200 PageDTO<UserSearchDTO> |
 
-UserDTO：`{userId,username,email,createdAt}`。PublicUserDTO：`{userId,username}`。
+UserDTO：`{userId,username,nickname,email,createdAt}`。PublicUserDTO 为 `{userId,username,nickname}`。
 
-用户名2～20个Unicode字符，不能含@、不能为空、不能有首尾空格，注册后不可修改。邮箱最多254字符，做基本非空、@及域名点格式校验，无验证码。密码至少8字符且UTF-8不超过72字节；按原文哈希，不trim。注册创建user与空cart处于同一事务；现有唯一索引防并发重复。注册成功后仍匿名。profile仅绑定email，其他字段不会改用户名。
+用户名2～20个Unicode字符，不能含@、不能为空、不能有首尾空格，注册后不可修改。邮箱最多254字符，做基本非空、@及域名点格式校验，无验证码。密码至少8字符且UTF-8不超过72字节；按原文哈希，不trim。注册创建user与空cart处于同一事务；现有唯一索引防并发重复。注册成功后仍匿名。注册省略昵称时默认取用户名。昵称去除首尾 Unicode 空白后须为 1～20 个 Unicode 码点，允许同名。profile 只绑定 email 和 nickname，可独立更新，也可在一个事务中一并更新。未提供的字段保持原值，username、userId 和密码由各自的身份或安全规则管理。
 
-修改密码锁定用户行并验证旧密码，生成新BCrypt哈希；当前会话立即销毁，其他已有会话下次请求失效。邮箱改变后用户名仍可登录，新邮箱生效、旧邮箱不再用于登录。搜索为用户名包含匹配，keyword去首尾空格后非空、输入最多50字符，转义%/_通配符，按userId排序；不按邮箱搜索。
+修改密码锁定用户行并验证旧密码，生成新BCrypt哈希；当前会话立即销毁，其他已有会话下次请求失效。邮箱改变后用户名仍可登录，新邮箱生效、旧邮箱不再用于登录。添加好友按完整用户名或昵称逐字符匹配，大小写及空格均参与比较。keyword 非空且最多 50 个 UTF-16 代码单元。重名结果同时返回账号和关系状态，发送请求继续使用 userId。登录仍使用用户名或邮箱。
 
 ## 好友接口
 
@@ -38,7 +38,7 @@ UserDTO：`{userId,username,email,createdAt}`。PublicUserDTO：`{userId,usernam
 | 方法与路径 | 请求 | 成功响应 |
 | --- | --- | --- |
 | POST /api/friend/request | `{receiverId}` | 201 Friendship |
-| GET /api/friend/requests | page、pageSize | 200 PageDTO<Friendship>，仅收到的PENDING |
+| GET /api/friend/requests | page、pageSize | 200 PageDTO<FriendRequestDTO>，仅收到的 PENDING，附 requesterUsername 和 requesterNickname |
 | POST /api/friend/accept | `{friendshipId}` | 204 |
 | POST /api/friend/reject | `{friendshipId}` | 204 |
 | GET /api/friend/list | page、pageSize | 200 PageDTO<PublicUserDTO> |
@@ -61,7 +61,7 @@ Friendship：`{friendshipId,requesterId,receiverId,status,createdAt}`。申请�
 | PUT /api/notification/{id}/read | 无 | 204，重复已读仍成功 |
 | PUT /api/notification/read-all | 无 | 204，只处理自己的消息 |
 
-Notification：`{notificationId,senderId,receiverId,type,referenceId,content,isRead,createdAt}`，senderId可空。按createdAt、notificationId倒序。仅按当前用户查询及更新；猜测他人ID返回404，不能查询对方的邮箱。无公开创建接口。
+Notification：`{notificationId,senderId,senderUsername,senderNickname,receiverId,type,referenceId,content,isRead,createdAt}`，senderId可空。按createdAt、notificationId倒序。仅按当前用户查询及更新；猜测他人ID返回404，不能查询对方的邮箱。无公开创建接口。
 
 type为FRIEND_REQUEST、FRIEND_ACCEPTED、GIFT_RECEIVED；referenceId为对应申请或礼物记录ID，必填，不设多态外键。唯一键(receiverId,type,referenceId)保证同一事件重试只保留一条，保留第一次的内容和已读状态。读取/标记通知不会领取礼物。senderId用于显示来源，创建通知不是授权赠礼；后续交易Service仍须校验身份、好友、支付和礼物归属。
 
@@ -132,9 +132,9 @@ isFriend正确处理双向ACCEPTED关系，参数为空/相同返回false。crea
 
 ## 2026-12-11 前端联调补充（用户已确认）
 
-GET /api/user/search 的条目现为 UserSearchDTO，包含userId、username、relationStatus。
-relationStatus 为 SELF（当前用户）、FRIEND（已是好友）、REQUEST_SENT（当前用户发出待处理申请）、REQUEST_RECEIVED（当前用户收到待处理申请）、NONE（无有效关系，含已拒绝）。由服务端当前认证用户和数据库关系计算，不接受客户端传入操作者ID。分页/关键词规则不变；不返回邮箱或密码。
+GET /api/user/search 的条目现为 UserSearchDTO，包含 userId、username、nickname、relationStatus。
+relationStatus 为 SELF（当前用户）、FRIEND（已是好友）、REQUEST_SENT（当前用户发出待处理申请）、REQUEST_RECEIVED（当前用户收到待处理申请）、NONE（无有效关系，含已拒绝）。由服务端当前认证用户和数据库关系计算，不接受客户端传入操作者ID。分页和匹配规则见账户接口。邮箱仅在自己的账户接口返回，密码及哈希始终不返回。
 
-GET /api/friend/requests 的条目保留 Friendship 已有全部字段，增加requesterUsername，响应改用专用FriendRequestDTO。创建申请响应仍为原Friendship；好友列表仍为PublicUserDTO。仅增加只读字段，不改变写请求、表结构、鉴权、事务及错误规则。按当前课程规模逐条查询，最多100条；后续确有性能需要再批量查询。
+GET /api/friend/requests 的条目保留 Friendship 已有全部字段，附 requesterUsername 和 requesterNickname，响应改用专用FriendRequestDTO。创建申请响应仍为原Friendship；好友列表仍为PublicUserDTO。仅增加只读字段，不改变写请求、表结构、鉴权、事务及错误规则。按当前课程规模逐条查询，最多100条；后续确有性能需要再批量查询。
 
 前端、真实浏览器及Cookie/CSRF验收见[本轮记录](../acceptance/frontend-user-review/README.md)。
