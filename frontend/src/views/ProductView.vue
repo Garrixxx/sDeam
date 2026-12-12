@@ -52,7 +52,21 @@ function move(n) { if (pictures.value.length) active.value = (active.value + n +
 <template>
   <ResourceState :loading="resource.loading.value" :error="resource.error.value" @retry="resource.reload(route.params.id)">
     <template v-if="product"><p class="breadcrumbs"><RouterLink to="/search">所有商品</RouterLink> › {{ typeNames[product.productType] }} › {{ product.name }}</p><h1>{{ product.name }}</h1><p v-if="product.status === 'OFF_SALE'" class="off-sale" role="status">该商品已下架，目前不可购买</p>
-      <div class="detail-top"><div class="gallery" tabindex="0" aria-label="商品图片，左右方向键切换" @keydown.left.prevent="move(-1)" @keydown.right.prevent="move(1)"><ProductImage class="gallery-main" :src="pictures[active]" :name="product.name" /><div v-if="pictures.length > 1" class="thumbnails"><button v-for="(src, i) in pictures" :key="src" :class="{ selected: active === i }" :aria-label="`截图 ${i + 1}`" :aria-pressed="active === i" @click="active = i"><ProductImage :src="src" :name="`${product.name} 截图 ${i + 1}`" /></button></div></div>
+      <div class="detail-top">
+        <div class="gallery" tabindex="0" aria-label="商品图片，左右方向键切换" @keydown.left.prevent="move(-1)" @keydown.right.prevent="move(1)">
+          <div class="gallery-stage">
+            <ProductImage class="gallery-main" :src="pictures[active]" :name="product.name" />
+            <template v-if="pictures.length > 1">
+              <button type="button" class="gallery-arrow gallery-arrow-prev" aria-label="上一张截图" @click="move(-1)"><span aria-hidden="true">‹</span></button>
+              <button type="button" class="gallery-arrow gallery-arrow-next" aria-label="下一张截图" @click="move(1)"><span aria-hidden="true">›</span></button>
+            </template>
+          </div>
+          <div v-if="pictures.length > 1" class="thumbnails">
+            <button v-for="(src, i) in pictures" :key="src" :class="{ selected: active === i }" :aria-label="`截图 ${i + 1}`" :aria-pressed="active === i" @click="active = i">
+              <ProductImage :src="src" :name="`${product.name} 截图 ${i + 1}`" />
+            </button>
+          </div>
+        </div>
         <aside class="detail-summary"><ProductImage :src="product.coverUrl" :name="product.name" /><p>{{ product.shortDescription }}</p><dl><template v-if="!product.bundle"><dt>全部评测：</dt><dd>{{ reviewText(product) }}<span v-if="product.reviewCount">（{{ product.reviewCount }} 条）</span></dd></template><template v-if="product.game"><dt>发行日期：</dt><dd>{{ product.game.releaseDate }}</dd><dt>开发商：</dt><dd>{{ product.game.developer }}</dd><dt>发行商：</dt><dd>{{ product.game.publisher }}</dd></template><dt>商品类型：</dt><dd>{{ typeNames[product.productType] }}</dd></dl><div class="tags"><RouterLink v-for="tag in product.game?.tags" :key="tag.tagId" class="tag" :to="{ path: '/search', query: { tagIds: tag.tagId } }">{{ tag.name }}</RouterLink></div></aside></div>
       <p v-if="!product.game" class="media-note">此处展示商品封面。实机截图请进入下方的所属本体或组成游戏查看。</p>
       <p class="course-note">课程展示 · 商品评测为课程示例评价，优惠由 sDeam 演示安排。</p>
@@ -78,3 +92,34 @@ function move(n) { if (pictures.value.length) active.value = (active.value + n +
     </template>
   </ResourceState>
 </template>
+
+<style scoped>
+.gallery-stage {
+  position: relative;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 3px;
+  background: rgb(16 27 38 / 65%);
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.gallery-arrow-prev { left: 8px; }
+.gallery-arrow-next { right: 8px; }
+
+.gallery-arrow:hover,
+.gallery-arrow:focus-visible {
+  background: rgb(16 27 38 / 90%);
+}
+</style>

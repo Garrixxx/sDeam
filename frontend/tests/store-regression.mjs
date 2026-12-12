@@ -33,6 +33,19 @@ try {
  }
  await go('/products/1018'); await page.getByRole('button',{name:'截图 2',exact:true}).click()
  await expect(page.locator('.thumbnails button').nth(1)).toHaveAttribute('aria-pressed','true')
+ const previous = page.getByRole('button',{name:'上一张截图',exact:true})
+ const next = page.getByRole('button',{name:'下一张截图',exact:true})
+ await previous.click()
+ await expect(page.locator('.thumbnails button').first()).toHaveAttribute('aria-pressed','true')
+ await previous.click()
+ await expect(page.locator('.thumbnails button').last()).toHaveAttribute('aria-pressed','true')
+ await next.click()
+ await expect(page.locator('.thumbnails button').first()).toHaveAttribute('aria-pressed','true')
+ await next.press('ArrowRight')
+ await expect(page.locator('.thumbnails button').nth(1)).toHaveAttribute('aria-pressed','true')
+ await go('/products/1040')
+ await expect(page.locator('.gallery-main')).toBeVisible()
+ await expect(next).toHaveCount(0)
  checks.push('Game/DLC评论与Bundle无评论区、媒体切换、价格和评价统计')
  const media = await page.evaluate(async () => {
   let details=0,images=0

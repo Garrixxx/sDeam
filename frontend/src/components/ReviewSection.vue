@@ -34,6 +34,8 @@ async function load() {
 }
 watch(() => [props.product.productId, auth.user?.userId], () => { data.value = null; mine.value = null; page.value = 1; editing.value = false; content.value = ''; recommended.value = ''; load() }, { immediate: true })
 function changeConditions() { page.value = 1; load() }
+function displayContent(text) { return text.replace(/^【课程模拟评价】/, '') }
+
 function edit() { content.value = mine.value.review.content; recommended.value = String(mine.value.review.recommended); editing.value = true }
 async function save(remove = false) {
   if (busy.value) return
@@ -63,7 +65,7 @@ async function save(remove = false) {
         <template v-else-if="mine">
           <template v-if="mine.review && !editing">
             <div class="review-own-heading"><ReviewVoteIcon :recommended="mine.review.recommended" /><span>{{ mine.review.recommended ? '你推荐了这款商品' : '你不推荐这款商品' }}</span><span class="review-date">发表于 {{ displayDate(mine.review.createdAt) }}</span></div>
-            <p class="plain-text">{{ mine.review.content }}</p>
+            <p class="plain-text">{{ displayContent(mine.review.content) }}</p>
             <div class="actions"><button v-if="mine.canUpdate" :disabled="busy || loading" @click="edit">修改评价</button><button v-if="mine.canDelete" :disabled="busy || loading" @click="save(true)">删除评价</button></div>
           </template>
           <p v-if="!mine.ownsProduct" class="muted">拥有该商品后才可以发表或修改评价。已有评价仍可删除。</p>
@@ -96,7 +98,7 @@ async function save(remove = false) {
             <div class="review-body">
               <div class="recommendation" :class="{ negative: !review.recommended }"><ReviewVoteIcon :recommended="review.recommended" /><span>{{ review.recommended ? '推荐' : '不推荐' }}</span></div>
               <p class="review-date">发表于 {{ displayDate(review.createdAt) }}</p>
-              <p class="plain-text review-content">{{ review.content }}</p>
+              <p class="plain-text review-content">{{ displayContent(review.content) }}</p>
               <p v-if="review.updatedAt !== review.createdAt" class="review-date review-edited">最后修改于 {{ displayDate(review.updatedAt) }}</p>
             </div>
           </article>
