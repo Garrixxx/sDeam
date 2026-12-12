@@ -22,6 +22,16 @@ public class Library {
     /** 获得时间。 */
     private LocalDateTime acquiredAt;
 
+    private Integer componentId;
+
+    public Integer getComponentId() { return componentId; }
+    public void setComponentId(Integer value) { this.componentId = value; }
+
+    private Integer playtimeMinutes;
+
+    public Integer getPlaytimeMinutes() { return playtimeMinutes; }
+    public void setPlaytimeMinutes(Integer value) { this.playtimeMinutes = value; }
+
     public Library() {
     }
 

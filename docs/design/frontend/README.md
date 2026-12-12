@@ -4,6 +4,8 @@
 
 当前 [商品浏览接口契约V0.6](../product-browsing-api.md) 第5节维护搜索及后端分页，第6节维护已确认的组合式详情DTO。详情调用统一为 /api/store/products/{productId}，直接读取DTO顶层价格/评价及game/dlc/bundle，不使用data、price、reviewSummary包装。搜索历史测试已通过；正常新目录详情HTTP验证已通过，边界问题见契约第10节，前端现已完成真实联调，见[验收记录](../../acceptance/store/README.md)。首页三栏目及DTO已确认（契约第4节），精选最多6、特惠优惠比例至少30%最多4、最新发行最多6已确认。技术方案见 [技术设计](technical-design.md)。
 
+购物车、礼物、支付与确认页采用本次用户提供的六张参考图。页面流程及实测截图见[交易设计](../transaction-module.md)和[验收](../../acceptance/transaction/README.md)。
+
 ## 阅读顺序
 
 1. [参考研究与素材边界](references/README.md)：看了什么、核实到什么、实际限制。

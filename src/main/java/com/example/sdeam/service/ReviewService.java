@@ -3,6 +3,7 @@ package com.example.sdeam.service;
 import com.example.sdeam.dto.*;
 import com.example.sdeam.entity.Review;
 import com.example.sdeam.mapper.ReviewMapper;
+import com.example.sdeam.mapper.UserMapper;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -13,7 +14,12 @@ import java.time.LocalDateTime;
 @Service
 public class ReviewService {
     private final ReviewMapper mapper;
-    public ReviewService(ReviewMapper mapper) { this.mapper = mapper; }
+    private final UserMapper users;
+
+    public ReviewService(ReviewMapper mapper, UserMapper users) {
+        this.mapper = mapper;
+        this.users = users;
+    }
 
     @Transactional(readOnly = true)
     public ReviewPageDTO list(Integer productId, Boolean recommended, String sort, Integer page, Integer pageSize) {
@@ -47,6 +53,8 @@ public class ReviewService {
     public ReviewDTO create(Integer userId, ReviewRequest request) {
         requireUser(userId);
         String content = validate(request);
+        // 与退款统一为用户主键 → 拥有记录，避免插入评论时的用户外键检查反向等待。
+        users.lockById(userId);
         requireProduct(request.getProductId());
         requireOwnership(userId, request.getProductId());
         Review review = new Review();
@@ -63,7 +71,10 @@ public class ReviewService {
     public ReviewDTO update(Integer userId, Integer reviewId, ReviewRequest request) {
         requireUser(userId);
         String content = validate(request);
+        // 与退款统一为用户主键 → 拥有记录，避免插入评论时的用户外键检查反向等待。
+        users.lockById(userId);
         ReviewDTO old = requireAuthor(userId, reviewId);
+        requireProduct(old.getProductId());
         requireOwnership(userId, old.getProductId());
         Review review = new Review();
         review.setReviewId(reviewId); review.setUserId(userId);

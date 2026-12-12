@@ -6,7 +6,7 @@
 </resultMap>
 <resultMap id="publicUser" type="com.example.sdeam.dto.PublicUserDTO"><constructor><idArg column="user_id" javaType="java.lang.Integer"/><arg column="username" javaType="java.lang.String"/></constructor></resultMap>
 <select id="findById" resultMap="user">SELECT * FROM `user` WHERE user_id=#{id}</select>
-<select id="lockById" resultMap="user">SELECT * FROM `user` WHERE user_id=#{id} FOR UPDATE</select>
+<select id="lockById" flushCache="true" resultMap="user">SELECT * FROM `user` WHERE user_id=#{id} FOR UPDATE</select>
 <select id="findByLogin" resultMap="user">SELECT * FROM `user` WHERE <choose><when test="login.contains(&quot;@&quot;)">email=#{login}</when><otherwise>username=#{login}</otherwise></choose></select>
 <insert id="insert" useGeneratedKeys="true" keyProperty="userId">INSERT INTO `user` (username,email,password_hash,created_at) VALUES (#{username},#{email},#{passwordHash},NOW())</insert>
 <insert id="insertCart">INSERT INTO cart(user_id) VALUES (#{id})</insert>

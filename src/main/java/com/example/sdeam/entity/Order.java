@@ -26,6 +26,11 @@ public class Order {
     /** 更新时间。 */
     private LocalDateTime updatedAt;
 
+    private String requestKey;
+
+    public String getRequestKey() { return requestKey; }
+    public void setRequestKey(String value) { this.requestKey = value; }
+
     public Order() {
     }
 

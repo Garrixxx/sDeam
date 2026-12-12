@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 const base = process.env.STORE_URL || 'http://127.0.0.1:5175/'
-const out = new URL('../../docs/acceptance/frontend-user-review/', import.meta.url)
+const out = new URL(process.env.ACCEPTANCE_DIR || '../../docs/acceptance/frontend-user-review/', import.meta.url)
 await mkdir(out, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const ca = await browser.newContext({ viewport: { width: 1440, height: 1000 } }), cb = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
@@ -101,9 +101,9 @@ try {
   await shot(a, 'friends')
   await go(b, '/notifications'); await expect(b.getByRole('button', { name: '接受', exact: true })).toHaveCount(0)
  })
- await check('消息分页、礼物占位、全部已读与隔离', async () => {
+ await check('消息分页、礼物入口、全部已读与隔离', async () => {
   fixture('notifications', bid); await b.reload(); await expect(b.locator('.notification')).toHaveCount(20)
-  await expect(b.locator('main')).toContainText('消息已读不代表已领取')
+  await expect(b.locator('main')).toContainText('查看收到的礼物')
   await click(b, '下一页'); await expect(b.locator('.pagination')).toContainText('第 2')
   await click(b, '全部标记已读'); await expect(b.locator('.badge')).toHaveText('0')
   await shot(b, 'notifications')

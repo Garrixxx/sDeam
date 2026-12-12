@@ -1,4 +1,4 @@
-# sDeam 商品浏览前端
+# sDeam 游戏商店前端
 
 Vue 3 + Vite + JavaScript + Vue Router + Fetch。首页、搜索和Game/DLC/Bundle详情连接真实接口；没有Mock回退。
 
@@ -31,9 +31,13 @@ node tests/acceptance.mjs
 
 ## 范围与限制
 
-搜索URL保存keyword、minPrice、maxPrice、tagIds、sort、page及pageSize，刷新和返回可恢复；后端完成筛选排序分页。详情Markdown经DOMPurify清理，语言只显示名称，购买按钮暂未开放。图片失败显示占位，接口失败保留重试，不伪造结果。
+搜索URL保存keyword、minPrice、maxPrice、tagIds、sort、page及pageSize，刷新和返回可恢复；后端完成筛选排序分页。详情Markdown经DOMPurify清理，语言只显示名称，在售商品支持自购或赠送，登录后可进入整车结算。图片失败显示占位，接口失败保留重试，不伪造结果。
 
 已有18款游戏存在配置资料缺失，前端如实展示说明。人工推荐排期需后续维护。完整接口结果、浏览器流程、实际截图和后端局部修复说明见[验收材料](../docs/acceptance/store/README.md)。
+
+## 交易模块
+
+商店导航提供购物车、游戏库与订单入口。赠送好友时先在购物车选择礼物选项；确认订单后可模拟支付。接收者从消息进入礼物页领取或拒收，普通退款入口位于游戏库详情。后端数据库需要完成 005 迁移。[交易验收与复现](../docs/acceptance/transaction/README.md)
 
 ## 用户、社交与评论联调
 

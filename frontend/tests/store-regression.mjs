@@ -2,7 +2,7 @@
 import { chromium, expect } from '@playwright/test'
 import { writeFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-const out = new URL('../../docs/acceptance/frontend-user-review/', import.meta.url)
+const out = new URL(process.env.ACCEPTANCE_DIR || '../../docs/acceptance/frontend-user-review/', import.meta.url)
 await mkdir(out, {recursive: true})
 const base = process.env.STORE_URL || 'http://127.0.0.1:5175/'
 const browser = await chromium.launch({channel:'chrome'}), page = await browser.newPage({viewport:{width:1440,height:1000}})
@@ -28,11 +28,12 @@ try {
  for (const id of [1018,1040,1046]) {
   await go('/products/'+id); await expect(page.locator('.detail-top')).toBeVisible()
   await expect(page.locator('.price-display').first()).toBeVisible()
-  await expect(page.locator('.reviews h2').first()).toHaveText('用户评测')
+  if (id===1046) await expect(page.locator('.reviews')).toHaveCount(0)
+  else await expect(page.locator('.reviews h2').first()).toHaveText('用户评测')
  }
  await go('/products/1018'); await page.getByRole('button',{name:'截图 2',exact:true}).click()
  await expect(page.locator('.thumbnails button').nth(1)).toHaveAttribute('aria-pressed','true')
- checks.push('Game/DLC/Bundle详情、评论并存、媒体切换、价格和评价统计')
+ checks.push('Game/DLC评论与Bundle无评论区、媒体切换、价格和评价统计')
  const media = await page.evaluate(async () => {
   let details=0,images=0
   for(let id=1000;id<=1049;id++){

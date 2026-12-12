@@ -16,6 +16,7 @@ function search() { router.push({ path: '/search', query: keyword.value.trim() ?
     <nav class="store-nav" aria-label="商店导航">
       <RouterLink to="/">您的商店</RouterLink><RouterLink to="/search?sort=release_desc">最新发行</RouterLink>
       <RouterLink to="/search">所有商品</RouterLink><RouterLink to="/#offers">特别优惠</RouterLink>
+      <RouterLink to="/cart">购物车</RouterLink><RouterLink to="/library">游戏库</RouterLink><RouterLink to="/orders">订单</RouterLink>
       <form class="nav-search" role="search" @submit.prevent="search"><label class="sr-only" for="nav-keyword">搜索商店</label><input id="nav-keyword" v-model="keyword" placeholder="搜索商店" maxlength="100"><button aria-label="搜索商店" type="submit">⌕</button></form>
     </nav>
     <main id="main" tabindex="-1"><RouterView /></main>

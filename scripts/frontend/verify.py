@@ -18,10 +18,11 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--backend-port',type=int,default=18083)
     parser.add_argument('--frontend-port',type=int,default=5176)
+    parser.add_argument('--trade', action='store_true', help='Also verify transaction HTTP, concurrency and browser checkout on the clone')
     parser.add_argument('--media-root',type=Path,default=ROOT/'src/main/resources/static')
     args=parser.parse_args()
     out=ROOT/'target/frontend-integration';out.mkdir(parents=True,exist_ok=True)
-    evidence=ROOT/'docs/acceptance/frontend-user-review';evidence.mkdir(parents=True,exist_ok=True)
+    evidence=ROOT/'docs/acceptance'/os.environ.get('ACCEPTANCE_SUITE','frontend-user-review');evidence.mkdir(parents=True,exist_ok=True)
     for port in [args.backend_port,args.frontend_port]:
         with socket.socket() as sock:sock.bind(('127.0.0.1',port))
     with connect() as local:before=snapshot(local)
@@ -81,6 +82,7 @@ def main():
         launch(['java','-Dspring.devtools.restart.enabled=false','-cp',props['java.class.path'],'com.example.sdeam.SDeamApplication','--server.port='+str(args.backend_port),'--spring.datasource.url=jdbc:mysql://localhost:3306/'+db,'--app.security.allowed-origins='+origin,'--spring.web.resources.static-locations='+args.media_root.resolve().as_uri()+'/'],'backend')
         ready('http://127.0.0.1:'+str(args.backend_port)+'/api/user/csrf')
         env=os.environ.copy();env['API_PROXY_TARGET']='http://127.0.0.1:'+str(args.backend_port);env['STORE_URL']=origin+'/'
+        env['ACCEPTANCE_DIR']=evidence.as_uri()+'/'
         env['BACKEND_URL']='http://127.0.0.1:'+str(args.backend_port)
         launch(['cmd','/c','npm.cmd run dev -- --port '+str(args.frontend_port)+' --strictPort'],'frontend',env,ROOT/'frontend')
         ready(origin)
@@ -89,6 +91,12 @@ def main():
         run(['node','frontend/tests/user-review-acceptance.mjs'],'browser-user-review',env)
         run(['node','frontend/tests/store-regression.mjs'],'browser-store',env)
         results.append({'browser':'passed','mock':False})
+        if args.trade:
+            env['TRADE_TEST_DB']=db
+            (ROOT/'target/transaction').mkdir(parents=True,exist_ok=True)
+            run([sys.executable,'scripts/transaction/verify.py'],'trade-http',env)
+            run(['node','frontend/tests/transaction-acceptance.mjs'],'trade-browser',env)
+            results.append({'tradeHTTP':'passed','tradeBrowser':'passed'})
     finally:
         for process in reversed(processes):
             subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)

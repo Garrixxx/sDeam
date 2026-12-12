@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * 退款记录，仅允许独立购买的游戏申请退款。
+ * 退款记录，记录原始成交明细上的游戏退款或礼物拒收。
  */
 public class Refund {
 
@@ -28,6 +28,11 @@ public class Refund {
 
     /** 处理时间，允许为空。 */
     private LocalDateTime processedAt;
+
+    private Integer componentId;
+
+    public Integer getComponentId() { return componentId; }
+    public void setComponentId(Integer value) { this.componentId = value; }
 
     public Refund() {
     }

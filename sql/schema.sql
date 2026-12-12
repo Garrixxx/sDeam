@@ -1,5 +1,5 @@
 -- sDeam development schema. MySQL >= 8.0.16 (enforced CHECK constraints).
--- Entity fields are the source of column names; 26 tables / 120 columns (including 2 generated pair columns).
+-- Entity fields are the source of column names; 27 tables after transaction migration 005.
 -- Names: lowercase snake_case; User -> `user`, Order -> `order`.
 -- Always quote identifiers with backticks, including user/order in Mapper SQL.
 -- Run once against an absent database: reset.sql is a SEPARATE MANUAL step.
@@ -8,8 +8,7 @@
 -- No triggers: cross-table rules (subtype match, no nested bundles, valid
 -- review ownership, refund scope, payment/order totals, library provenance)
 -- require transactional service validation; data.sql includes diagnostic queries.
--- Gift flow and refund time limits remain undecided. Fixtures are scenarios,
--- not a new policy. Payment/refund retries are not restricted by extra UNIQUEs.
+-- Transaction rules and migration limits: docs/design/transaction-module.md.
 CREATE DATABASE `sdeam` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE `sdeam`;
 SET NAMES utf8mb4;
@@ -355,3 +354,37 @@ CREATE TABLE `notification` (
  KEY idx_notification_list (receiver_id,created_at,notification_id),
  KEY idx_notification_unread (receiver_id,is_read)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Transaction constraints (005)
+ALTER TABLE cart_item ADD UNIQUE KEY uq_cart_product (cart_id, product_id);
+ALTER TABLE `order`
+  ADD request_key VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+  ADD pending_user_id INT GENERATED ALWAYS AS (CASE WHEN status='PENDING_PAYMENT' THEN user_id END) STORED,
+  ADD UNIQUE KEY uq_pending_user (pending_user_id),
+  ADD UNIQUE KEY uq_order_request (user_id,request_key),
+  ADD INDEX idx_order_expiry (status,created_at),
+  ADD INDEX idx_order_list (user_id,created_at);
+ALTER TABLE order_item DROP CHECK ck_order_item_6,
+  ADD CONSTRAINT ck_order_item_limit CHECK (final_price <= original_price);
+CREATE TABLE order_item_component (
+  component_id INT PRIMARY KEY AUTO_INCREMENT,
+  order_item_id INT NOT NULL,
+  product_id INT NOT NULL,
+  original_price DECIMAL(10,2) NOT NULL,
+  discount_rate DECIMAL(5,4) NOT NULL,
+  final_price DECIMAL(10,2) NOT NULL,
+  UNIQUE KEY uq_component_product (order_item_id,product_id),
+  FOREIGN KEY (order_item_id) REFERENCES order_item(order_item_id),
+  FOREIGN KEY (product_id) REFERENCES product(product_id),
+  CHECK (original_price >= 0 AND final_price BETWEEN 0 AND original_price),
+  CHECK (discount_rate BETWEEN 0 AND 1)
+) ENGINE=InnoDB;
+ALTER TABLE library
+  ADD component_id INT NULL,
+  ADD FOREIGN KEY (component_id) REFERENCES order_item_component(component_id),
+  ADD playtime_minutes INT NOT NULL DEFAULT 0 CHECK (playtime_minutes >= 0);
+ALTER TABLE refund
+  ADD component_id INT NULL,
+  ADD FOREIGN KEY (component_id) REFERENCES order_item_component(component_id),
+  ADD successful_component INT GENERATED ALWAYS AS (CASE WHEN status='SUCCESS' THEN component_id END) STORED,
+  ADD UNIQUE KEY uq_component_refund (successful_component);

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.sdeam.mapper.TradeMapper">
+    <resultMap id="Line" type="com.example.sdeam.dto.Trade$Line">
+        <result column="cart_item_id" property="cartItemId"/>
+        <result column="order_item_id" property="orderItemId"/>
+        <result column="product_id" property="productId"/>
+        <result column="name" property="name"/>
+        <result column="product_type" property="productType"/>
+        <result column="status" property="status"/>
+        <result column="cover_url" property="coverUrl"/>
+        <result column="purchase_type" property="purchaseType"/>
+        <result column="recipient_id" property="recipientId"/>
+        <result column="recipient_name" property="recipientName"/>
+        <result column="discount_rate" property="discountRate"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="final_price" property="finalPrice"/>
+        <result column="owned" property="owned"/>
+        <result column="problem" property="problem"/>
+    </resultMap>
+    <resultMap id="Part" type="com.example.sdeam.dto.Trade$Part">
+        <result column="component_id" property="componentId"/>
+        <result column="product_id" property="productId"/>
+        <result column="name" property="name"/>
+        <result column="status" property="status"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="discount_rate" property="discountRate"/>
+        <result column="final_price" property="finalPrice"/>
+        <result column="refunded_amount" property="refundedAmount"/>
+    </resultMap>
+    <resultMap id="Receipt" type="com.example.sdeam.dto.Trade$Receipt">
+        <result column="order_id" property="orderId"/>
+        <result column="user_id" property="userId"/>
+        <result column="status" property="status"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="payment_method" property="paymentMethod"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="expires_at" property="expiresAt"/>
+        <result column="remaining_seconds" property="remainingSeconds"/>
+    </resultMap>
+    <resultMap id="Holding" type="com.example.sdeam.dto.Trade$Holding">
+        <result column="library_id" property="libraryId"/>
+        <result column="product_id" property="productId"/>
+        <result column="name" property="name"/>
+        <result column="cover_url" property="coverUrl"/>
+        <result column="product_type" property="productType"/>
+        <result column="purchase_type" property="purchaseType"/>
+        <result column="acquired_at" property="acquiredAt"/>
+        <result column="playtime_minutes" property="playtimeMinutes"/>
+        <result column="component_id" property="componentId"/>
+        <result column="final_price" property="finalPrice"/>
+        <result column="refund_problem" property="refundProblem"/>
+    </resultMap>
+    <resultMap id="Present" type="com.example.sdeam.dto.Trade$Present">
+        <result column="gift_id" property="giftId"/>
+        <result column="order_item_id" property="orderItemId"/>
+        <result column="recipient_id" property="recipientId"/>
+        <result column="sender_id" property="senderId"/>
+        <result column="sender_name" property="senderName"/>
+        <result column="name" property="name"/>
+        <result column="status" property="status"/>
+        <result column="final_price" property="finalPrice"/>
+    </resultMap>
+
+    <select id="cart" resultMap="Line">
+        SELECT i.*, p.name,p.product_type,p.status,p.cover_url,p.discount_rate,u.username recipient_name FROM cart c JOIN cart_item i USING(cart_id) JOIN product p USING(product_id) LEFT JOIN `user` u ON u.user_id=i.recipient_id WHERE c.user_id=#{user} ORDER BY i.cart_item_id
+    </select>
+    <select id="parts" resultMap="Part">
+        SELECT p.product_id,p.name,p.status,COALESCE(g.base_price,d.base_price) original_price
+        FROM product p LEFT JOIN game g USING(product_id) LEFT JOIN dlc d USING(product_id)
+        WHERE (p.product_id=#{product} AND p.product_type!='BUNDLE') OR p.product_id IN
+        (SELECT component_product_id FROM bundle_component WHERE bundle_product_id=#{product}) ORDER BY p.product_id
+    </select>
+    <select id="owns" resultType="boolean">
+        SELECT EXISTS(SELECT 1 FROM library WHERE user_id=#{user} AND product_id=#{product})
+    </select>
+    <select id="reserved" resultType="boolean">
+        SELECT EXISTS(SELECT 1 FROM gift g JOIN order_item i USING(order_item_id)
+        LEFT JOIN order_item_component c USING(order_item_id) WHERE g.status='PENDING' AND i.recipient_id=#{user}
+        AND (c.product_id=#{product} OR (c.component_id IS NULL AND (i.product_id=#{product} OR EXISTS
+        (SELECT 1 FROM bundle_component b WHERE b.bundle_product_id=i.product_id AND b.component_product_id=#{product})))) )
+    </select>
+    <insert id="ensureCart">
+        INSERT INTO cart(user_id) VALUES(#{user}) ON DUPLICATE KEY UPDATE cart_id=cart.cart_id
+    </insert>
+    <insert id="add">
+        INSERT INTO cart_item(cart_id,product_id,purchase_type,recipient_id) SELECT cart_id,#{product},#{type},#{recipient} FROM cart WHERE user_id=#{user}
+    </insert>
+    <update id="change">
+        UPDATE cart_item i JOIN cart c USING(cart_id) SET i.purchase_type=#{type},i.recipient_id=#{recipient} WHERE i.cart_item_id=#{item} AND c.user_id=#{user}
+    </update>
+    <delete id="remove">
+        DELETE i FROM cart_item i JOIN cart c USING(cart_id) WHERE c.user_id=#{user} <if test="item != null">AND i.cart_item_id=#{item}</if>
+    </delete>
+    <select id="pending" resultType="Integer">
+        SELECT order_id FROM `order` WHERE pending_user_id=#{user}
+    </select>
+    <select id="retry" resultType="Integer">
+        SELECT order_id FROM `order` WHERE user_id=#{user} AND request_key=#{key}
+    </select>
+    <insert id="newOrder" useGeneratedKeys="true" keyProperty="order.orderId">
+        INSERT INTO `order`(user_id,total_amount,status,request_key,created_at,updated_at) VALUES(#{order.userId},#{order.totalAmount},'PENDING_PAYMENT',#{key},NOW(),NOW())
+    </insert>
+    <insert id="newItem" useGeneratedKeys="true" keyProperty="item.orderItemId">
+        INSERT INTO order_item(order_id,product_id,original_price,discount_rate,final_price,purchase_type,recipient_id)
+        VALUES(#{order},#{item.productId},#{item.originalPrice},#{item.discountRate},#{item.finalPrice},#{item.purchaseType},#{item.recipientId})
+    </insert>
+    <insert id="newPart">
+        INSERT INTO order_item_component(order_item_id,product_id,original_price,discount_rate,final_price) VALUES(#{orderItemId},#{productId},#{originalPrice},#{discountRate},#{finalPrice})
+    </insert>
+    <insert id="newPayment">
+        INSERT INTO payment(order_id,amount,payment_method,status,created_at) VALUES(#{orderId},#{amount},#{paymentMethod},'PENDING',NOW())
+    </insert>
+    <insert id="history">
+        INSERT INTO order_status_history(order_id,status,changed_at) SELECT order_id,#{status},updated_at FROM `order` WHERE order_id=#{order}
+    </insert>
+    <update id="transition">
+        UPDATE `order` SET status=#{status},updated_at=GREATEST(created_at,NOW()) WHERE order_id=#{order} AND status='PENDING_PAYMENT'
+    </update>
+    <update id="finishPayment">
+        UPDATE payment SET status=IF(#{paid},'SUCCESS','FAILED'),paid_at=IF(#{paid},GREATEST(created_at,NOW()),NULL) WHERE order_id=#{order} AND status='PENDING'
+    </update>
+    <insert id="restore">
+        INSERT INTO cart_item(cart_id,product_id,purchase_type,recipient_id)
+        SELECT c.cart_id,i.product_id,i.purchase_type,i.recipient_id FROM cart c JOIN order_item i ON i.order_id=#{order}
+        WHERE c.user_id=#{user} ON DUPLICATE KEY UPDATE cart_item_id=cart_item.cart_item_id
+    </insert>
+    <select id="receipt" resultMap="Receipt">
+        SELECT o.*,DATE_ADD(o.created_at,INTERVAL 15 MINUTE) expires_at,
+        GREATEST(0,TIMESTAMPDIFF(SECOND,NOW(),DATE_ADD(o.created_at,INTERVAL 15 MINUTE))) remaining_seconds,
+        (SELECT payment_method FROM payment WHERE order_id=o.order_id ORDER BY payment_id DESC LIMIT 1) payment_method FROM `order` o WHERE o.user_id=#{user} AND o.order_id=#{order}
+    </select>
+    <select id="orders" resultMap="Receipt">
+        SELECT o.*,DATE_ADD(o.created_at,INTERVAL 15 MINUTE) expires_at,
+        GREATEST(0,TIMESTAMPDIFF(SECOND,NOW(),DATE_ADD(o.created_at,INTERVAL 15 MINUTE))) remaining_seconds,
+        (SELECT payment_method FROM payment WHERE order_id=o.order_id ORDER BY payment_id DESC LIMIT 1) payment_method FROM `order` o WHERE user_id=#{user} <choose><when test="filter == 'PAID'">AND status IN ('PAID','PARTIALLY_REFUNDED','REFUNDED')</when><when test="filter == 'PENDING_PAYMENT'">AND status='PENDING_PAYMENT'</when></choose> ORDER BY o.order_id DESC LIMIT #{size} OFFSET #{offset}
+    </select>
+    <select id="orderCount" resultType="long">
+        SELECT COUNT(*) FROM `order` WHERE user_id=#{user} <choose><when test="filter == 'PAID'">AND status IN ('PAID','PARTIALLY_REFUNDED','REFUNDED')</when><when test="filter == 'PENDING_PAYMENT'">AND status='PENDING_PAYMENT'</when></choose>
+    </select>
+    <select id="expired" resultMap="Receipt">
+        SELECT user_id,order_id FROM `order` WHERE status='PENDING_PAYMENT' AND created_at &lt;= NOW()-INTERVAL 15 MINUTE ORDER BY created_at LIMIT 100
+    </select>
+    <select id="items" resultMap="Line">
+        SELECT i.*,p.name,p.cover_url,p.product_type,p.status,u.username recipient_name FROM order_item i JOIN product p USING(product_id) LEFT JOIN `user` u ON u.user_id=i.recipient_id WHERE i.order_id=#{order} ORDER BY order_item_id
+    </select>
+    <resultMap id="refundRow" type="com.example.sdeam.entity.Refund">
+        <id column="refund_id" property="refundId"/>
+        <result column="order_item_id" property="orderItemId"/>
+        <result column="component_id" property="componentId"/>
+        <result column="amount" property="amount"/>
+        <result column="status" property="status"/>
+        <result column="reason" property="reason"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="processed_at" property="processedAt"/>
+    </resultMap>
+    <select id="refunds" resultMap="refundRow">
+        SELECT * FROM refund WHERE order_item_id=#{item} ORDER BY refund_id
+    </select>
+    <select id="snapshots" resultMap="Part">
+        SELECT c.*,p.name,p.status,r.amount refunded_amount FROM order_item_component c JOIN product p USING(product_id) LEFT JOIN refund r ON r.successful_component=c.component_id WHERE c.order_item_id=#{item} ORDER BY c.product_id
+    </select>
+    <insert id="grant">
+        INSERT INTO library(user_id,product_id,order_item_id,component_id,acquired_at) SELECT #{user},product_id,order_item_id,component_id,NOW() FROM order_item_component WHERE order_item_id=#{item}
+    </insert>
+    <insert id="sendGift" useGeneratedKeys="true" keyProperty="gift.giftId">
+        INSERT INTO gift(order_item_id,status,created_at) VALUES(#{gift.orderItemId},'PENDING',NOW())
+    </insert>
+    <select id="gift" resultMap="Present">
+        SELECT g.*,i.recipient_id,i.final_price,o.user_id sender_id,u.username sender_name,p.name FROM gift g JOIN order_item i USING(order_item_id) JOIN `order` o USING(order_id) JOIN product p USING(product_id) JOIN `user` u ON u.user_id=o.user_id WHERE i.recipient_id=#{user} AND o.status IN ('PAID','REFUNDED','PARTIALLY_REFUNDED') AND g.gift_id=#{id}
+    </select>
+    <select id="gifts" resultMap="Present">
+        SELECT g.*,i.recipient_id,i.final_price,o.user_id sender_id,u.username sender_name,p.name FROM gift g JOIN order_item i USING(order_item_id) JOIN `order` o USING(order_id) JOIN product p USING(product_id) JOIN `user` u ON u.user_id=o.user_id WHERE i.recipient_id=#{user} AND o.status IN ('PAID','REFUNDED','PARTIALLY_REFUNDED') ORDER BY g.gift_id DESC
+    </select>
+    <update id="respond">
+        UPDATE gift SET status=#{status},responded_at=GREATEST(created_at,NOW()) WHERE gift_id=#{id} AND status='PENDING'
+    </update>
+    <insert id="refund">
+        INSERT INTO refund(order_item_id,component_id,amount,reason,status,created_at,processed_at)
+        SELECT order_item_id,component_id,final_price,#{reason},'SUCCESS',NOW(),NOW() FROM order_item_component WHERE component_id=#{component}
+    </insert>
+    <delete id="revoke">
+        DELETE FROM library WHERE library_id=#{id} AND user_id=#{user}
+    </delete>
+    <select id="holdings" resultMap="Holding">
+        SELECT l.*,p.name,p.product_type,p.cover_url,c.final_price,i.purchase_type,
+        CASE WHEN p.product_type!='GAME' THEN '仅游戏支持普通退款' WHEN i.purchase_type!='SELF' THEN '收到的礼物不能退款'
+        WHEN l.component_id IS NULL THEN '缺少历史成交分项' WHEN o.status NOT IN ('PAID','PARTIALLY_REFUNDED','REFUNDED') THEN '订单未支付'
+        WHEN r.refund_id IS NOT NULL THEN '已退款' WHEN playtime_minutes>120 THEN '游玩超过120分钟' END refund_problem
+        FROM library l JOIN product p USING(product_id) JOIN order_item i ON i.order_item_id=l.order_item_id
+        JOIN `order` o ON o.order_id=i.order_id LEFT JOIN order_item_component c ON c.component_id=l.component_id
+        LEFT JOIN refund r ON r.successful_component=c.component_id WHERE l.user_id=#{user}
+        <if test="id != null">AND l.library_id=#{id}</if> ORDER BY l.library_id DESC
+    </select>
+</mapper>

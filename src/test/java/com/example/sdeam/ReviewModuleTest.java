@@ -156,9 +156,14 @@ class ReviewModuleTest {
         status(400,()->service.update(91001,a.getReviewId(),request(false," ")));
         assertEquals("原文",mapper.findById(a.getReviewId()).getContent());
     }
-    @Test void dlcAndBundleUseOnlyDirectOwnership() {
+    @Test void dlcUsesDirectOwnershipAndBundleRejectsReviews() {
         for (String type:List.of("DLC","BUNDLE")) {
             jdbc.update("UPDATE product SET product_type=? WHERE product_id=?",type,product);
+            if (type.equals("BUNDLE")) {
+                status(404,()->service.list(product,null,null,1,20));
+                status(404,()->service.create(91001,request(true,type)));
+                continue;
+            }
             assertTrue(service.mine(91001,product).getOwnsProduct());
             assertFalse(service.mine(91002,product).getCanCreate());
             status(403,()->service.create(91002,request(true,"未拥有")));

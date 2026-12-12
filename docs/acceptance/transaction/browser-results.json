@@ -1,0 +1,11 @@
+{
+  "browser": "Chrome",
+  "giftPurchase": true,
+  "libraryRefund": true,
+  "friendReceived": true,
+  "ownedGiftOnly": true,
+  "paidAfterReload": true,
+  "bundleReviewsHidden": true,
+  "mobileCartWidth": 390,
+  "errors": []
+}

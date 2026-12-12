@@ -177,7 +177,7 @@
                <!--相关聚合子查询只返回一个值，不展开评测明细；无评测时 AVG 为 NULL。
                    先转高精度小数，避免整数 AVG 默认四位小数把接近的好评率当作相同。-->
                , (SELECT AVG(CAST(r.recommended AS DECIMAL(30,20)))
-                  FROM `review` r WHERE r.product_id = Product.product_id) AS positive_rate
+                  FROM `review` r WHERE r.product_id = Product.product_id AND Product.product_type != 'BUNDLE') AS positive_rate
         </if>
         <!--被引用的代码会原地展开-->
         <include refid="searchConditions"/>
@@ -249,7 +249,7 @@
         FROM review
         WHERE product_id = #{productId}
         GROUP BY product_id
-        ) r ON p.product_id = r.product_id
+        ) r ON p.product_id = r.product_id AND p.product_type != 'BUNDLE'
 
         WHERE p.product_id = #{productId}
 
@@ -398,7 +398,7 @@
         ) AS positive_rate
         FROM review
         GROUP BY product_id
-        ) r ON p.product_id = r.product_id
+        ) r ON p.product_id = r.product_id AND p.product_type != 'BUNDLE'
 
         WHERE fp.featured_date = CURRENT_DATE
         AND p.status = 'ON_SALE'

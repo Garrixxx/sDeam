@@ -2,6 +2,8 @@
 
 本目录管理当前设计知识；开发进度以 [status](../status/status.md) 为准，选择原因见 [decisions](../decisions/decisions.md)，实际工作历史见 [logs](../logs/)。协作规则见 [AGENTS.md](../../AGENTS.md)。
 
+交易模块的当前规则见[交易设计](transaction-module.md)，17 个接口见[交易接口](transaction-api.md)。历史报告的交易与捆绑包评论规则以 DEC-017 的替代范围为准。
+
 ## 按任务阅读
 
 数据库字段、约束和命名的当前维护来源：[schema.sql](../../sql/schema.sql)；模拟数据及只读验收查询：[data.sql](../../sql/data.sql)；仅经明确确认后手动删除本地开发库：[reset.sql](../../sql/reset.sql)。实际执行状态见 status。

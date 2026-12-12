@@ -1,0 +1,1183 @@
+{
+  "checks": [
+    "匿名受保护页面引导登录；评论公开且无拥有资格",
+    "两个账户真实注册与重复注册409",
+    "密码显示隐藏、错误密码反馈、用户名登录及刷新恢复",
+    "浏览器真实CSRF拒绝无Token写请求；401/400/404区分",
+    "邮箱更新后邮箱登录；账户数据隔离",
+    "好友搜索、发送、重复冲突与接收通知",
+    "拒绝后重申请、接受、双方列表与历史通知处理",
+    "消息分页、礼物入口、全部已读与隔离",
+    "删除好友确认及双方同步",
+    "未拥有商品禁评、真实资格及纯文本发表、统计刷新",
+    "修改推荐正文、筛选排序分页与权限隔离",
+    "失去拥有资格禁止修改仍可删除；无评论状态",
+    "改密使另一个会话失效，当前退出及新密码登录",
+    "无效Session重新识别；响应式页面无横向溢出",
+    "未读数真实30秒轮询，退出后停止"
+  ],
+  "errors": [],
+  "statuses": [
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/register",
+      "status": 201
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/register",
+      "status": 201
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/register",
+      "status": 409
+    },
+    {
+      "path": "/api/user/login",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/login",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/login",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/user/profile",
+      "status": 403
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/profile",
+      "status": 400
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/999999/read",
+      "status": 404
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/profile",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/user/logout",
+      "status": 204
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/store/tags",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/login",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/user/search",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/request",
+      "status": 201
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/search",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/search",
+      "status": 200
+    },
+    {
+      "path": "/api/user/search",
+      "status": 200
+    },
+    {
+      "path": "/api/user/search",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/request",
+      "status": 409
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/1/read",
+      "status": 404
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/1/read",
+      "status": 204
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/reject",
+      "status": 204
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/user/search",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/request",
+      "status": 201
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/user/search",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/accept",
+      "status": 204
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/user/search",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/read-all",
+      "status": 204
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/100002",
+      "status": 204
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/trade/library",
+      "status": 200
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/review",
+      "status": 403
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/trade/library",
+      "status": 200
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/review",
+      "status": 201
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/review/101624",
+      "status": 403
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/review/101624",
+      "status": 403
+    },
+    {
+      "path": "/api/review/101624",
+      "status": 200
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/trade/library",
+      "status": 200
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/review/101624",
+      "status": 403
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/review/101624",
+      "status": 204
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/trade/library",
+      "status": 200
+    },
+    {
+      "path": "/api/store/products/1035",
+      "status": 200
+    },
+    {
+      "path": "/api/review/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/password",
+      "status": 204
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/login",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/list",
+      "status": 200
+    },
+    {
+      "path": "/api/friend/requests",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/list",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/store/products/1000",
+      "status": 200
+    },
+    {
+      "path": "/api/review/list",
+      "status": 200
+    },
+    {
+      "path": "/api/user/me",
+      "status": 401
+    },
+    {
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/notification/unread-count",
+      "status": 200
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/user/logout",
+      "status": 204
+    },
+    {
+      "path": "/api/user/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/store/tags",
+      "status": 200
+    },
+    {
+      "path": "/api/store/home",
+      "status": 200
+    }
+  ],
+  "mock": false
+}

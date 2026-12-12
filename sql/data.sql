@@ -8,8 +8,8 @@
 -- /uploads/products/{game_product_id}/screenshots/{1,2,3}.jpg and
 -- /uploads/features/{feature_id}.svg are missing. Existing docs reference images
 -- are design material, not served static assets. Add assets later at these URLs.
--- Pending/declined gifts have no recipient ownership. Declined settlement policy
--- remains undecided; fixtures retain original paid order and no invented refund.
+-- Legacy declined gifts retain their historical paid order and recorded refund history.
+-- New declines refund each original component in the same transaction.
 -- Successful independent-game refunds remove that ownership; pending/rejected
 -- refunds retain it. No refund time-window policy is implied by fixture dates.
 USE `sdeam`;
@@ -1614,8 +1614,20 @@ INSERT INTO `review` (`review_id`, `user_id`, `product_id`, `recommended`, `cont
 (124, 14, 38, 0, '组合内容已全部入库，整体体验评测。', '2026-11-15 12:00:00', '2026-11-15 12:00:00'),
 (125, 15, 39, 1, '组合内容已全部入库，整体体验评测。', '2026-11-15 12:00:00', '2026-11-15 12:00:00');
 
+INSERT INTO order_item_component(order_item_id,product_id,original_price,discount_rate,final_price)
+SELECT i.order_item_id,i.product_id,i.original_price,i.discount_rate,i.final_price
+FROM order_item i JOIN product p USING(product_id) WHERE p.product_type IN ('GAME','DLC');
+UPDATE library l
+JOIN product p ON p.product_id=l.product_id
+LEFT JOIN order_item_component c ON c.order_item_id=l.order_item_id AND c.product_id=l.product_id
+SET l.component_id=c.component_id,
+    l.playtime_minutes=CASE WHEN p.product_type='GAME' THEN 119+MOD(l.library_id,3) ELSE 0 END;
+UPDATE refund r JOIN order_item_component c ON c.order_item_id=r.order_item_id AND c.final_price=r.amount
+SET r.component_id=c.component_id;
 COMMIT;
--- Read-only acceptance diagnostics follow. Each violations count must be 0.
+
+-- Checks for the original seed scenarios immediately after this script, before application use.
+-- For live transaction invariants, including component refunds and standalone DLC, use the transaction tests.
 
 SELECT 'subtype_mismatch' AS check_name, COUNT(*) AS violations FROM product p
 LEFT JOIN game g ON g.product_id=p.product_id LEFT JOIN dlc d ON d.product_id=p.product_id LEFT JOIN bundle b ON b.product_id=p.product_id
@@ -1662,6 +1674,7 @@ UNION ALL SELECT 'cart' AS table_name, COUNT(*) AS row_count FROM `cart`
 UNION ALL SELECT 'cart_item' AS table_name, COUNT(*) AS row_count FROM `cart_item`
 UNION ALL SELECT 'order' AS table_name, COUNT(*) AS row_count FROM `order`
 UNION ALL SELECT 'order_item' AS table_name, COUNT(*) AS row_count FROM `order_item`
+UNION ALL SELECT 'order_item_component' AS table_name, COUNT(*) AS row_count FROM order_item_component
 UNION ALL SELECT 'payment' AS table_name, COUNT(*) AS row_count FROM `payment`
 UNION ALL SELECT 'refund' AS table_name, COUNT(*) AS row_count FROM `refund`
 UNION ALL SELECT 'gift' AS table_name, COUNT(*) AS row_count FROM `gift`

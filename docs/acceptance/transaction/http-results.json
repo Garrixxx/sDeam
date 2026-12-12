@@ -1,0 +1,20 @@
+[
+  "read-only preview, duplicate cart/create/pay, self ownership",
+  "119/120/121 minute boundaries, duplicate refund, repurchase and stale refund",
+  "replace pending order, cart restoration, active timeout",
+  "payment versus cancellation",
+  "competing senders, gift reservation, notification and accept versus decline",
+  "duplicate acceptance and gift refund exclusion",
+  "dynamic bundle component snapshot, totals and all-owned restriction",
+  "injected grant failure rolls back payment; retry succeeds",
+  "gift versus independent purchase; legacy missing cart",
+  "gift claim versus self purchase; replace versus previous payment",
+  "cart mutation versus creation; failed replacement preserves old order",
+  "notification rollback and idempotent decline refunds",
+  "review creation and update versus refund; deletion after refund",
+  "zero payment and DLC without base game",
+  "overlapping bundle rejected; single game refund uses historical allocation",
+  "off-sale cart item retained and checkout blocked",
+  "recipient-specific bundle pricing, stale preview, itemized decline and account isolation",
+  "observed simultaneous scheduler and payment waits; one timeout restoration"
+]

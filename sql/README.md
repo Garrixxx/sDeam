@@ -1,6 +1,12 @@
 # 数据库初始化与每日推荐增量
 
-MySQL 至少 8.0.16，约束和命名以 [schema.sql](schema.sql) 为准。当前源码为24实体、24表、105字段；现有本地库是否已升级以 [status](../docs/status/status.md) 为准。
+MySQL 至少 8.0.16，约束和命名以 [schema.sql](schema.sql) 为准。当前交易迁移后的结构为 27 张表；现有本地库是否已升级以 [status](../docs/status/status.md) 为准。
+
+## 交易增量 005
+
+已部署 004 的本地实例使用 [005](migrations/005_transactions.sql)。运行 `python scripts/transaction/migrate.py --apply` 会保存私有 mysqldump 压缩备份，恢复到唯一命名的测试库并演练升级。比对原库指纹后才执行正式迁移。省略 --apply 仅演练。部署时应暂停其他写入。MySQL DDL 逐句提交，部分执行后应先核查实际结构。备份和恢复副本包含账户数据，仅保存在本机。
+
+新库使用 schema.sql、data.sql，已含 005。独立 Game/DLC 从历史订单回填价格。历史 Bundle 缺少原分摊时保留原拥有记录和空关联，禁用其普通退款。旧游戏按 library_id 生成 119、120、121 分钟模拟时长，新记录从零开始。[本地部署验收](../docs/acceptance/transaction/README.md)
 
 ## 已有数据库：保留业务数据
 

@@ -1,0 +1,15 @@
+.trade-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(240px,1fr); gap:20px; align-items:start }
+.trade-card,.trade-aside { display:block; background:#16202d; padding:18px; margin:0 0 12px }
+.trade-aside { display:grid; gap:14px; position:sticky; top:12px }
+.trade-aside p,.trade-info p { margin:0 }
+.trade-row { display:flex; align-items:flex-start; gap:16px }
+.trade-row img,.trade-row > .product-image { width:clamp(95px,18vw,200px); aspect-ratio:460/215; object-fit:cover }
+.trade-info,.trade-price { display:grid; gap:8px; min-width:0 }
+.trade-info { flex:1 }
+.trade-info select { justify-self:start }
+.trade-price { text-align:right; justify-items:end }
+.trade-owned { color:#ffcd75 }
+.gift-fields { border-top:1px solid #354756; margin-top:14px }
+.friend-picker { position:fixed; inset:15% auto auto 50%; transform:translateX(-50%); z-index:10; width:min(88vw,520px); max-height:68vh; overflow:auto; background:#222c38; color:#c7d5e0; border:1px solid #526579; padding:20px; box-shadow:0 0 0 100vmax #0009 }
+.friend-picker input,.friend-picker > button { display:block; width:100%; text-align:left; margin-top:8px }
+@media(max-width:720px){ .trade-layout{grid-template-columns:minmax(0,1fr)} .trade-row{flex-wrap:wrap} .trade-aside{position:static} }

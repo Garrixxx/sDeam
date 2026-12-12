@@ -128,7 +128,7 @@ class ProductSearchTest {
         expected.put("price_asc",List.of(3,7,6,4,1,2,8,5));
         expected.put("price_desc",List.of(5,1,2,8,4,6,3,7));
         expected.put("release_desc",List.of(1,2,6,3,4,5,7,8));
-        expected.put("rating_desc",List.of(4,8,1,2,3,5,6,7));
+        expected.put("rating_desc",List.of(4,1,2,3,5,6,7,8));
         for (var entry : expected.entrySet()) {
             assertEquals(entry.getValue(), ids(search(null,null,null,null,entry.getKey(),1,20)),entry.getKey());
         }

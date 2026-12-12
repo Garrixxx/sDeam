@@ -17,7 +17,7 @@
         <if test="recommended != null">AND r.recommended = #{recommended}</if>
     </sql>
     <select id="productExists" resultType="boolean">
-        SELECT EXISTS(SELECT 1 FROM `product` WHERE product_id = #{productId})
+        SELECT EXISTS(SELECT 1 FROM `product` WHERE product_id = #{productId} AND product_type != 'BUNDLE')
     </select>
     <select id="ownsProduct" resultType="boolean">
         SELECT EXISTS(SELECT 1 FROM `library` WHERE user_id = #{userId} AND product_id = #{productId})

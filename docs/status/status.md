@@ -1,16 +1,12 @@
 # 项目当前状态
 
-最后更新：2026-12-11（北京时间）
+最后更新：2026-12-12（北京时间）
 
 本文件是当前开发状态的唯一权威入口，滚动维护；工作历史见 [logs](../logs/)，设计依据见 [设计索引](../design/README.md)，重要选择及确认状态见 [decisions](../decisions/decisions.md)。
 
 ## 当前阶段
 
-当前源码26实体、26表/120列（含2个生成列）；推荐表增量已部署。真实目录已迁移：40款Game、6款DLC、4个课程演示Bundle在售，原39商品保留并下架。新增60模拟用户及1624模拟评价，历史20用户/125评价和交易相关表保持不变。编译通过；真实HTTP验证标签、搜索、首页、50详情和259个资源地址通过；配置缺失与完整清单见[数据验收报告](../../sql/catalog/REPORT.md)。
-
-商品浏览前端已实现并通过真实接口和Chrome操作验收：Vue 3/Vite/JavaScript/Router/Fetch，首页三栏目、搜索筛选分页、Game/DLC/Bundle详情；本地资源由Spring Boot映射，Vite代理/api及/uploads。验收范围和实际截图见[运行验收](../acceptance/store/README.md)。未扩展交易；用户认证与好友、通知后端已按后续任务完成，见下文AUTH-001。
-
-本分支已进一步完成账户、好友、通知及评论前端与正式认证接入，35项后端测试、15组Chrome功能及商品回归通过；见[本轮验收](../acceptance/frontend-user-review/README.md)。
+商品浏览、账户、好友、通知和评论已接入商店前端。购物车、模拟支付、订单、礼物和游戏库退款已在 main 工作区实现。数据库已应用 005 增量，现有 27 张表。交易规则和验证范围见[设计](../design/transaction-module.md)与[验收](../acceptance/transaction/README.md)。
 
 ## 任务与模块进度
 
@@ -28,11 +24,11 @@
 | DB-003 | 在现有本地库应用推荐表增量 | 已完成 | [增量建表](../../sql/migrations/001_featured_product_schema.sql)、[可选数据](../../sql/migrations/002_featured_product_data.sql) | 21:28执行001成功，现有库24表；主键、唯一、CHECK及RESTRICT外键核对通过；原23表结构/数据指纹未变。未执行002；后续DATA-001已写入新目录的7天人工推荐排期 |
 | DATA-001 | 真实商品目录、媒体与课程模拟评价填充 | 已完成 | [报告](../../sql/catalog/REPORT.md)、[工具](../../scripts/catalog/README.md) | 50在售商品、50封面、200截图；新增60用户/1624评价，临时库及真实HTTP验收通过；缺失配置已标明 |
 | GAME-001 | 商品浏览、搜索与详情 | 已完成 | [契约V0.6](../design/product-browsing-api.md)、[验收](../acceptance/store/README.md) | 四接口、50详情、259资源、真实浏览器流程通过；异常关联价格校验已补充；边界与限制见验收 |
-| CART-001 | 购物车管理 | 待开始 | [接口报告入口](../design/README.md)，接口 05～07 | 当前无实现 |
-| LIB-001 | 游戏库查询与拥有关系 | 待开始 | [接口报告入口](../design/README.md)，接口 08 | 当前无实现，依赖数据库与交易规则 |
-| ORDER-001 | 购买、赠送、付款及订单查询 | 待开始 | [实体设计](../design/entities.md)、[决策记录](../decisions/decisions.md)、报告接口 09～12 | 已有订单、支付、礼物及状态历史实体；接口与业务逻辑未实现，支付方案等仍待确认 |
-| REFUND-001 | 退款 | 待开始 | [实体设计](../design/entities.md)、[决策记录](../decisions/decisions.md)、报告接口 13 | 仅独立购买的游戏可申请退款已确认；退款期限等仍待确认，尚无业务实现 |
-| REVIEW-001 | 商品评价 | 已完成 | [接口](../design/review/README.md)、[前端验收](../acceptance/frontend-user-review/README.md) | 独立前端分支已集成评论后端和正式认证控制器；11项后端测试及真实Chrome增删改/资格/越权验证通过；Bundle正式资格仍待交易确认 |
+| CART-001 | 购物车与结算预览 | 已完成 | [交易契约](../design/transaction-api.md)、[验收](../acceptance/transaction/README.md) | 购物项唯一、购买用途、动态包价及整车只读预览；隔离库及真实接口验收通过 |
+| LIB-001 | 游戏库与礼物领取 | 已完成 | [交易契约](../design/transaction-api.md)、[验收](../acceptance/transaction/README.md) | 自购入库、赠送好友、领取与拒收；隔离库及真实接口验收通过 |
+| ORDER-001 | 订单、模拟支付与超时 | 已完成 | [交易契约](../design/transaction-api.md)、[验收](../acceptance/transaction/README.md) | 幂等创建、旧单恢复、支付和定时取消；隔离库及真实接口验收通过 |
+| REFUND-001 | 普通退款及礼物拒收退款 | 已完成 | [交易契约](../design/transaction-api.md)、[验收](../acceptance/transaction/README.md) | 成交分项追溯、时长边界及退款回滚；隔离库及真实接口验收通过 |
+| REVIEW-001 | 商品评价 | 已完成 | [接口](../design/review/README.md)、[前端验收](../acceptance/frontend-user-review/README.md) | 独立前端分支已集成评论后端和正式认证控制器；11项后端测试及真实Chrome增删改/资格/越权验证通过；Bundle 已按 DEC-017 关闭评论 |
 | ADMIN-001 | 后台游戏维护与订单查询 | 待开始 | [接口报告入口](../design/README.md)，接口 15～20 | 当前无实现 |
 | UI-001 | 编写前端视觉、组件及交互规范初稿 | 已完成 | [前端设计索引](../design/frontend/README.md)、[检查记录](../design/frontend/verification.md) | 初稿已检查，不代表用户定稿；原报告补回后需再核对接口 |
 | UI-002 | 制作六页效果图与组件/商品变体附图 | 已完成 | [页面布局及图片入口](../design/frontend/page-layouts.md)、[检查记录](../design/frontend/verification.md) | 七张PNG及对应SVG已输出检查；媒体为宣传图裁切，现场Steam比对仍受限 |
@@ -45,8 +41,7 @@
 
 ## 正在进行与下一步
 
-用户、好友、通知与评论前端在feature/frontend-user-review独立Worktree完成；已集成main现有后端及feature/review评论提交，公共认证评论控制器启用。经用户批准补充好友只读关系状态及申请人用户名。真实隔离MySQL+Tomcat+Vite+Chrome验收通过，证据见[本轮记录](../acceptance/frontend-user-review/README.md)。已按用户本次要求将该分支快进合并main（0a43bc0），无冲突；交易模块继续由负责人开发，未push。
-
+交易模块已通过 35 项 Maven 回归、3 项前端测试、18 组真实交易场景及 Chrome 联调，证据见[交易验收](../acceptance/transaction/README.md)。历史捆绑包分摊缺失的限制保留在[迁移说明](../../sql/README.md)。
 
 ## 当前问题与限制
 

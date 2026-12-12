@@ -6,6 +6,7 @@ import SearchView from './views/SearchView.vue'
 import ProductView from './views/ProductView.vue'
 import { auth, checkAuth } from './state/auth.js'
 import './style.css'
+import './trade.css'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -18,6 +19,12 @@ const router = createRouter({
     { path: '/account', component: () => import('./views/AccountView.vue'), meta: { title: '账户管理', protected: true } },
     { path: '/friends', component: () => import('./views/FriendsView.vue'), meta: { title: '好友', protected: true } },
     { path: '/notifications', component: () => import('./views/NotificationsView.vue'), meta: { title: '消息通知', protected: true } },
+    ...['cart','gift-options','payment-method','checkout'].map(path => ({
+      path: '/' + path, component: () => import('./views/CheckoutView.vue'), meta: { title: '购物车与结算', protected: true }
+    })),
+    ...['orders','orders/:id(\\d+)','library','library/:id(\\d+)','gifts'].map(path => ({
+      path: '/' + path, component: () => import('./views/TradeHistoryView.vue'), meta: { title: '我的交易', protected: true }
+    })),
     { path: '/:pathMatch(.*)*', component: () => import('./views/NotFoundView.vue'), meta: { title: '页面不存在' } },
   ],
   scrollBehavior: () => ({ top: 0 }),
